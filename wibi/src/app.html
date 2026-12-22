@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WiBi — MTbot#1 Website Build3r</title>
+<meta name="description" content="Code-only website builder bot: fill in the form, get a ready-to-publish zip. No AI, no account, no fee.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">∇TLO <b>MTbots</b></span>
+  <button id="replay" class="ghost" data-t="guideBtn"></button>
+</header>
+
+<div class="heroline">
+  <div class="banner" aria-hidden="true">
+    <svg class="bot" viewBox="0 0 160 170">
+      <g class="bob">
+        <path d="M80 8v18" stroke="#fff" stroke-width="3"/><circle class="led" cx="80" cy="8" r="6" fill="#ff3dd0"/>
+        <rect x="36" y="26" width="88" height="62" rx="18" fill="#14161c" stroke="#2fd6ff" stroke-width="3"/>
+        <g class="eyes" fill="#3dff8f"><rect x="54" y="48" width="18" height="12" rx="4"/><rect x="88" y="48" width="18" height="12" rx="4"/></g>
+        <path d="M64 74h32" stroke="#2fd6ff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="46" y="96" width="68" height="54" rx="10" fill="#14161c" stroke="#fff" stroke-width="3"/>
+        <path d="M68 112h24l-12 20z" fill="none" stroke="#2fd6ff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 108L24 128" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <g class="arm"><path d="M114 108l22-14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M128 76l22 16" stroke="#ffb81c" stroke-width="12" stroke-linecap="round"/><path d="M139 84l-9 18" stroke="#ffb81c" stroke-width="5" stroke-linecap="round"/></g>
+        <path d="M62 150v14M98 150v14" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div>
+      <p class="k">MTBOT #1 · PRETRAINED#1</p>
+      <h1 class="glitch" data-x="WiBi">WiBi</h1>
+      <p class="sub">Website Build3r — <span data-t="sub"></span></p>
+    </div>
+    <i class="scan"></i>
+  </div>
+  <button id="lang" class="switch" role="switch" aria-checked="false" aria-label="Français / English">
+    <span>EN</span><i></i><span>FR</span>
+  </button>
+</div>
+
+<main>
+  <section id="wizard">
+    <ol id="tabs" class="tabs"></ol>
+    <form id="form" novalidate></form>
+    <p id="err" class="err" role="alert"></p>
+    <div class="row">
+      <button id="prev" class="btn alt" type="button" data-t="prev"></button>
+      <button id="next" class="btn" type="button"></button>
+    </div>
+    <div class="row tools">
+      <label class="ghost"><span data-t="import"></span><input id="import" type="file" accept="application/json,.json" hidden></label>
+      <button id="demo" class="ghost" type="button" data-t="demo"></button>
+      <button id="reset" class="ghost" type="button" data-t="reset"></button>
+    </div>
+    <p class="note" data-t="privacy"></p>
+  </section>
+
+  <section id="build" hidden>
+    <ol id="pipe" class="pipe"></ol>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="cols">
+      <div>
+        <pre id="log" class="log" aria-live="polite"></pre>
+        <p class="note" data-t="paced"></p>
+        <button id="skip" class="ghost" type="button" data-t="skip"></button>
+      </div>
+      <div class="guide"><div id="card" class="card"></div><div id="dots" class="dots"></div></div>
+    </div>
+    <div id="done" hidden>
+      <div class="score"><b id="score">0</b><span>/100</span><small data-t="scoreNote"></small></div>
+      <div id="warns"></div>
+      <div class="row">
+        <a id="dl" class="btn big" download></a>
+        <button id="back" class="btn alt" type="button" data-t="edit"></button>
+      </div>
+      <h2 data-t="preview"></h2>
+      <iframe id="preview" title="preview" sandbox></iframe>
+    </div>
+  </section>
+</main>
+
+<dialog id="intro">
+  <h2 data-t="introTitle"></h2>
+  <div id="introCards" class="intro"></div>
+  <button id="go" class="btn" type="button" data-t="go"></button>
+</dialog>
+
+<footer>© VTLO · ∇TLO · MTbots — <span data-t="foot"></span></footer>
+<script src="engine.js"></script>
+<script src="site.js"></script>
+<script src="guide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
