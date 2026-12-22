@@ -3,7 +3,7 @@
  * Runs unchanged in a browser and in Node 18+. */
 (function (root) {
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 /* ---------------------------------------------------------------- catalogue */
 const THEMES = {
@@ -77,7 +77,10 @@ function normalize(input) {
   c.theme = THEMES[c.theme] ? c.theme : 'neon';
   c.status = STATUS.includes(c.status) ? c.status : 'micro';
   c.host = HOSTS[c.host] ? c.host : 'cloudflare';
-  c.accent = /^#[0-9a-f]{6}$/i.test(str(c.accent)) ? str(c.accent).toLowerCase() : THEMES[c.theme].accent;
+  const tpl = root.WiBiTemplates && root.WiBiTemplates.get(str(c.template));
+  c.template = tpl ? tpl.id : 'classic';
+  c.motion = c.motion === 'off' ? 'off' : 'on';
+  c.accent = /^#[0-9a-f]{6}$/i.test(str(c.accent)) ? str(c.accent).toLowerCase() : (tpl && tpl.accent) || THEMES[c.theme].accent;
   c.form = c.form === 'netlify' && c.host === 'netlify' ? 'netlify' : 'mailto';
   c.url = httpUrl(c.url).replace(/\/+$/, '');
   c.images = Array.isArray(c.images) ? c.images.filter(i => i && i.data && i.name).slice(0, 12) : [];

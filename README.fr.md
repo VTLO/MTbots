@@ -6,7 +6,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 
 | # | Bot | Mission | État |
 |---|---|---|---|
-| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.0.0 |
+| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.1.0 |
 
 ## Démarrer
 
@@ -15,6 +15,26 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 1. Téléchargez [**WiBi.zip**](https://github.com/VTLO/MTbots/raw/main/wibi/dist/WiBi.zip) et décompressez-le.
 2. Double-cliquez sur `WiBi.html`. Il s’ouvre dans votre navigateur et fonctionne hors ligne.
 3. Remplissez les champs obligatoires, cliquez sur **Construire**, téléchargez votre pack.
+
+## Modèles
+
+![Les 11 modèles de WiBi](assets/templates.jpg)
+
+| Modèle | Style | Effets | Origine |
+|---|---|---|---|
+| Classique | sobre et direct | apparition en fondu | VTLO |
+| Aurora | dégradés vivants, grille bento en verre | tuiles assemblées en profondeur, inclinaison au pointeur | VTLO, original |
+| Éditorial | typo magazine, index numéroté | stores vénitiens, bandeau défilant | VTLO, original |
+| Signal | blocs façon affiche | images en puzzle, bandeau défilant | VTLO, original |
+| Maison | écrin boutique, écran partagé | volets, galerie en accordéon | VTLO, original |
+| Radar | radar cyber | images en tranches, cartes qui pivotent | VTLO, original |
+| Grayscale | une page cinématique | tuiles qui s'assemblent | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-grayscale), MIT |
+| Creative | grand visuel, mur d'images | stores vénitiens | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-creative), MIT |
+| Agency | page société avec réalisations | images en puzzle | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-agency), MIT |
+| Freelance | portfolio d'indépendant | volets | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-freelancer), MIT |
+| Landing | rangées qui mènent au contact | accordéon | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-landing-page), MIT |
+
+Le choix se fait à l'étape 5 de l'application, ou avec `"template": "maison"` dans le JSON. Aucune photo de banque d'images n'est fournie : vos images sont utilisées, sinon un visuel dessiné dans votre couleur. Les effets se désactivent (`"motion": "off"`) et ne se lancent jamais pour les visiteurs qui demandent moins d'animations.
 
 ## Contenu du pack
 
@@ -66,3 +86,5 @@ Node.js 18+, aucune dépendance.
 ## Licence
 
 © VTLO — [MIT](LICENSE).
+
+Les feuilles de style Start Bootstrap (et Bootstrap qu'elles contiennent) sont sous licence MIT : [texte de la licence](wibi/src/vendor/LICENSE-startbootstrap).

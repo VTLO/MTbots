@@ -1,5 +1,5 @@
 {
-  "type": "local", "siteLang": "fr", "theme": "atelier", "host": "cloudflare",
+  "type": "local", "siteLang": "fr", "template": "maison", "theme": "atelier", "host": "cloudflare",
   "name": "Boulangerie Exemple", "tagline": "Du pain au levain, cuit chaque matin",
   "about": "Exemple fictif fourni avec WiBi.\n\nRemplacez chaque valeur par les vôtres.",
   "services": "Pain de campagne | Levain naturel, 500 g | 3,20 €\nCroissant | Pur beurre | 1,30 €\nTarte aux noix | Sur commande | 18 €",

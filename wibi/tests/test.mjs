@@ -48,3 +48,28 @@ test('images: raster only, EXIF removed', async () => {
   assert.equal(photos.length, 1);
   assert.ok(!Buffer.from(photos[0].data).includes('Exif'));
 });
+
+test('every template builds with a full score, both languages, with and without photos', async () => {
+  const png = await C.png(64, 40, '#336699', '#000000');
+  for (const t of globalThis.WiBiTemplates.LIST) for (const siteLang of ['fr', 'en']) for (const images of [[], [{ name: 'a.png', data: png }, { name: 'b.png', data: png }]]) {
+    const r = await WiBi.build({ ...example('boulangerie'), template: t.id, siteLang, images });
+    assert.deepEqual(r.checks.filter(c => !c.ok), [], `${t.id} ${siteLang} ${images.length}`);
+    const css = page(r, 'assets/css/style.css');
+    assert.ok(!css.includes('__HERO__') && !css.includes('../assets/img/'), t.id);
+    for (const m of css.matchAll(/url\("\.\.\/img\/([^"]+)"\)/g)) assert.ok(r.site.some(f => f.path === `assets/img/${m[1]}`), `${t.id}: ${m[1]}`);
+  }
+});
+
+test('motion can be switched off', async () => {
+  const r = await WiBi.build({ ...example('boulangerie'), template: 'signal', motion: 'off' });
+  assert.ok(!r.site.some(f => f.path.endsWith('fx.js')));
+  assert.ok(!page(r, 'index.html').includes('data-fx'));
+});
+
+test('templates escape user text too', async () => {
+  const x = '"><script>alert(1)</script>';
+  for (const t of globalThis.WiBiTemplates.LIST) {
+    const r = await WiBi.build({ ...example('boulangerie'), template: t.id, name: x, tagline: x, about: x, services: `${x}|${x}|${x}`, hours: x, city: x, email: 'a@b.fr' });
+    for (const f of r.site.filter(f => f.path.endsWith('.html'))) assert.ok(!f.data.includes('<script>alert'), `${t.id} ${f.path}`);
+  }
+});

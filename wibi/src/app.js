@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-const C = window.WiBiCore, W = window.WiBi, G = window.WiBiGuide;
+const C = window.WiBiCore, TPL = window.WiBiTemplates, W = window.WiBi, G = window.WiBiGuide;
 const $ = s => document.querySelector(s), el = (tag, attrs, html) => { const e = document.createElement(tag); Object.assign(e, attrs || {}); if (html != null) e.innerHTML = html; return e; };
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 
@@ -44,7 +44,9 @@ const F = [
   [3,'rcs','text',['Register (RCS city / RNE)','Immatriculation (RCS ville / RNE)'],{ req:c => c.status === 'company', show:c => c.status !== 'personal' }],
   [3,'vat','text',['VAT number (if any)','N° de TVA (le cas échéant)'],{ show:c => c.status !== 'personal' }],
   [3,'credits','area',['Photo / text credits','Crédits photos / textes'],{}],
-  [4,'theme','theme',['Theme','Thème'],{ wide:1 }],
+  [4,'template','template',['Template','Modèle'],{ wide:1 }],
+  [4,'theme','theme',['Colour theme','Palette'],{ wide:1, show:c => TPL.get(c.template).kind === 'original' }],
+  [4,'motion','select',['Motion effects','Effets animés'],{ options:[opt('on','On (respects reduced motion)','Activés (respecte « réduire les animations »)'), opt('off','Off','Désactivés')] }],
   [4,'accent','color',['Accent colour','Couleur d’accent'],{}],
   [4,'host','select',['Free hosting','Hébergement gratuit'],{ options:Object.entries(C.HOSTS).map(([k, h]) => opt(k, h.label, h.label)) }],
   [4,'url','text',['Web address, if already known','Adresse web, si connue'],{}],
@@ -53,8 +55,8 @@ const F = [
   [4,'hostAddress','text',['Host address','Adresse de l’hébergeur'],{ req:1, show:c => c.host === 'other' }],
   [4,'hostPhone','text',['Host phone','Téléphone de l’hébergeur'],{ req:1, show:c => c.host === 'other' }]
 ];
-const DEFAULTS = { type:'showcase', siteLang:'fr', status:'micro', theme:'neon', host:'cloudflare', form:'mailto', accent:C.THEMES.neon.accent };
-const EXAMPLE = { type:'local', siteLang:'fr', name:'Boulangerie Exemple', tagline:'Du pain au levain, cuit chaque matin', about:'Ceci est un exemple fictif.\n\nRemplacez chaque champ par vos informations.', services:'Pain de campagne | Levain naturel, 500 g | 3,20 €\nCroissant | Pur beurre | 1,30 €\nTarte aux noix | Sur commande | 18 €', hours:'Mardi – samedi : 7 h – 19 h\nDimanche : 7 h – 13 h', email:'contact@example.com', phone:'04 00 00 00 00', address:'1 rue de l’Exemple', zip:'00000', city:'Exempleville', status:'micro', owner:'Camille Exemple', siren:'000000000', theme:'atelier', accent:C.THEMES.atelier.accent, host:'cloudflare' };
+const DEFAULTS = { template:'classic', motion:'on', type:'showcase', siteLang:'fr', status:'micro', theme:'neon', host:'cloudflare', form:'mailto', accent:C.THEMES.neon.accent };
+const EXAMPLE = { type:'local', siteLang:'fr', name:'Boulangerie Exemple', tagline:'Du pain au levain, cuit chaque matin', about:'Ceci est un exemple fictif.\n\nRemplacez chaque champ par vos informations.', services:'Pain de campagne | Levain naturel, 500 g | 3,20 €\nCroissant | Pur beurre | 1,30 €\nTarte aux noix | Sur commande | 18 €', hours:'Mardi – samedi : 7 h – 19 h\nDimanche : 7 h – 13 h', email:'contact@example.com', phone:'04 00 00 00 00', address:'1 rue de l’Exemple', zip:'00000', city:'Exempleville', status:'micro', owner:'Camille Exemple', siren:'000000000', template:'maison', theme:'atelier', accent:C.THEMES.atelier.accent, host:'cloudflare' };
 
 const saved = store.get('wibi.cfg');
 let cfg = Object.assign({}, DEFAULTS, saved), lang = store.get('wibi.lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'), step = 0, errors = [];
@@ -85,10 +87,18 @@ function renderWizard() {
 
 function field([, key, kind, label, x]) {
   const req = typeof x.req === 'function' ? x.req(cfg) : x.req, bad = errors.find(e => e.field === key);
-  const box = el(kind === 'theme' ? 'div' : 'label', { className:'f' + (x.wide ? ' wide' : '') + (bad ? ' bad' : '') });
+  const box = el(kind === 'theme' || kind === 'template' ? 'div' : 'label', { className:'f' + (x.wide ? ' wide' : '') + (bad ? ' bad' : '') });
   box.append(el('span', {}, C.esc(label[L()]) + (req ? ' <b>*</b>' : '')));
   let input;
-  if (kind === 'theme') {
+  if (kind === 'template') {
+    input = el('div', { className:'tpls' });
+    TPL.LIST.forEach(tp => {
+      const b = el('button', { type:'button' }, `${thumb(tp)}<b>${tp.name[lang]}</b><small>${tp.desc[lang]}</small><em>${tp.kind === 'open' ? 'Start Bootstrap · MIT' : 'VTLO'}</em>`);
+      b.setAttribute('aria-pressed', cfg.template === tp.id);
+      b.onclick = () => { cfg.template = tp.id; if (tp.kind === 'open') cfg.accent = tp.accent; else { cfg.theme = tp.theme; cfg.accent = C.THEMES[tp.theme].accent; } save(); renderWizard(); };
+      input.append(b);
+    });
+  } else if (kind === 'theme') {
     input = el('div', { className:'themes' });
     Object.entries(C.THEMES).forEach(([k, th]) => { const b = el('button', { type:'button' }, `${k}<i style="background:${th.accent}"></i>`); b.style.background = th.bg; b.style.color = th.tx; b.setAttribute('aria-pressed', cfg.theme === k); b.onclick = () => { cfg.theme = k; cfg.accent = th.accent; save(); renderWizard(); }; input.append(b); });
   } else if (kind === 'select') {
@@ -107,6 +117,26 @@ function field([, key, kind, label, x]) {
   box.append(input);
   if (bad) box.append(el('small', { textContent:t(bad.code) }));
   return box;
+}
+
+/* Animated wireframe of each layout. */
+function thumb(tp) {
+  const a = tp.accent || C.THEMES[tp.theme].accent, bg = tp.kind === 'open' ? (tp.id === 'grayscale' ? '#111' : '#fff') : C.THEMES[tp.theme].bg, ink = tp.kind === 'open' ? '#8a9099' : C.THEMES[tp.theme].mut;
+  const r = (x, y, w, h, f, i, o) => `<rect class="t${i || 0}" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${f}" fill-opacity="${o || 1}"/>`;
+  const L = {
+    classic:r(8,16,58,9,ink,1)+r(8,30,40,8,a,2)+r(8,50,32,26,ink,1,.4)+r(44,50,32,26,ink,2,.4)+r(80,50,32,26,ink,3,.4),
+    aurora:`<circle class="t1" cx="30" cy="20" r="28" fill="${a}" opacity=".35"/>`+r(32,18,56,8,ink,2)+r(8,46,66,30,a,1,.5)+r(78,46,34,30,ink,3,.4),
+    editorial:r(8,10,104,16,ink,1)+r(8,32,104,22,a,2,.5)+r(8,60,104,2,ink,3)+r(8,68,104,2,ink,1)+r(8,76,104,2,ink,2),
+    signal:r(0,8,120,32,a,1)+r(0,42,120,7,ink,2)+r(8,56,30,22,ink,3,.5)+r(45,56,30,22,a,1,.6)+r(82,56,30,22,ink,2,.5),
+    maison:r(8,24,40,6,ink,1)+r(14,38,28,8,a,2)+r(60,8,52,70,a,3,.45),
+    radar:`<g fill="none" stroke="${a}"><circle cx="90" cy="34" r="28"/><circle cx="90" cy="34" r="16"/></g><path class="spin" d="M90 34H118A28 28 0 0 0 110 14Z" fill="${a}" opacity=".6"/>`+r(8,22,48,9,ink,1)+r(8,36,32,6,a,2)+r(8,68,32,10,ink,3,.5)+r(44,68,32,10,ink,1,.5)+r(80,68,32,10,ink,2,.5),
+    grayscale:r(0,0,120,44,a,1,.3)+r(36,14,48,8,'#fff',2)+r(46,28,28,7,a,3)+r(14,52,92,10,ink,1,.5)+r(14,68,92,10,ink,2,.5),
+    creative:r(0,0,120,36,a,1,.35)+r(0,36,120,14,a,2)+r(0,52,40,34,ink,3,.6)+r(40,52,40,34,a,1,.5)+r(80,52,40,34,ink,2,.4),
+    agency:r(0,0,120,40,'#333',1)+r(38,24,44,8,a,2)+[24,60,96].map((x,i)=>`<circle class="t${i+1}" cx="${x}" cy="56" r="9" fill="${a}"/>`).join('')+r(10,72,100,6,ink,1,.5),
+    freelancer:r(0,0,120,48,a,1)+`<circle class="t2" cx="60" cy="20" r="12" fill="#fff"/>`+r(36,36,48,6,'#fff',3)+r(10,56,30,24,ink,1,.4)+r(45,56,30,24,ink,2,.4)+r(80,56,30,24,ink,3,.4),
+    landing:r(0,0,120,30,a,1,.45)+r(14,38,22,14,ink,2,.4)+r(49,38,22,14,ink,3,.4)+r(84,38,22,14,ink,1,.4)+r(0,58,60,28,a,2,.35)+r(68,66,42,5,ink,3)+r(68,76,32,4,ink,1,.6)
+  };
+  return `<svg viewBox="0 0 120 86" aria-hidden="true"><rect width="120" height="86" rx="4" fill="${bg}"/>${L[tp.id]}</svg>`;
 }
 
 /* Re-encode through a canvas: caps the size at 1600 px and drops EXIF/GPS. */
@@ -170,8 +200,13 @@ async function run() {
 /* The sandboxed preview cannot follow relative paths: inline the stylesheet and images. */
 function previewHtml() {
   const find = p => result.site.find(f => f.path === p);
-  let html = find('index.html').data.replace(/<script[\s\S]*?<\/script>/g, '').replace('</head>', '<style>a{pointer-events:none}</style></head>').replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${find('assets/css/style.css').data}</style>`);
-  return html.replace(/src="([^"]+)"/g, (m, p) => { const f = find(p); if (!f) return m; const b = C.bytes(f.data); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); const ext = p.split('.').pop(); return `src="data:image/${ext === 'svg' ? 'svg+xml' : ext === 'jpg' ? 'jpeg' : ext};base64,${btoa(s)}"`; });
+  const uri = p => { const f = find(p); if (!f) return ''; const b = C.bytes(f.data); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); const ext = p.split('.').pop(); return `data:image/${ext === 'svg' ? 'svg+xml' : ext === 'jpg' ? 'jpeg' : ext};base64,${btoa(s)}`; };
+  const css = find('assets/css/style.css').data.replace(/url\("\.\.\/img\/([^"]+)"\)/g, (m, f) => `url("${uri('assets/img/' + f)}")`);
+  const js = ['assets/js/main.js', 'assets/js/fx.js'].map(p => find(p) ? `<script>${find(p).data}</scr` + 'ipt>' : '').join('');
+  return find('index.html').data.replace(/<script src[^>]*><\/script>/g, '')
+    .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}a{pointer-events:none}</style>`)
+    .replace(/src="(assets\/[^"]+|favicon\.svg)"/g, (m, p) => `src="${uri(p) || p}"`)
+    .replace('</body>', () => `${js}</body>`);
 }
 function renderDone() {
   renderPipe(); $('#done').hidden = false; $('#skip').hidden = true;

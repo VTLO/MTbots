@@ -74,3 +74,10 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px}
 @media (max-width:640px){.heroline{flex-direction:column}.switch{flex-direction:row;width:100%;padding:8px}.switch i{width:52px;height:26px}.switch[aria-checked=true] i::after{transform:translateX(26px)}.banner{padding:16px;gap:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tpls button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:8px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;transition:transform .2s,border-color .2s}
+.tpls button:hover{transform:translateY(-4px);border-color:var(--ac)}.tpls button[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 0 24px #2fd6ff44}
+.tpls svg{width:100%;border-radius:4px;margin-bottom:4px}.tpls small{color:var(--mut);font-weight:400;font-size:12px;line-height:1.35}.tpls em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--ac);margin-top:auto}
+.tpls .t1,.tpls .t2,.tpls .t3{animation:tl 3.6s cubic-bezier(.2,.8,.2,1) infinite;transform-box:fill-box;transform-origin:center}.tpls .t2{animation-delay:.18s}.tpls .t3{animation-delay:.36s}
+@keyframes tl{0%{opacity:0;transform:translateY(9px) scale(.9)}18%,85%{opacity:1;transform:none}100%{opacity:0}}
+.tpls .spin{transform-origin:90px 34px;animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}

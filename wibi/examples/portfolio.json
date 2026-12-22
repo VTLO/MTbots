@@ -1,5 +1,5 @@
 {
-  "type": "portfolio", "siteLang": "en", "theme": "neon", "host": "netlify", "form": "netlify",
+  "type": "portfolio", "siteLang": "en", "template": "radar", "theme": "neon", "host": "netlify", "form": "netlify",
   "name": "Sample Studio", "tagline": "Small websites and tools, built to last",
   "about": "A fictional example shipped with WiBi.",
   "services": "Project one | A short description\nProject two | Another short description",

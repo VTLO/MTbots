@@ -6,7 +6,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 
 | # | Bot | Job | State |
 |---|---|---|---|
-| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.0.0 |
+| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.1.0 |
 
 ## Get started
 
@@ -15,6 +15,26 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 1. Download [**WiBi.zip**](https://github.com/VTLO/MTbots/raw/main/wibi/dist/WiBi.zip) and extract it.
 2. Double-click `WiBi.html`. It opens in your browser and works offline.
 3. Fill in the required fields, press **Build**, download your pack.
+
+## Templates
+
+![The 11 WiBi templates](assets/templates.jpg)
+
+| Template | Style | Motion | Origin |
+|---|---|---|---|
+| Classic | clean and direct | fade-in | VTLO |
+| Aurora | living gradients, glass bento grid | tiles assemble from depth, pointer tilt | VTLO, original |
+| Editorial | magazine type, numbered index | venetian blinds, word marquee | VTLO, original |
+| Signal | poster blocks | puzzle pictures, word marquee | VTLO, original |
+| Maison | boutique luxury, split screen | shutter, concertina rail | VTLO, original |
+| Radar | cyber radar | sliced pictures, flipping cards | VTLO, original |
+| Grayscale | cinematic one-page | tiles assemble | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-grayscale), MIT |
+| Creative | bold hero, image wall | venetian blinds | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-creative), MIT |
+| Agency | company page with portfolio | puzzle pictures | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-agency), MIT |
+| Freelancer | one person's portfolio | shutter | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-freelancer), MIT |
+| Landing | feature rows leading to contact | concertina | [Start Bootstrap](https://github.com/StartBootstrap/startbootstrap-landing-page), MIT |
+
+Pick one in step 5 of the app, or set `"template": "maison"` in the JSON. No stock photo is shipped: your own pictures are used, or artwork drawn in your colour. Effects can be switched off (`"motion": "off"`) and never run for visitors who ask for reduced motion.
 
 ## What is in the pack
 
@@ -66,3 +86,5 @@ Node.js 18+, no dependency.
 ## Licence
 
 © VTLO — [MIT](LICENSE).
+
+The Start Bootstrap stylesheets (and the Bootstrap they include) are MIT licensed: [licence text](wibi/src/vendor/LICENSE-startbootstrap).
