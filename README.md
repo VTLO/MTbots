@@ -9,8 +9,8 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | # | Bot | Job | State |
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.1.0 |
-| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Records a voice and makes it say any text, offline | 1.0.0 |
-| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#1` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
+| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Records a voice and makes it say any text, offline | 1.0.0 |
+| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
 
 ## WiBi — Website Build3r
 
