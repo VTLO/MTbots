@@ -1,0 +1,14 @@
+{
+  "line": "Boulangerie Exemple, boulangerie à Lyon, example.com, 600 €/mois, CPA cible 8 €",
+  "scripts": {
+    "rsa-builder": { "benefices": "Pain cuit sur place\nCommande en ligne\nOuvert dès 7 h", "ctas": "Commandez en ligne\nPassez nous voir" },
+    "textes-social": { "public": "habitants du quartier", "probleme": "Plus de bon pain le soir", "benefice": "Commandez le matin, retirez le soir", "preuve": "Pain façonné et cuit sur place", "offre": "Retrait sans file d'attente", "cta": "Commandez" },
+    "hooks-video-court": { "public": "habitants du quartier", "benef": "votre pain mis de côté jusqu'au soir", "preuve": "Pain façonné et cuit sur place" },
+    "pmax-assets": {
+      "titres": "Boulangerie à Lyon\nPain cuit sur place\nCommandez en ligne",
+      "longs": "Boulangerie à Lyon : commandez le matin, retirez le soir",
+      "descs": "Pain cuit sur place à Lyon.\nCommandez en ligne et retirez votre pain en fin de journée.",
+      "images": "1,1,0", "logos": "1,0", "video": "0"
+    }
+  }
+}

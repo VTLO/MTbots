@@ -1,5 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"> <a href="README.md"><img src="assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
 <p align="center"><a href="voic3r/"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></a></p>
+<p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 
 # ∇TLO MTbots
 
@@ -9,6 +10,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.1.0 |
 | 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
+| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#1` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
 
 ## WiBi — Website Build3r
 
@@ -155,9 +157,62 @@ Node.js 22.2+. La ligne de commande lit du WAV ; `list.txt` contient une ligne `
 
 Clonez votre voix, ou celle d’une personne qui est d’accord. Dites que l’audio est synthétique quand on pourrait croire le contraire.
 
+## Mark3ter — Market3r
+
+Décrivez une entreprise en une ligne et recevez un pack marketing. **Du code seulement** : sans IA, sans API, sans réseau.
+
+<p align="center"><img src="assets/flow-mark3ter-fr.svg" alt="" width="100%"></p>
+
+<p align="center"><img src="assets/mark3ter.jpg" alt="Mark3ter" width="70%"></p>
+
+### Démarrer
+
+1. Téléchargez [**Mark3ter.zip**](https://github.com/VTLO/MTbots/raw/main/mark3ter/dist/Mark3ter.zip), extrayez-le, double-cliquez sur `Mark3ter.html`.
+2. Saisissez une ligne : `Nom, activité à Ville, site.fr, 800 €/mois, CPA cible 10 €`.
+3. Appuyez sur **Lancer le pipeline**. Les 64 scripts s’exécutent dans votre navigateur.
+4. Ouvrez une carte grise, **Utiliser mes données**, ajoutez vos textes ou exports CSV, relancez.
+5. **Télécharger le pack (.zip)** : un rapport, un dossier par résultat et le fichier projet.
+
+Mark3ter applique les règles Google Ads pour le marché français. L’interface bascule entre français et anglais.
+
+### Vos résultats et les démonstrations
+
+| | Vert · vos données | Gris · démonstration |
+|---|---|---|
+| Construit à partir de | votre ligne, vos textes, vos exports | l’exemple fictif du script |
+| Dans le pack | `1-vos-resultats/`, avec les fichiers à importer | `2-demonstrations-fictives/`, texte seul, marqué en tête |
+| Usage | relire, puis utiliser | voir ce que fait le script |
+
+Un script ne passe au vert que s’il a votre matière. Les textes manquants ne sont jamais empruntés à l’entreprise d’exemple : aucune note, aucun avis ni prix que vous n’avez pas écrit ne finit dans vos annonces. Les nombres et choix que Mark3ter a dû supposer sont listés comme hypothèses à vérifier. Une ligne suffit en général pour environ 8 scripts ; les autres demandent ce que vous seul avez.
+
+### Ce qu’il couvre
+
+Audit et conformité, création publicitaire, mots-clés, budget et enchères, mesure et consentement, social et programmatique, prospection, contenu et SEO, automatisation et reporting. Cinq workflows ne lancent que les scripts d’un métier.
+
+### En ligne de commande
+
+```sh
+cd mark3ter
+node mark3ter.mjs examples/boulangerie --out out            # dossier : config.json + <id-script>.csv
+node mark3ter.mjs --line "Nom, activité à Ville, 800 €/mois" --out out --workflow wf-audit
+node mark3ter.mjs examples/boulangerie --out out --watch    # reconstruit à chaque changement
+npm install && node tools/build.mjs                         # reconstruit dist/
+node --test tests/test.mjs
+```
+
+Le worker et les tests demandent Node.js 20+ et aucun paquet. Seul le build utilise esbuild.
+
+### Limites
+
+- Du code déterministe, sans IA : les textes suivent des modèles et demandent votre relecture.
+- Rien n’est publié, envoyé ni connecté à un compte publicitaire.
+- Les règles des plateformes sont datées dans le code et changent : vérifiez avant d’agir.
+
+Les scripts viennent d’[AdsAuto_runner](https://github.com/VTLO/AdsAuto_runner) de VTLO, sous **GPL-3.0** ; ce dossier garde cette [licence](mark3ter/LICENSE).
+
 ## Licence
 
-© VTLO — [MIT](LICENSE).
+© VTLO — [MIT](LICENSE), sauf [`mark3ter/`](mark3ter/), sous [GPL-3.0](mark3ter/LICENSE).
 
 Les feuilles de style Start Bootstrap (et Bootstrap qu'elles contiennent) sont sous licence MIT : [texte de la licence](wibi/src/vendor/LICENSE-startbootstrap).
 

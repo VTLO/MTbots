@@ -1,5 +1,6 @@
 <p align="center"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"> <a href="README.fr.md"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
 <p align="center"><a href="voic3r/"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></a></p>
+<p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 
 # ∇TLO MTbots
 
@@ -9,6 +10,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.1.0 |
 | 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Records a voice and makes it say any text, offline | 1.0.0 |
+| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#1` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
 
 ## WiBi — Website Build3r
 
@@ -155,9 +157,62 @@ Node.js 22.2+. CLI input is WAV; `list.txt` holds one `file.wav|words` per line.
 
 Clone your own voice, or one whose owner agreed. Say that the audio is synthetic when someone could believe otherwise.
 
+## Mark3ter — Market3r
+
+Describe a business in one line and get a marketing pack. **Code only**: no AI, no API, no network.
+
+<p align="center"><img src="assets/flow-mark3ter-en.svg" alt="" width="100%"></p>
+
+<p align="center"><img src="assets/mark3ter.jpg" alt="Mark3ter" width="70%"></p>
+
+### Get started
+
+1. Download [**Mark3ter.zip**](https://github.com/VTLO/MTbots/raw/main/mark3ter/dist/Mark3ter.zip), extract it, double-click `Mark3ter.html`.
+2. Type one line: `Name, activity à City, site.fr, 800 €/mois, CPA cible 10 €`.
+3. Press **Run the pipeline**. All 64 scripts execute in your browser.
+4. Open a grey card, press **Use my data**, add your texts or CSV exports, run it again.
+5. **Download the pack (.zip)**: a report, one folder per result and your project file.
+
+The script names and results are in French: Mark3ter applies Google Ads rules for the French market. The interface switches between English and French.
+
+### Your results and demonstrations
+
+| | Green · your data | Grey · demonstration |
+|---|---|---|
+| Built from | your line, your texts, your exports | the fictitious example of the script |
+| In the pack | `1-vos-resultats/`, with ready-to-import files | `2-demonstrations-fictives/`, text only, marked at the top |
+| Use | re-read, then use | to see what the script does |
+
+A script turns green only when it has your material. Missing texts are never borrowed from the example business, so no rating, review or price you did not write ends up in your ads. Numbers and choices Mark3ter had to assume are listed as assumptions to check. One line is usually enough for about 8 scripts; the others ask for something only you have.
+
+### What it covers
+
+Audit and compliance, ad creation, keywords, budget and bidding, measurement and consent, social and programmatic, prospecting, content and SEO, automation and reporting. Five workflows run only the scripts for one job.
+
+### Command line
+
+```sh
+cd mark3ter
+node mark3ter.mjs examples/boulangerie --out out            # folder: config.json + <script-id>.csv
+node mark3ter.mjs --line "Name, activity à City, 800 €/mois" --out out --workflow wf-audit
+node mark3ter.mjs examples/boulangerie --out out --watch    # rebuild on every change
+npm install && node tools/build.mjs                         # rebuild dist/
+node --test tests/test.mjs
+```
+
+The worker and the tests need Node.js 20+ and no package. Only the build uses esbuild.
+
+### Limits
+
+- Deterministic code, no AI: texts follow templates and need your proofreading.
+- Nothing is published, sent or connected to an ad account.
+- Platform rules are dated in the source and change: check them before acting.
+
+The scripts come from [AdsAuto_runner](https://github.com/VTLO/AdsAuto_runner) by VTLO, under **GPL-3.0**; this folder keeps that [licence](mark3ter/LICENSE).
+
 ## Licence
 
-© VTLO — [MIT](LICENSE).
+© VTLO — [MIT](LICENSE), except [`mark3ter/`](mark3ter/), under [GPL-3.0](mark3ter/LICENSE).
 
 The Start Bootstrap stylesheets (and the Bootstrap they include) are MIT licensed: [licence text](wibi/src/vendor/LICENSE-startbootstrap).
 
