@@ -58,4 +58,20 @@ dialog::backdrop{background:#02060899;backdrop-filter:blur(8px)}
 .intro div{display:flex;gap:16px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}.intro .ic{width:36px;height:36px;flex:none;color:var(--ac)}
 .note{color:var(--mut);font-size:12.5px;margin:14px 0}
 footer{text-align:center;padding:18px 0 28px;color:var(--mut);font-size:12px;letter-spacing:.3em}
+/* captions */
+.hero .k{position:absolute;left:20px;top:28px;color:var(--mut);font-size:11px;letter-spacing:.3em}
+.title{position:absolute;left:max(20px,calc(50% - 380px));bottom:34px;text-shadow:0 2px 18px #05090c,0 0 6px #05090c;pointer-events:none}
+.title h1{font-weight:300;font-size:clamp(52px,10vw,104px);line-height:1;color:var(--ac)}.title p{color:var(--tx)}
+h2 .lb{font-weight:300;font-size:24px}
+.ib{display:inline-flex;gap:10px;align-items:center;justify-content:center;width:auto;min-width:52px;border-radius:99px;padding:0 18px}
+.ib:not(:has(.lb)){padding:0}.ib .lb{font-size:13px;font-weight:500;white-space:nowrap}
+.ib.xl{width:auto;height:68px;padding:0 30px}.ib.xl .ic{width:30px;height:30px}.ib.xl .lb{font-size:16px}
+.corner .ib:not(#lang) .lb{display:none}
+.takes .ib{min-width:34px;width:34px;flex:none}.takes span{flex:2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.seg button{display:flex;gap:8px;align-items:center;justify-content:center;padding:0 14px}
+.sliders label{flex-wrap:wrap}.sliders .lb{order:1;font-size:13px;color:var(--mut)}.sliders input{order:2;flex-basis:100%}.sliders .ic{order:0}
+.stats small{color:var(--mut);font-size:12px;text-align:center}
+.advice{border-left:2px solid var(--ac);padding:6px 14px;margin-bottom:14px;color:var(--mut);font-size:13px}
+dialog h2{justify-content:center;font-weight:300}
+@media (max-width:520px){.hero .k{font-size:10px;letter-spacing:.2em}.takes canvas{display:none}.seg.icons{width:100%}.seg.icons button{flex:1;min-width:0;padding:0 6px}.seg.icons .ic{width:18px;height:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -7,9 +7,9 @@ Record a voice, then make it say any text. **Code only**: no AI, no neural model
 ## Get started
 
 1. Download [**Voic3r.zip**](https://github.com/VTLO/MTbots/raw/main/voic3r/dist/Voic3r.zip), extract it, double-click `Voic3r.html`.
-2. Tick the permission box. Buttons are icons: hover one for its name, or press **?** for the guide.
+2. Tick the permission box. Press **?** for the guide.
 3. Read the sentences aloud in a quiet room, or import WAV files with a `name.wav|exact words` list.
-4. Press the **wave** button to clone, type a text, press **▶**. Download the WAV, or save the voice as `.voic3r`.
+4. Press **Clone this voice**, type a text, press **Speak**. Download the WAV, or save the voice as `.voic3r`.
 
 If your browser refuses the microphone on a local file, record with any app and import the files.
 

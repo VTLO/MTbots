@@ -7,9 +7,9 @@ Enregistrez une voix, puis faites-lui dire n’importe quel texte. **Du code uni
 ## Démarrer
 
 1. Téléchargez [**Voic3r.zip**](https://github.com/VTLO/MTbots/raw/main/voic3r/dist/Voic3r.zip), extrayez-le, double-cliquez sur `Voic3r.html`.
-2. Cochez la case d’autorisation. Les boutons sont des icônes : survolez-les pour voir leur nom, ou ouvrez le guide avec **?**.
+2. Cochez la case d’autorisation. Ouvrez le guide avec **?**.
 3. Lisez les phrases à voix haute dans une pièce calme, ou importez des WAV avec une liste `nom.wav|mots exacts`.
-4. Le bouton **onde** clone la voix ; tapez un texte, puis **▶**. Téléchargez le WAV ou gardez la voix en `.voic3r`.
+4. **Cloner cette voix**, tapez un texte, **Parler**. Téléchargez le WAV ou gardez la voix en `.voic3r`.
 
 Si le navigateur refuse le micro sur un fichier local, enregistrez avec une autre application et importez les fichiers.
 

@@ -8,11 +8,11 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 const T = {
   guide:['How it works','Mode d’emploi'], sub:['code only, no AI, offline','du code, sans IA, hors ligne'], s1:['Permission','Autorisation'],
   consent:['This is my own voice, or its owner has given me permission. I will not use it to impersonate or deceive anyone.','Il s’agit de ma voix, ou la personne concernée m’a donné son accord. Je ne m’en servirai pas pour me faire passer pour quelqu’un ni tromper.'],
-  s2:['Reference voice','Voix de référence'], vlang:['Language of the voice','Langue de la voix'], rec:['● Record this sentence','● Enregistrer cette phrase'], stop:['■ Stop','■ Arrêter'], skip:['Another sentence','Autre phrase'],
-  wavs:['Import audio + list','Importer audio + liste'], own:['Read my own text','Lire mon propre texte'], clone:['⚒ Clone this voice','⚒ Cloner cette voix'], open:['Open a .voic3r voice','Ouvrir une voix .voic3r'], clear:['Delete recordings','Effacer les enregistrements'],
+  s2:['Reference voice','Voix de référence'], vlang:['Language of the voice','Langue de la voix'], rec:['Record this sentence','Enregistrer cette phrase'], stop:['Stop','Arrêter'], skip:['Another sentence','Autre phrase'],
+  wavs:['Import audio + list','Importer audio + liste'], own:['Read my own text','Lire mon propre texte'], clone:['Clone this voice','Cloner cette voix'], open:['Open a .voic3r voice','Ouvrir une voix .voic3r'], clear:['Delete recordings','Effacer les enregistrements'],
   working:['Voic3r is working…','Voic3r travaille…'], s3:['Speak','Faire parler'], speed:['Speed','Débit'], pitch:['Pitch (semitones)','Hauteur (demi-tons)'], expr:['Expression','Expression'], mode:['Method','Méthode'],
-  auto:['Automatic','Automatique'], record:['My recordings (natural timbre)','Mes enregistrements (timbre réel)'], synth:['Shaped synthesiser (clearer, robotic)','Synthèse teintée (plus nette, robotique)'],
-  say:['▶ Speak','▶ Parler'], dlwav:['⬇ WAV','⬇ WAV'], save:['Save the voice (.voic3r)','Enregistrer la voix (.voic3r)'],
+  auto:['Automatic','Automatique'], record:['My sounds','Mes sons'], synth:['Synthesiser','Synthèse'],
+  say:['Speak','Parler'], dlwav:['WAV','WAV'], save:['Save the voice (.voic3r)','Enregistrer la voix (.voic3r)'],
   privacy:['Nothing leaves this device. Recordings stay in this browser until you delete them. A .voic3r file contains your recordings: share it like you would share your voice.','Rien ne quitte cet appareil. Les enregistrements restent dans ce navigateur jusqu’à effacement. Un fichier .voic3r contient vos enregistrements : ne le partagez pas plus que votre voix.'],
   introTitle:['Record · Clone · Speak','Enregistrer · Cloner · Parler'], go:['Start','Commencer'], foot:['MIT licence · no tracking','licence MIT · aucun pistage'],
   needConsent:['Tick the permission box first.','Cochez d’abord la case d’autorisation.'], needTake:['Record or import at least one sentence.','Enregistrez ou importez au moins une phrase.'], noMic:['Microphone unavailable: ','Micro indisponible : '],
@@ -33,6 +33,14 @@ let takes = [], at = 0, custom = null, info = null, url = '', db = null, rec = n
 const L = () => lang === 'fr' ? 1 : 0, t = k => T[k][L()];
 const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
 const tip = (node, text) => { node.title = text; node.setAttribute('aria-label', text); };
+/* Visible caption next to an icon. */
+function caption(node, text) {
+  tip(node, text);
+  if (node.matches('input,.seg,#go')) return;
+  let s = node.querySelector(':scope > .lb');
+  if (!s) { s = document.createElement('span'); s.className = 'lb'; node.matches('h2') ? node.insertBefore(s, node.querySelector('i')) : node.append(s); }
+  s.textContent = text;
+}
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 /* Small waveform of a recording, as bars. */
 const peaks = new WeakMap();
@@ -90,7 +98,7 @@ async function toggle() {
   };
   rec = mr; mr.start(); label();
 }
-function label() { $('#rec use').setAttribute('href', rec ? '#i-stop' : '#i-mic'); tip($('#rec'), t(rec ? 'stop' : 'rec')); $('#rec').classList.toggle('on', !!rec); }
+function label() { $('#rec use').setAttribute('href', rec ? '#i-stop' : '#i-mic'); caption($('#rec'), t(rec ? 'stop' : 'rec')); $('#rec').classList.toggle('on', !!rec); }
 async function decode(blob) {
   const ctx = new AudioContext();
   try { const buf = await ctx.decodeAudioData(await blob.arrayBuffer()); const x = new Float32Array(buf.length); for (let c = 0; c < buf.numberOfChannels; c++) buf.getChannelData(c).forEach((v, i) => { x[i] += v / buf.numberOfChannels; }); return { samples:x, sr:buf.sampleRate }; }
@@ -117,7 +125,7 @@ function renderTakes() {
     play.append(icon('play')); del.append(icon('x')); tip(play, k.text); tip(del, t('clear')); wave(cv, k.samples);
     play.onclick = () => { const c = new AudioContext(), b = c.createBuffer(1, k.samples.length, k.sr); b.copyToChannel(k.samples, 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = () => c.close(); energy = 1; s.start(); };
     del.onclick = async () => { await tx('readwrite', s => s.delete(k.key)); takes = takes.filter(x => x !== k); renderTakes(); showPrompt(); };
-    li.append(play, cv, del); return li;
+    li.append(play, el('span', { textContent:k.text }), cv, del); return li;
   }));
 }
 
@@ -125,10 +133,10 @@ function renderTakes() {
 function renderVoice() {
   if (!info) return;
   $('#speakbox').hidden = false;
-  const stat = (n, v, k) => { const d = el('div'); d.append(icon(n), el('b', { textContent:v })); tip(d, k); return d; };
-  const own = info.seconds >= info.min;
+  const stat = (n, v, k) => { const d = el('div'); d.append(icon(n), el('b', { textContent:v }), el('small', { textContent:k })); return d; };
   $('#stats').replaceChildren(stat('pitch', `${info.f0.toFixed(0)} Hz`, L() ? 'Hauteur médiane' : 'Median pitch'), stat('speed', `×${(1 / info.rate).toFixed(2)}`, L() ? 'Débit' : 'Speaking rate'),
-    stat('bars', clock(info.seconds), L() ? 'Audio analysé' : 'Audio analysed'), stat(own ? 'mic' : 'sine', own ? '✓' : `${clock(info.seconds)} < 4:00`, t(own ? 'long' : 'short')));
+    stat('bars', clock(info.seconds), L() ? 'Audio analysé' : 'Audio analysed'), stat('eq', String(info.missing.length), L() ? 'Sons manquants' : 'Sounds missing'));
+  $('#advice').textContent = t(info.seconds < info.min ? 'short' : 'long');
   if (!$('#text').value || $('#text').value === T.sample[1 - L()]) $('#text').value = t('sample');
 }
 async function doClone() {
@@ -153,7 +161,7 @@ async function doSay() {
 function translate() {
   document.documentElement.lang = lang; $('#lang').setAttribute('aria-checked', lang === 'fr');
   document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
-  document.querySelectorAll('[data-a]').forEach(n => { if (T[n.dataset.a]) tip(n, t(n.dataset.a)); });
+  document.querySelectorAll('[data-a]').forEach(n => { if (T[n.dataset.a]) caption(n, t(n.dataset.a)); });
   $('#lang b').textContent = lang.toUpperCase();
   $('#cards').replaceChildren(...CARDS.map(c => { const d = el('div'); d.append(icon(c[0]), el('p', { textContent:c[1][L()] })); return d; }));
   label(); renderTakes(); renderVoice();
@@ -161,7 +169,7 @@ function translate() {
 
 $('#lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('voic3r.lang', lang); translate(); };
 $('#help').onclick = () => $('#intro').showModal();
-$('#go').onclick = () => $('#intro').close();
+$('#go').onclick = () => { $('#intro').close(); store.set('voic3r.seen', '1'); };
 const segment = (box, value) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === value));
 $('#vseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#vlang').value = b.dataset.v; segment($('#vseg'), b.dataset.v); $('#vlang').onchange(); };
 $('#mode').onclick = e => { const b = e.target.closest('button'); if (b) segment($('#mode'), b.dataset.v); };
@@ -210,5 +218,6 @@ function sea() {
   db = await open();
   if (db) { const keys = await tx('readonly', s => s.getAllKeys()) || [], all = await tx('readonly', s => s.getAll()) || []; takes = all.map((k, i) => Object.assign(k, { key:keys[i] })); }
   segment($('#vseg'), $('#vlang').value); translate(); showPrompt(); sea();
+  if (!store.get('voic3r.seen') && $('#intro').showModal) $('#intro').showModal();
 })();
 })();
