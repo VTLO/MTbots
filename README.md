@@ -4,8 +4,9 @@
 <p align="center"><a href="voic3r/"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></a></p>
 <p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 <p align="center"><a href="proch3ck/"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></a></p>
+<p align="center"><a href="m3diaworkshop/"><img src="assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></a></p>
 
-> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #4, so patience!
+> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #5, so patience!
 
 # ∇TLO MTbots
 
@@ -17,6 +18,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Records a voice and makes it say any text, offline | 1.0.0 |
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.0.0 |
+| 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
 
 ## WiBi — Website Build3r
 
@@ -272,15 +274,61 @@ Node.js 22.2+, no package needed to run. A second run on the same question lists
 
 Commercial methods recoded as rules from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
 
+## M3diaWorkshop — Media Work3r
+
+A clip, a sound or a picture in, ready media packs out, plus 84 ffmpeg runners on a film-set bench. **Code only**: no AI, no API key, no tokens, no fee.
+
+<p align="center"><img src="assets/flow-m3diaworkshop-en.svg" alt="Drop a file, pick a pack, action, download" width="100%"></p>
+
+<p align="center"><img src="assets/m3diaworkshop.jpg" alt="M3diaWorkshop" width="70%"></p>
+
+### Get started
+
+1. Download [**M3diaWorkshop.zip**](https://github.com/VTLO/MTbots/raw/main/m3diaworkshop/dist/M3diaWorkshop.zip), extract it, double-click `M3diaWorkshop.html`. It works offline and your files stay on your computer.
+2. Drop a video, a sound or a picture on the set.
+3. Press **ACTION** on a pack, or **Shoot every pack**, then download the zip.
+4. For one precise job, open **The rack**: pick a runner, turn the knobs, edit the command if you wish.
+
+### Packs
+
+| Media | Packs |
+|---|---|
+| Video | social, YouTube, rushes (long takes), master (final cut), delivery, inspection |
+| Sound | podcast, audio check |
+| Picture | photo (clip, thumbnail, vertical, GIF) |
+
+### Command line: the autonomous worker
+
+```sh
+cd m3diaworkshop
+node m3diaworkshop.mjs auto clip.mp4 --out out                     # every pack that fits
+node m3diaworkshop.mjs run crf --in input=clip.mp4 --set crf=28    # one runner
+node m3diaworkshop.mjs watch rushes --pack rushes                  # treat each new file
+npm install && node tools/build.mjs                                # rebuild dist/
+node --test tests/test.mjs
+```
+
+It needs Node.js 18+ and ffmpeg installed.
+
+### Limits
+
+- The browser engine is much slower than installed ffmpeg and limited by memory: use the command line for long or large files.
+- In the browser, VP9 WebM and live RTMP streaming are command line only, and frame sequences are saved as PNG.
+- It applies fixed recipes. It does not choose shots or write an edit for you.
+
+### Credits
+
+Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [ffmpeg.sh cheatsheet](m3diaworkshop/LICENSE-ffmpeg.sh.txt) by Julien Le Coupanec (MIT); [DejaVu font](m3diaworkshop/src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](m3diaworkshop/LICENSE).
+
 ## Next: the chain (concept)
 
-<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: the four bots unlock one after another and build a pro pack; slots 5 to 10 are still empty" width="100%"></p>
+<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: the five bots unlock one after another and build a pro pack; slots 6 to 10 are still empty" width="100%"></p>
 
 The goal of MTbots is one professional pack built bot after bot: each link reuses the files of the previous successful run, so you describe your business once. **This is a schematic, not working code yet.** Today each bot runs on its own. The chain will be coded and released once all ten bots, and any later ones, exist.
 
 ## Licence
 
-© VTLO — [MIT](LICENSE), except [`mark3ter/`](mark3ter/), under [GPL-3.0](mark3ter/LICENSE).
+© VTLO — [MIT](LICENSE), except [`mark3ter/`](mark3ter/) and [`m3diaworkshop/`](m3diaworkshop/), under [GPL-3.0](mark3ter/LICENSE).
 
 The Start Bootstrap stylesheets (and the Bootstrap they include) are MIT licensed: [licence text](wibi/src/vendor/LICENSE-startbootstrap).
 
