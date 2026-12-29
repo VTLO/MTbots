@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"> <a href="README.fr.md"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-proch3ck.webp"><img src="../assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></picture> <a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/switch-en.svg"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
 
 # ProCh3ck — MTbot#4
 
 A business in, a live market check and a commercial pack out. **Code only**: no AI, no API key, no fee.
 
-<p align="center"><img src="../assets/flow-proch3ck-en.svg" alt="" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-proch3ck-en.svg"><img src="../assets/flow-proch3ck-en.svg" alt="" width="100%"></picture></p>
 
 ## Get started
 

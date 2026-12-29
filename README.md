@@ -1,11 +1,11 @@
-<p align="center"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, five machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 5 of 10 bots built" width="100%"></p>
-<p align="center"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></p>
-<p align="center"><a href="README.fr.md"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
-<p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>
-<p align="center"><a href="voic3r/"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></a></p>
-<p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
-<p align="center"><a href="proch3ck/"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></a></p>
-<p align="center"><a href="m3diaworkshop/"><img src="assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></a></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/chain.svg"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, five machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 5 of 10 bots built" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-mtbots.webp"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></picture></p>
+<p align="center"><a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/switch-en.svg"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
+<p align="center"><a href="wibi/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner.webp"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></picture></a></p>
+<p align="center"><a href="voic3r/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-voic3r.webp"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></picture></a></p>
+<p align="center"><a href="mark3ter/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-mark3ter.webp"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></picture></a></p>
+<p align="center"><a href="proch3ck/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-proch3ck.webp"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></picture></a></p>
+<p align="center"><a href="m3diaworkshop/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-m3diaworkshop.webp"><img src="assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></picture></a></p>
 
 > **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #5, so patience!
 
@@ -25,7 +25,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 
 ### Get started
 
-<p align="center"><img src="assets/flow-en.svg" alt="Fill in, build, download, publish" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-en.svg"><img src="assets/flow-en.svg" alt="Fill in, build, download, publish" width="100%"></picture></p>
 
 1. Download [**WiBi.zip**](https://github.com/VTLO/MTbots/raw/main/wibi/dist/WiBi.zip) and extract it.
 2. Double-click `WiBi.html`. It opens in your browser and works offline.
@@ -104,7 +104,7 @@ Records a voice and makes it say any text. **Code only**: no AI, no network. It 
 
 **What it is for:** voice narration for your adverts, product videos and other business media. Write what should be said and Voic3r speaks it in your voice, or in the voice of someone who agreed, so you do not have to hire a paid speaker or presenter for each recording. Listen to the result before you publish it.
 
-<p align="center"><img src="assets/flow-voic3r-en.svg" alt="Record, clone, speak, download" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-voic3r-en.svg"><img src="assets/flow-voic3r-en.svg" alt="Record, clone, speak, download" width="100%"></picture></p>
 
 <p align="center"><img src="assets/voic3r.jpg" alt="The Voic3r app" width="70%"></p>
 
@@ -153,7 +153,7 @@ Clone your own voice, or one whose owner agreed. Say that the audio is synthetic
 
 Describe a business in one line and get a marketing pack. **Code only**: no AI, no API, no network.
 
-<p align="center"><img src="assets/flow-mark3ter-en.svg" alt="" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-mark3ter-en.svg"><img src="assets/flow-mark3ter-en.svg" alt="" width="100%"></picture></p>
 
 <p align="center"><img src="assets/mark3ter.jpg" alt="Mark3ter" width="70%"></p>
 
@@ -206,7 +206,7 @@ The scripts come from [AdsAuto_runner](https://github.com/VTLO/AdsAuto_runner) b
 
 A business in, a live market check and a commercial pack out. **Code only**: no AI, no API key, no fee.
 
-<p align="center"><img src="assets/flow-proch3ck-en.svg" alt="" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-proch3ck-en.svg"><img src="assets/flow-proch3ck-en.svg" alt="" width="100%"></picture></p>
 
 <p align="center"><img src="assets/proch3ck.jpg" alt="ProCh3ck" width="70%"></p>
 
@@ -262,7 +262,7 @@ Public data under Licence Ouverte 2.0. Not affiliated with or certified by Googl
 
 A clip, a sound or a picture in, ready media packs out, plus 84 ffmpeg runners on a film-set bench. **Code only**: no AI, no API key, no tokens, no fee.
 
-<p align="center"><img src="assets/flow-m3diaworkshop-en.svg" alt="Drop a file, pick a pack, action, download" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-m3diaworkshop-en.svg"><img src="assets/flow-m3diaworkshop-en.svg" alt="Drop a file, pick a pack, action, download" width="100%"></picture></p>
 
 <p align="center"><img src="assets/m3diaworkshop.jpg" alt="M3diaWorkshop" width="70%"></p>
 

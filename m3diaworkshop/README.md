@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"> <a href="README.fr.md"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-m3diaworkshop.webp"><img src="../assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></picture> <a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/switch-en.svg"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
 
 # MTbot#5 · M3diaWorkshop — Media Work3r
 
 A clip, a sound or a picture in, ready media packs out, plus 84 ffmpeg runners on a film-set bench. **Code only**: no AI, no API key, no tokens, no fee.
 
-<p align="center"><img src="../assets/flow-m3diaworkshop-en.svg" alt="Drop a file, pick a pack, action, download" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-m3diaworkshop-en.svg"><img src="../assets/flow-m3diaworkshop-en.svg" alt="Drop a file, pick a pack, action, download" width="100%"></picture></p>
 
 <p align="center"><img src="../assets/m3diaworkshop.jpg" alt="M3diaWorkshop" width="70%"></p>
 

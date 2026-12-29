@@ -1,10 +1,10 @@
-<p align="center"><img src="../assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"> <a href="README.fr.md"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-mark3ter.webp"><img src="../assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></picture> <a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/switch-en.svg"><img src="../assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
 
 # Mark3ter — MTbot#3
 
 Describe a business in one line and get a marketing pack. **Code only**: no AI, no API, no network.
 
-<p align="center"><img src="../assets/flow-mark3ter-en.svg" alt="" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-mark3ter-en.svg"><img src="../assets/flow-mark3ter-en.svg" alt="" width="100%"></picture></p>
 
 ## Get started
 

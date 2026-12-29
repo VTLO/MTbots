@@ -1,4 +1,4 @@
-<p align="center"><img src="../assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"> <a href="README.md"><img src="../assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-voic3r.webp"><img src="../assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></picture> <a href="README.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/switch-fr.svg"><img src="../assets/switch-fr.svg" alt="Read in English" width="10.7%"></picture></a></p>
 
 # Voic3r — MTbot#2
 
