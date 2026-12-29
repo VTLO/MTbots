@@ -1,0 +1,1 @@
+{ "name": "proch3ck", "version": "1.0.0", "private": true, "type": "module", "license": "MIT", "devDependencies": { "esbuild": "^0.25.0" } }

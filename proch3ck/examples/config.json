@@ -1,0 +1,10 @@
+{
+  "line": "Plomberie Exemple, plombier à Grenoble",
+  "radius": 5,
+  "you": {
+    "dream": "une fuite réparée le jour même",
+    "proofs": "Devis écrit avant travaux\nIntervention sous 24 h en semaine",
+    "l_dream": 7, "l_proof": 5, "l_delay": 8, "l_effort": 6,
+    "cost": 110, "margin": 55, "price": 250, "goal": 8000, "winrate": 40, "cycle": 12
+  }
+}

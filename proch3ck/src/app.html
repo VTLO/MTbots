@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProCh3ck — MTbot#4</title>
+<meta name="description" content="Code-only business check: live public registry data on your sector, a commercial pack, no AI, no account, no fee.">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="34" width="12" height="26" rx="6" fill="#d93025"/><rect x="20" y="22" width="12" height="38" rx="6" fill="#f9ab00"/><rect x="36" y="44" width="12" height="16" rx="6" fill="#188038"/><path d="M36 22l8 8 16-22" fill="none" stroke="#1a73e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="title"><h1>ProCh3ck</h1><p data-t="sub"></p></div>
+  <div class="badge"><b>∇TLO MTbots</b><span>Bot #4</span></div>
+  <nav><button id="help" type="button">?</button><button id="lang" type="button">EN</button></nav>
+</header>
+<main>
+  <form id="go" class="card">
+    <input id="line" autocomplete="off" spellcheck="false">
+    <div class="grid3">
+      <label><span data-t="trade"></span><input id="naf" list="nafs" autocomplete="off"><datalist id="nafs"></datalist></label>
+      <label><span data-t="radius"></span><select id="radius"></select></label>
+      <button class="main" id="launch" type="submit" data-t="launch"></button>
+    </div>
+    <p id="guess" class="note"></p>
+    <details><summary data-t="mine"></summary><p class="note" data-t="mineNote"></p><div id="fields"></div></details>
+    <p id="err" class="err" role="alert"></p>
+    <div id="work" hidden role="status"><div class="bar"><i></i></div><p id="log" class="note"></p></div>
+  </form>
+  <section id="out" hidden>
+    <div class="card flush"><div id="kpis"></div><div id="chartbox"><h3 data-t="chart"></h3><div id="legend"></div><svg id="chart" viewBox="0 0 800 240" role="img"></svg><p id="tip" class="note"></p></div></div>
+    <p id="meta" class="note"></p>
+    <h2 data-t="suite"></h2>
+    <div id="suite"></div>
+    <article id="detail" class="card" hidden></article>
+    <h2 data-t="near"></h2>
+    <div class="card scroll"><table><thead><tr><th data-t="bname"></th><th data-t="town"></th><th>km</th><th data-t="since"></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="row">
+      <button id="zip" class="main" type="button" data-t="zip"></button>
+      <button id="save" type="button" data-t="save"></button>
+      <label class="btn"><span data-t="open"></span><input id="open" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <p id="src" class="note"></p>
+  </section>
+</main>
+<dialog id="guide"><h2 data-t="gtitle"></h2><ol id="steps"></ol><button type="button" class="main" data-t="ok"></button></dialog>
+<footer>ProCh3ck · © VTLO · MIT · ∇TLO MTbots</footer>
+<script>/*__JS__*/</script>
+</body>
+</html>
