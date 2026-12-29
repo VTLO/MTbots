@@ -1,4 +1,6 @@
-<p align="center"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"> <a href="README.md"><img src="assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
+<p align="center"><img src="assets/banner-mtbots-fr.svg" alt="MTbots" width="100%"></p>
+<p align="center"><a href="README.md"><img src="assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
+<p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>
 <p align="center"><a href="voic3r/"><img src="assets/banner-voic3r.svg" alt="MTbots — Voic3r" width="86%"></a></p>
 <p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 <p align="center"><a href="proch3ck/"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></a></p>
