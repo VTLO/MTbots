@@ -178,22 +178,64 @@ function renderPipe() {
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------------------------------------------------------------- terminal */
+async function type(text, cls) {
+  const log = $('#log'), line = el('div', { className:'ln ' + cls }); log.append(line);
+  for (let i = 3; !fast && i < text.length + 3; i += 3) { line.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; await sleep(12); }
+  line.textContent = text; log.scrollTop = log.scrollHeight;
+  return line;
+}
+const paint = s => C.esc(s).replace(/(&lt;\/?)([\w!-]+)|([\w-]+)=(&quot;.*?&quot;)/g, (m, open, tag, at, str) => tag ? `${open}<span class="tg">${tag}</span>` : `<span class="at">${at}</span>=<span class="st">${str}</span>`);
+function progress(p) {
+  $('#fill').style.width = p + '%';
+  const n = Math.round(p / 100 * 16); $('#ascii').textContent = `[${'█'.repeat(n)}${'░'.repeat(16 - n)}] ${Math.round(p)}%`;
+}
+/* The first lines of the page WiBi has just written, not a mock-up. */
+async function dump(out) {
+  await type('head -28 index.html', 'cmd');
+  const page = out.site.find(f => f.path === 'index.html').data.replace(/></g, '>\n<').split('\n').filter(s => s.trim());
+  for (const s of page.slice(0, 28)) {
+    const line = await type('', 'src'); line.innerHTML = paint(s.slice(0, 110)); $('#log').scrollTop = $('#log').scrollHeight;
+    if (!fast) await sleep(35);
+  }
+  await type(`exit 0 — ${out.filename}`, 'cmd');
+}
+/* Falling code behind the console while the bot works. */
+let raining = 0;
+function rain(on) {
+  cancelAnimationFrame(raining); document.body.classList.toggle('running', on);
+  const cv = $('#rain'), x = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = cv.clientHeight; x.clearRect(0, 0, cv.width, cv.height);
+  if (!on || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const glyphs = '<>/{}[]=;01#wibi()=>', drops = Array.from({ length:Math.ceil(cv.width / 14) }, () => Math.random() * -40);
+  let last = 0;
+  const frame = ts => {
+    raining = requestAnimationFrame(frame); if (ts - last < 60) return; last = ts;
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = 'source-over';
+    x.font = '12px monospace';
+    drops.forEach((y, i) => { x.fillStyle = i % 7 ? '#3dff8f' : '#2fd6ff'; x.fillText(glyphs[Math.random() * glyphs.length | 0], i * 14, y * 14); drops[i] = y * 14 > cv.height && Math.random() > .95 ? 0 : y + 1; });
+  };
+  raining = requestAnimationFrame(frame);
+}
+
 async function run() {
   result = null; fast = matchMedia('(prefers-reduced-motion:reduce)').matches; stageAt = 0;
-  $('#wizard').hidden = true; $('#build').hidden = false; $('#done').hidden = true; $('#log').textContent = ''; $('#fill').style.width = '0';
-  renderPipe(); showCard(0); clearInterval(timer); timer = setInterval(() => showCard(cardAt + 1), 5000);
+  $('#wizard').hidden = true; $('#build').hidden = false; $('#done').hidden = true; $('#log').textContent = ''; $('#skip').hidden = false; progress(0);
+  rain(true); renderPipe(); showCard(0); clearInterval(timer); timer = setInterval(() => showCard(cardAt + 1), 5000);
   scrollTo({ top:0, behavior:'smooth' });
-  let count = 0;
+  let count = 0, shownStage = -1;
   try {
+    await type(`wibi build --template ${cfg.template} --lang ${cfg.siteLang}`, 'cmd');
     const out = await W.build(cfg, async ev => {
       if (ev.i !== stageAt) { stageAt = ev.i; renderPipe(); }
-      const log = $('#log'); log.textContent += `[${ev.stage.padEnd(8)}] ${ev.log}\n`; log.scrollTop = log.scrollHeight;
-      $('#fill').style.width = Math.min(99, (ev.i + Math.min(.9, ++count / 60)) / ev.n * 100) + '%';
-      if (!fast) await sleep(ev.stage === 'audit' ? 380 : 260);
+      if (ev.i !== shownStage) { shownStage = ev.i; await type(`wibi ${ev.stage}`, 'cmd'); }
+      await type(ev.log, 'ok');
+      progress(Math.min(99, (ev.i + Math.min(.9, ++count / 60)) / ev.n * 100));
+      if (!fast) await sleep(ev.stage === 'audit' ? 200 : 110);
     });
-    result = out; stageAt = W.STAGES.length; $('#fill').style.width = '100%'; renderDone();
+    await dump(out);
+    result = out; stageAt = W.STAGES.length; progress(100); rain(false); renderDone();
   } catch (e) {
-    clearInterval(timer); $('#log').textContent += `\n${t('failed')}${e.message}\n`; $('#done').hidden = false; $('#score').textContent = '0';
+    clearInterval(timer); rain(false); await type(`${t('failed')}${e.message}`, 'bad'); $('#done').hidden = false; $('#score').textContent = '0';
   }
 }
 
@@ -218,7 +260,7 @@ function renderDone() {
   $('#preview').srcdoc = previewHtml();
 }
 $('#skip').onclick = () => { fast = true; };
-$('#back').onclick = () => { clearInterval(timer); result = null; $('#build').hidden = true; $('#wizard').hidden = false; $('#skip').hidden = false; go(0); };
+$('#back').onclick = () => { clearInterval(timer); rain(false); result = null; $('#build').hidden = true; $('#wizard').hidden = false; $('#skip').hidden = false; go(0); };
 
 $('#lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('wibi.lang', lang); translate(); };
 $('#replay').onclick = () => $('#intro').showModal();
