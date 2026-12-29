@@ -100,7 +100,9 @@ Node.js 18+, no dependency.
 
 ## Voic3r — Voice Clon3r
 
-Records a voice and makes it say any text. **Code only**: no AI, no network. It takes about 15 minutes of recordings to reuse your own sounds well; it is not a few-second clone.
+Records a voice and makes it say any text. **Code only**: no AI, no network. It takes about 15 minutes of recordings to reuse your own sounds well.
+
+**What it is for:** voice narration for your adverts, product videos and other business media. Write what should be said and Voic3r speaks it in your voice, or in the voice of someone who agreed, so you do not have to hire a paid speaker or presenter for each recording. Listen to the result before you publish it.
 
 <p align="center"><img src="assets/flow-voic3r-en.svg" alt="Record, clone, speak, download" width="100%"></p>
 
@@ -114,18 +116,6 @@ Records a voice and makes it say any text. **Code only**: no AI, no network. It 
 4. Press **Clone this voice**, type a text, press **Speak**. Download the WAV, or save the voice as `.voic3r`.
 
 If your browser refuses the microphone on a local file, record with any app and import the files.
-
-### How it compares with OmniVoice
-
-It borrows the workflow of [OmniVoice](https://github.com/k2-fsa/OmniVoice) (reference audio + transcript → any text), not its method. OmniVoice is a neural model that clones from a few seconds. Voic3r is signal processing, and **needs far more audio for far less realism**.
-
-| Step | What Voic3r does |
-|---|---|
-| Listen | pitch, range, speaking rate, long-term spectrum |
-| Align | synthesises your transcript itself, then time-warps it onto your recording to locate each sound |
-| Cut | each sound becomes two halves, kept with their neighbours |
-| Select | picks the chain of halves with the smoothest joins |
-| Reshape | moves pitch and length to the new sentence, period by period |
 
 ### Measured
 
@@ -155,16 +145,9 @@ node --test tests/test.mjs
 
 Node.js 22.2+. CLI input is WAV; `list.txt` holds one `file.wav|words` per line.
 
-### Limits
-
-- French and English. French pronunciation follows rules and will miss some names.
-- Intonation is rule-based: flat compared with a person.
-- About 15 minutes of audio: cloning took about 50 s and the first sentences several seconds on the test machine.
-- A `.voic3r` file contains your recordings. Treat it as your voice.
-
 ### Use it fairly
 
-Clone your own voice, or one whose owner agreed. Say that the audio is synthetic when someone could believe otherwise.
+Clone your own voice, or one whose owner agreed. Say that the audio is synthetic when someone could believe otherwise. A `.voic3r` file contains your recordings: treat it as your voice.
 
 ## Mark3ter — Market3r
 

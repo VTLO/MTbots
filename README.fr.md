@@ -100,7 +100,9 @@ Node.js 18+, aucune dépendance.
 
 ## Voic3r — Voice Clon3r
 
-Enregistre une voix et lui fait dire n’importe quel texte. **Du code uniquement** : sans IA, sans réseau. Il faut environ 15 minutes d’enregistrements pour bien réutiliser vos propres sons : ce n’est pas un clonage en quelques secondes.
+Enregistre une voix et lui fait dire n’importe quel texte. **Du code uniquement** : sans IA, sans réseau. Il faut environ 15 minutes d’enregistrements pour bien réutiliser vos propres sons.
+
+**À quoi il sert :** la narration vocale de vos publicités, vidéos produit et autres supports commerciaux. Écrivez ce qui doit être dit : Voic3r le prononce avec votre voix, ou celle d’une personne qui est d’accord, sans avoir à payer un comédien voix ou un présentateur à chaque enregistrement. Écoutez le résultat avant de le publier.
 
 <p align="center"><img src="assets/flow-voic3r-fr.svg" alt="Enregistrer, cloner, parler, télécharger" width="100%"></p>
 
@@ -114,18 +116,6 @@ Enregistre une voix et lui fait dire n’importe quel texte. **Du code uniquemen
 4. **Cloner cette voix**, tapez un texte, **Parler**. Téléchargez le WAV ou gardez la voix en `.voic3r`.
 
 Si le navigateur refuse le micro sur un fichier local, enregistrez avec une autre application et importez les fichiers.
-
-### Par rapport à OmniVoice
-
-Voic3r reprend le déroulé d’[OmniVoice](https://github.com/k2-fsa/OmniVoice) (audio de référence + transcription → n’importe quel texte), pas sa méthode. OmniVoice est un modèle neuronal qui clone avec quelques secondes. Voic3r fait du traitement du signal : il **demande beaucoup plus d’audio pour un résultat bien moins réaliste**.
-
-| Étape | Ce que fait Voic3r |
-|---|---|
-| Écoute | hauteur, étendue, débit, spectre moyen |
-| Alignement | synthétise lui-même la transcription puis la cale dans le temps sur votre enregistrement pour repérer chaque son |
-| Découpe | chaque son devient deux moitiés, gardées avec leurs voisins |
-| Sélection | choisit la chaîne de moitiés aux raccords les plus doux |
-| Refaçonnage | adapte hauteur et durée à la nouvelle phrase, période par période |
 
 ### Mesures
 
@@ -155,16 +145,9 @@ node --test tests/test.mjs
 
 Node.js 22.2+. La ligne de commande lit du WAV ; `list.txt` contient une ligne `fichier.wav|mots` par prise.
 
-### Limites
-
-- Français et anglais. La prononciation française suit des règles et ratera certains noms propres.
-- L’intonation suit des règles : plate comparée à une personne.
-- Avec 15 minutes d’audio : clonage d’environ 50 s et premières phrases de quelques secondes sur la machine de test.
-- Un fichier `.voic3r` contient vos enregistrements. Traitez-le comme votre voix.
-
 ### Bon usage
 
-Clonez votre voix, ou celle d’une personne qui est d’accord. Dites que l’audio est synthétique quand on pourrait croire le contraire.
+Clonez votre voix, ou celle d’une personne qui est d’accord. Dites que l’audio est synthétique quand on pourrait croire le contraire. Un fichier `.voic3r` contient vos enregistrements : traitez-le comme votre voix.
 
 ## Mark3ter — Market3r
 
