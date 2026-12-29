@@ -2,40 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030712">
 <title>Mark3ter — MTbot#3</title>
 <meta name="description" content="Code-only marketing automation bot: one project line, 64 scripts, one pack. Offline, no AI, no account, no fee.">
 <style>/*__CSS__*/</style>
 </head>
 <body>
-<header>
-  <canvas id="orbit" aria-hidden="true"></canvas>
-  <p class="k">∇TLO · MTBOTS · BOT #3</p>
-  <div><h1>Mark3ter</h1><p data-t="sub"></p></div>
-  <nav><button id="help" type="button">?</button><button id="lang" type="button">EN</button></nav>
-</header>
-<main>
-  <form id="go">
-    <input id="line" autocomplete="off" spellcheck="false">
-    <div id="chips"></div>
-    <div class="row"><select id="wf"></select><button class="main" id="launch" type="submit" data-t="launch"></button></div>
-    <p class="note" data-t="frnote"></p>
-    <p id="err" class="err" role="alert"></p>
-  </form>
-  <div id="work" hidden role="status"><div class="bar"><i></i></div><p id="log"></p></div>
-  <section id="out" hidden>
-    <div id="stats"></div>
-    <div class="row">
-      <button id="zip" class="main" type="button" data-t="zip"></button>
-      <button id="save" type="button" data-t="save"></button>
-      <label class="btn"><span data-t="open"></span><input id="open" type="file" accept=".json,application/json" hidden></label>
-    </div>
-    <div class="row" id="filter"></div>
-    <div id="list"></div>
-  </section>
-</main>
-<dialog id="guide"><h2 data-t="gtitle"></h2><ol id="steps"></ol><button type="button" class="main" data-t="ok"></button></dialog>
-<footer>Mark3ter · © VTLO · GPL-3.0 · ∇TLO MTbots</footer>
+<div id="app">
+  <header>
+    <div class="brand"><svg class="spark" viewBox="0 0 24 24"><defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db8ff"/><stop offset=".5" stop-color="#3b7bff"/><stop offset="1" stop-color="#2a4fc4"/></linearGradient></defs><path fill="url(#sp)" d="M12 0C12.6 6.6 17.4 11.4 24 12C17.4 12.6 12.6 17.4 12 24C11.4 17.4 6.6 12.6 0 12C6.6 11.4 11.4 6.6 12 0Z"/></svg><span>Mark<b>3ter</b></span></div>
+    <div class="hr"><span class="sig">∇TLO · MTBOTS · #3</span><span class="pill" id="h-info"></span><span class="pill run" id="h-state"></span><button class="b" id="lang" type="button">EN</button></div>
+  </header>
+  <aside>
+    <input id="q" class="search" autocomplete="off">
+    <nav></nav>
+    <div class="foot"><button id="help" class="b" type="button" data-t="guide"></button><button id="save" class="b" type="button" data-t="save"></button><label class="b"><span data-t="open"></span><input id="open" type="file" accept=".json,application/json" hidden></label></div>
+  </aside>
+  <main><div id="view"></div></main>
+  <div class="tool"><span class="tag" data-t="tool"></span><span class="t" id="t-txt"></span><span class="sg" data-t="local"></span></div>
+</div>
+<div class="modal" id="m-guide"><div class="box"></div></div>
+<div id="toast" class="toast" role="status"></div>
 <script>/*__JS__*/</script>
 </body>
 </html>
