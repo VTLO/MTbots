@@ -5,6 +5,8 @@
 <p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 <p align="center"><a href="proch3ck/"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></a></p>
 
+> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #4, so patience!
+
 # ∇TLO MTbots
 
 A team of autonomous worker bots that run on **code only**: no AI, no API key, no tokens, no fee. Each bot takes an input, does its job the same way every time, and hands back a result.
@@ -269,6 +271,12 @@ Node.js 22.2+, no package needed to run. A second run on the same question lists
 ### Credits
 
 Commercial methods recoded as rules from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
+
+## Next: the chain (concept)
+
+<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: the four bots unlock one after another and build a pro pack; slots 5 to 10 are still empty" width="100%"></p>
+
+The goal of MTbots is one professional pack built bot after bot: each link reuses the files of the previous successful run, so you describe your business once. **This is a schematic, not working code yet.** Today each bot runs on its own. The chain will be coded and released once all ten bots, and any later ones, exist.
 
 ## Licence
 

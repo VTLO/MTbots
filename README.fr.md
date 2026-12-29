@@ -5,6 +5,8 @@
 <p align="center"><a href="mark3ter/"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></a></p>
 <p align="center"><a href="proch3ck/"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></a></p>
 
+> **État :** chaque MTbot est un outil indépendant, fonctionnel, testé et prêt pour la production. L’enchaînement complet arrivera bientôt : la gamme va de PreTrained#1 à #10 et nous en sommes au #4, donc patience !
+
 # ∇TLO MTbots
 
 Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : sans IA, sans clé d’API, sans jetons, sans frais. Chaque bot reçoit des données, fait son travail de la même façon à chaque fois et rend un résultat.
@@ -269,6 +271,12 @@ Node.js 22.2+, aucun paquet pour l’exécuter. Une seconde exécution sur la m�
 ### Crédits
 
 Méthodes commerciales recodées en règles à partir d’[agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Données publiques sous Licence Ouverte 2.0. Sans affiliation ni certification de Google ou d’un organisme public.
+
+## La suite : la chaîne (concept)
+
+<p align="center"><img src="assets/chain-fr.webp" alt="Concept 3D animé : les quatre bots se débloquent l’un après l’autre et construisent un pack pro ; les places 5 à 10 sont encore vides" width="100%"></p>
+
+Le but de MTbots : un pack professionnel construit bot après bot. Chaque maillon reprend les fichiers de l’exécution réussie précédente, et vous ne décrivez votre entreprise qu’une fois. **Ceci est un schéma, pas encore du code.** Aujourd’hui, chaque bot fonctionne seul. La chaîne sera codée et publiée quand les dix bots, et les éventuels suivants, existeront.
 
 ## Licence
 
