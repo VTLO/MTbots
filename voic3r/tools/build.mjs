@@ -7,7 +7,9 @@ const src = f => fs.readFileSync(url(f), 'utf8');
 const script = code => `<script>\n${code.replace(/<\/script/g, '<\\/script')}</script>`;
 
 const engine = ['g2p.js', 'dsp.js', 'synth.js', 'clone.js', 'worker.js'].map(src).join('\n');
-let html = src('app.html').replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${src('app.css')}</style>`);
+// Poppins (SIL Open Font License) is embedded so the page looks the same offline.
+const fonts = `/*\n${src('vendor/LICENSE-poppins')}*/\n` + [300, 500].map(w => `@font-face{font-family:Poppins;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(url(`vendor/poppins-latin-${w}-normal.woff2`)).toString('base64')}) format("woff2")}`).join('\n');
+let html = src('app.html').replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${fonts}\n${src('app.css')}</style>`);
 const data = `/*\n${src('vendor/NOTICE-cmudict.txt')}*/\nwindow.Voic3rWorker=${JSON.stringify(engine)};\nwindow.Voic3rDict="${fs.readFileSync(url('vendor/cmudict.txt.gz')).toString('base64')}";\n`;
 html = html.replace('<script src="prompts.js"></script>', () => `${script(data)}\n${script(src('prompts.js'))}`)
   .replace('<script src="app.js"></script>', () => script(src('app.js')));

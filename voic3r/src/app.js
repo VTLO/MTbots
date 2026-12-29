@@ -22,14 +22,26 @@ const T = {
   long:['Your own sounds are used. Around 15 minutes of clean audio gives a clearly better result than 4.','Ce sont vos propres sons qui sont utilisés. Environ 15 minutes d’audio propre donnent un résultat nettement meilleur que 4.']
 };
 const CARDS = [
-  [['1 · Record','1 · Enregistrer'], ['Read sentences aloud in a quiet room. 15 minutes is a good target.','Lisez des phrases dans une pièce calme. Visez 15 minutes.']],
-  [['2 · Clone','2 · Cloner'], ['Voic3r locates every sound in your recordings, using the transcript.','Voic3r repère chaque son dans vos enregistrements grâce à la transcription.']],
-  [['3 · Speak','3 · Parler'], ['Type any text: your sounds are cut and joined, pitch and rhythm are reshaped.','Tapez un texte : vos sons sont découpés et assemblés, hauteur et rythme sont refaits.']],
-  [['No AI','Sans IA'], ['No neural model: a short sample will not give a lifelike copy.','Aucun réseau de neurones : un court extrait ne donne pas une copie fidèle.']]
+  ['shield', ['Your voice, or one you have permission to use.','Votre voix, ou une voix que vous avez le droit d’utiliser.']],
+  ['mic', ['Read the sentence aloud. 15 minutes in total is a good target; the mark on the meter is 4 minutes.','Lisez la phrase à voix haute. Visez 15 minutes au total ; le repère de la jauge marque 4 minutes.']],
+  ['sine', ['Clone: Voic3r locates every sound in your recordings.','Cloner : Voic3r repère chaque son dans vos enregistrements.']],
+  ['play', ['Speak any text. Under 4 minutes of audio you hear a robotic synthesiser at your pitch, not your own sounds.','Faites dire un texte. Sous 4 minutes d’audio, vous entendez une synthèse robotique à votre hauteur, pas vos propres sons.']],
+  ['eq', ['Save the voice as a .voic3r file. It contains your recordings: share it with care.','Gardez la voix en fichier .voic3r. Il contient vos enregistrements : partagez-le avec prudence.']]
 ];
 let lang = store.get('voic3r.lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
 let takes = [], at = 0, custom = null, info = null, url = '', db = null, rec = null;
 const L = () => lang === 'fr' ? 1 : 0, t = k => T[k][L()];
+const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
+const tip = (node, text) => { node.title = text; node.setAttribute('aria-label', text); };
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+/* Small waveform of a recording, as bars. */
+const peaks = new WeakMap();
+function wave(cv, x) {
+  cv.width = 420; cv.height = 28; const g = cv.getContext('2d'), n = 70, step = Math.floor(x.length / n) || 1;
+  if (!peaks.has(x)) peaks.set(x, Array.from({ length:n }, (_, i) => { let m = 0; for (let k = i * step; k < Math.min(x.length, (i + 1) * step); k += 8) m = Math.max(m, Math.abs(x[k])); return m; }));
+  const v = peaks.get(x), top = Math.max(...v, .01);
+  g.fillStyle = '#3f8ba3'; v.forEach((a, i) => { const h = Math.max(2, a / top * 26); g.fillRect(i * 6, 14 - h / 2, 3, h); });
+}
 
 /* ---------------------------------------------------------------- storage */
 const open = () => new Promise(res => { try { const r = indexedDB.open('voic3r', 1); r.onupgradeneeded = () => r.result.createObjectStore('takes', { autoIncrement:true }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } });
@@ -43,12 +55,12 @@ if (window.Voic3rDict) worker.postMessage({ cmd:'dict', data:window.Voic3rDict }
 let seq = 0; const waiting = new Map();
 worker.onmessage = ({ data:m }) => {
   const w = waiting.get(m.id); if (!w) return;
-  if (m.stage) { const log = $('#log'); log.textContent += `[${m.stage.padEnd(6)}] ${m.message}\n`; log.scrollTop = log.scrollHeight; return; }
+  if (m.stage) { document.querySelectorAll('#pipe li').forEach(li => li.classList.toggle('on', li.dataset.s === m.stage)); return; }
   waiting.delete(m.id); m.error ? w.rej(new Error(m.error)) : w.res(m.out);
 };
 const ask = msg => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); worker.postMessage(Object.assign({ id }, msg)); });
 async function busy(fn) {
-  $('#err').textContent = ''; $('#work').hidden = false; const b = [$('#clone'), $('#say'), $('#save')]; b.forEach(x => x.disabled = true);
+  $('#err').textContent = ''; $('#work').hidden = false; document.querySelectorAll('#pipe li').forEach(li => li.classList.remove('on')); const b = [$('#clone'), $('#say'), $('#save')]; b.forEach(x => x.disabled = true);
   try { await fn(); } catch (e) { $('#err').textContent = e.message; }
   $('#work').hidden = true; b.forEach(x => x.disabled = false);
 }
@@ -69,16 +81,16 @@ async function toggle() {
   $('#err').textContent = '';
   const chunks = [], mr = new MediaRecorder(stream), ctx = new AudioContext(), an = ctx.createAnalyser(), data = new Float32Array(2048), cv = $('#scope'), g = cv.getContext('2d'), text = $('#prompt').textContent;
   an.fftSize = 2048; ctx.createMediaStreamSource(stream).connect(an);
-  let raf; const draw = () => { an.getFloatTimeDomainData(data); g.clearRect(0, 0, 900, 64); g.strokeStyle = '#3dff8f'; g.beginPath(); for (let i = 0; i < 900; i++) { const y = 32 - data[i * 2] * 60; i ? g.lineTo(i, y) : g.moveTo(i, y); } g.stroke(); raf = requestAnimationFrame(draw); }; draw();
+  let raf; const draw = () => { an.getFloatTimeDomainData(data); g.clearRect(0, 0, 900, 72); g.fillStyle = '#bfeaf7'; let loud = 0; for (let i = 0; i < 100; i++) { let m = 0; for (let k = i * 20; k < i * 20 + 20; k++) m = Math.max(m, Math.abs(data[k])); loud = Math.max(loud, m); const h = Math.max(3, Math.min(70, m * 140)); g.fillRect(i * 9, 36 - h / 2, 4, h); } energy = Math.max(energy, loud * 3); raf = requestAnimationFrame(draw); }; draw();
   mr.ondataavailable = e => chunks.push(e.data);
   mr.onstop = async () => {
-    cancelAnimationFrame(raf); ctx.close(); stream.getTracks().forEach(k => k.stop()); rec = null; label();
+    cancelAnimationFrame(raf); g.clearRect(0, 0, 900, 72); ctx.close(); stream.getTracks().forEach(k => k.stop()); rec = null; label();
     try { const a = await decode(new Blob(chunks)); if (a.samples.length / a.sr < .8) return; await add(Object.assign(a, { text, lang:$('#vlang').value })); at++; showPrompt(); }
     catch (e) { $('#err').textContent = e.message; }
   };
   rec = mr; mr.start(); label();
 }
-function label() { $('#rec').textContent = t(rec ? 'stop' : 'rec'); $('#rec').classList.toggle('on', !!rec); }
+function label() { $('#rec use').setAttribute('href', rec ? '#i-stop' : '#i-mic'); tip($('#rec'), t(rec ? 'stop' : 'rec')); $('#rec').classList.toggle('on', !!rec); }
 async function decode(blob) {
   const ctx = new AudioContext();
   try { const buf = await ctx.decodeAudioData(await blob.arrayBuffer()); const x = new Float32Array(buf.length); for (let c = 0; c < buf.numberOfChannels; c++) buf.getChannelData(c).forEach((v, i) => { x[i] += v / buf.numberOfChannels; }); return { samples:x, sr:buf.sampleRate }; }
@@ -99,12 +111,13 @@ async function importFiles(files) {
 function renderTakes() {
   const mine = takes.filter(k => k.lang === $('#vlang').value), sec = mine.reduce((n, k) => n + k.samples.length / k.sr, 0);
   $('#secs').style.width = Math.min(100, sec / 9) + '%';
-  $('#count').textContent = `${mine.length} ${L() ? 'phrase' : 'sentence'}${mine.length > 1 ? 's' : ''} · ${Math.floor(sec / 60)} min ${Math.round(sec % 60)} s / 15 min (${L() ? 'repère : 4 min' : 'mark: 4 min'})`;
+  $('#count').textContent = `${clock(sec)} / 15:00`;
   $('#takes').replaceChildren(...mine.slice().reverse().map(k => {
-    const li = el('li'), play = el('button', { type:'button', className:'ghost', textContent:'▶' }), del = el('button', { type:'button', className:'ghost', textContent:'✕' });
-    play.onclick = () => { const c = new AudioContext(), b = c.createBuffer(1, k.samples.length, k.sr); b.copyToChannel(k.samples, 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = () => c.close(); s.start(); };
+    const li = el('li', { title:k.text }), play = el('button', { type:'button', className:'ib' }), del = el('button', { type:'button', className:'ib' }), cv = el('canvas');
+    play.append(icon('play')); del.append(icon('x')); tip(play, k.text); tip(del, t('clear')); wave(cv, k.samples);
+    play.onclick = () => { const c = new AudioContext(), b = c.createBuffer(1, k.samples.length, k.sr); b.copyToChannel(k.samples, 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.onended = () => c.close(); energy = 1; s.start(); };
     del.onclick = async () => { await tx('readwrite', s => s.delete(k.key)); takes = takes.filter(x => x !== k); renderTakes(); showPrompt(); };
-    li.append(play, el('span', { textContent:k.text, title:k.text }), del); return li;
+    li.append(play, cv, del); return li;
   }));
 }
 
@@ -112,44 +125,46 @@ function renderTakes() {
 function renderVoice() {
   if (!info) return;
   $('#speakbox').hidden = false;
-  const stat = (v, k) => { const d = el('div'); d.append(el('b', { textContent:v }), el('small', { textContent:k })); return d; };
-  $('#stats').replaceChildren(stat(`${info.f0.toFixed(0)} Hz`, L() ? 'hauteur médiane' : 'median pitch'), stat(`×${(1 / info.rate).toFixed(2)}`, L() ? 'débit' : 'speaking rate'),
-    stat(`${Math.floor(info.seconds / 60)}:${String(Math.round(info.seconds % 60)).padStart(2, '0')}`, L() ? 'audio analysé' : 'audio analysed'), stat(info.missing.length, L() ? 'sons manquants' : 'sounds missing'));
-  $('#advice').textContent = t(info.seconds < info.min ? 'short' : 'long');
+  const stat = (n, v, k) => { const d = el('div'); d.append(icon(n), el('b', { textContent:v })); tip(d, k); return d; };
+  const own = info.seconds >= info.min;
+  $('#stats').replaceChildren(stat('pitch', `${info.f0.toFixed(0)} Hz`, L() ? 'Hauteur médiane' : 'Median pitch'), stat('speed', `×${(1 / info.rate).toFixed(2)}`, L() ? 'Débit' : 'Speaking rate'),
+    stat('bars', clock(info.seconds), L() ? 'Audio analysé' : 'Audio analysed'), stat(own ? 'mic' : 'sine', own ? '✓' : `${clock(info.seconds)} < 4:00`, t(own ? 'long' : 'short')));
   if (!$('#text').value || $('#text').value === T.sample[1 - L()]) $('#text').value = t('sample');
 }
 async function doClone() {
   if (!$('#consent').checked) { $('#err').textContent = t('needConsent'); return; }
   const mine = takes.filter(k => k.lang === $('#vlang').value);
   if (!mine.length) { $('#err').textContent = t('needTake'); return; }
-  $('#log').textContent = '';
   await busy(async () => { info = await ask({ cmd:'clone', clips:mine.map(k => ({ samples:k.samples, sr:k.sr, text:k.text, lang:k.lang })) }); renderVoice(); $('#speakbox').scrollIntoView({ behavior:'smooth' }); });
 }
 async function doSay() {
   if (!$('#consent').checked) { $('#err').textContent = t('needConsent'); return; }
   await busy(async () => {
-    const r = await ask({ cmd:'speak', text:$('#text').value, opts:{ speed:+$('#speed').value, pitch:+$('#pitch').value, expression:+$('#expr').value, mode:$('#mode').value } });
+    const r = await ask({ cmd:'speak', text:$('#text').value, opts:{ speed:+$('#speed').value, pitch:+$('#pitch').value, expression:+$('#expr').value, mode:$('#mode [aria-pressed=true]').dataset.v } });
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(new Blob([r.wav], { type:'audio/wav' }));
-    $('#audio').src = url; $('#audio').hidden = false; $('#audio').play().catch(() => {}); $('#dl').href = url; $('#dl').hidden = false;
+    $('#audio').src = url; $('#audio').hidden = false; $('#audio').play().then(() => { energy = 1; }).catch(() => {}); $('#dl').href = url; $('#dl').hidden = false;
     const c = r.coverage, pc = v => Math.round(v * 100);
     $('#mixbox').hidden = false; $('#m1').style.width = pc(c.exact) + '%'; $('#m2').style.width = pc(c.borrowed) + '%'; $('#m3').style.width = pc(c.synthetic) + '%';
-    $('#mixtext').textContent = L() ? `Vos sons, même contexte ${pc(c.exact)} % · vos sons, autre contexte ${pc(c.borrowed)} % · synthèse ${pc(c.synthetic)} %` : `Your sounds, same context ${pc(c.exact)}% · your sounds, other context ${pc(c.borrowed)}% · synthesiser ${pc(c.synthetic)}%`;
+    tip($('#mixbox'), L() ? `Vos sons, même contexte ${pc(c.exact)} % · autre contexte ${pc(c.borrowed)} % · synthèse ${pc(c.synthetic)} %` : `Your sounds, same context ${pc(c.exact)}% · other context ${pc(c.borrowed)}% · synthesiser ${pc(c.synthetic)}%`);
   });
 }
 
 function translate() {
   document.documentElement.lang = lang; $('#lang').setAttribute('aria-checked', lang === 'fr');
   document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t(n.dataset.t); });
-  const mode = $('#mode').value || 'auto';
-  $('#mode').replaceChildren(...['auto', 'record', 'synth'].map(v => el('option', { value:v, textContent:t(v) }))); $('#mode').value = mode;
-  $('#cards').replaceChildren(...CARDS.map((c, i) => { const d = el('div'); d.style.animationDelay = i * .12 + 's'; d.append(el('h3', { textContent:c[0][L()] }), el('p', { textContent:c[1][L()] })); return d; }));
+  document.querySelectorAll('[data-a]').forEach(n => { if (T[n.dataset.a]) tip(n, t(n.dataset.a)); });
+  $('#lang b').textContent = lang.toUpperCase();
+  $('#cards').replaceChildren(...CARDS.map(c => { const d = el('div'); d.append(icon(c[0]), el('p', { textContent:c[1][L()] })); return d; }));
   label(); renderTakes(); renderVoice();
 }
 
 $('#lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('voic3r.lang', lang); translate(); };
 $('#help').onclick = () => $('#intro').showModal();
-$('#go').onclick = () => { $('#intro').close(); store.set('voic3r.seen', '1'); };
+$('#go').onclick = () => $('#intro').close();
+const segment = (box, value) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === value));
+$('#vseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#vlang').value = b.dataset.v; segment($('#vseg'), b.dataset.v); $('#vlang').onchange(); };
+$('#mode').onclick = e => { const b = e.target.closest('button'); if (b) segment($('#mode'), b.dataset.v); };
 $('#vlang').onchange = () => { custom = null; at = 0; store.set('voic3r.vlang', $('#vlang').value); renderTakes(); showPrompt(); };
 $('#rec').onclick = toggle;
 $('#skip').onclick = () => { at++; showPrompt(); };
@@ -161,16 +176,39 @@ $('#say').onclick = doSay;
 $('#open').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (!$('#consent').checked) { $('#err').textContent = t('needConsent'); return; }
-  $('#log').textContent = '';
   await busy(async () => { info = await ask({ cmd:'load', json:await f.text() }); renderVoice(); });
 };
 $('#save').onclick = () => busy(async () => { const { json } = await ask({ cmd:'save' }); const u = URL.createObjectURL(new Blob([json], { type:'application/json' })); el('a', { href:u, download:'my-voice.voic3r' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); });
+
+/* ---------------------------------------------------------- the wave field */
+let energy = 0;
+function sea() {
+  const cv = $('#sea'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W = 0, H = 0;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  const draw = ms => {
+    const time = still ? 4 : ms / 2600, lines = 26, amp = H * (.26 + Math.min(1, energy) * .16);
+    g.clearRect(0, 0, W, H); energy *= .965; if (!$('#audio').paused) energy = Math.max(energy, .7);
+    for (let i = 0; i < lines; i++) {
+      const k = i / (lines - 1);
+      g.beginPath();
+      for (let x = 0; x <= W; x += 6) {
+        const u = x / W, crest = Math.exp(-(((u - .42 - .05 * Math.sin(time * .5)) / .17) ** 2));
+        const y = H * (.38 + k * .5) - crest * amp * (1 - k * .8) * (1 + .18 * Math.sin(u * 14 - time * 2 + k * 3)) + Math.sin(u * 7 + time + k * 5) * H * .045;
+        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.strokeStyle = `rgba(${Math.round(190 - k * 120)},${Math.round(232 - k * 80)},${Math.round(247 - k * 60)},${.85 - k * .6})`;
+      g.lineWidth = i % 5 ? .8 : 1.6; g.shadowColor = '#7fd6ee'; g.shadowBlur = i % 5 ? 0 : 10; g.stroke();
+    }
+    if (!still) requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', () => { size(); if (still) draw(0); }); requestAnimationFrame(draw);
+}
 
 (async () => {
   $('#vlang').value = store.get('voic3r.vlang') || lang; store.set('voic3r.vlang', $('#vlang').value);
   db = await open();
   if (db) { const keys = await tx('readonly', s => s.getAllKeys()) || [], all = await tx('readonly', s => s.getAll()) || []; takes = all.map((k, i) => Object.assign(k, { key:keys[i] })); }
-  translate(); showPrompt();
-  if (!store.get('voic3r.seen') && $('#intro').showModal) $('#intro').showModal();
+  segment($('#vseg'), $('#vlang').value); translate(); showPrompt(); sea();
 })();
 })();

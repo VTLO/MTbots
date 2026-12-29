@@ -8,96 +8,74 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <span class="logo">∇TLO <b>MTbots</b></span>
-  <button id="help" class="ghost" data-t="guide"></button>
-</header>
-<div class="heroline">
-  <div class="banner" aria-hidden="true">
-    <svg class="bot" viewBox="0 0 160 170">
-      <g class="bob">
-        <path d="M80 8v18" stroke="#fff" stroke-width="3"/><circle class="led" cx="80" cy="8" r="6" fill="#ff3dd0"/>
-        <rect x="36" y="26" width="88" height="62" rx="18" fill="#14161c" stroke="#2fd6ff" stroke-width="3"/>
-        <g class="eyes" fill="#3dff8f"><rect x="54" y="48" width="18" height="12" rx="4"/><rect x="88" y="48" width="18" height="12" rx="4"/></g>
-        <path d="M64 74h32" stroke="#2fd6ff" stroke-width="3" stroke-linecap="round"/>
-        <rect x="46" y="96" width="68" height="54" rx="10" fill="#14161c" stroke="#fff" stroke-width="3"/>
-        <path d="M68 112h24l-12 20z" fill="none" stroke="#2fd6ff" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M46 108L24 128" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-        <g class="arm"><path d="M114 108l20-10" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="128" y="70" width="20" height="30" rx="10" fill="#ff3dd0"/><path d="M138 100v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-        <path d="M62 150v14M98 150v14" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      </g>
-    </svg>
-    <div>
-      <p class="k">MTBOT #2 · PRETRAINED#1</p>
-      <h1 class="glitch" data-x="Voic3r">Voic3r</h1>
-      <p class="sub">Voice Clon3r — <span data-t="sub"></span></p>
-    </div>
-    <i class="scan"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-eq" viewBox="0 0 48 48" fill="currentColor"><rect x="6" y="38" width="7" height="4"/><rect x="6" y="32" width="7" height="4"/><rect x="6" y="26" width="7" height="4"/><rect x="6" y="20" width="7" height="4"/><rect x="16" y="38" width="7" height="4"/><rect x="16" y="32" width="7" height="4"/><rect x="16" y="26" width="7" height="4"/><rect x="16" y="20" width="7" height="4"/><rect x="16" y="14" width="7" height="4"/><rect x="16" y="8" width="7" height="4"/><rect x="26" y="38" width="7" height="4"/><rect x="26" y="32" width="7" height="4"/><rect x="26" y="26" width="7" height="4"/><rect x="36" y="38" width="7" height="4"/><rect x="36" y="32" width="7" height="4"/><rect x="36" y="26" width="7" height="4"/><rect x="36" y="20" width="7" height="4"/></symbol><symbol id="i-bars" viewBox="0 0 48 48" fill="currentColor"><rect x="3" y="21" width="3" height="6" rx="1"/><rect x="9" y="15" width="3" height="18" rx="1"/><rect x="15" y="7" width="3" height="34" rx="1"/><rect x="21" y="13" width="3" height="22" rx="1"/><rect x="27" y="19" width="3" height="10" rx="1"/><rect x="33" y="9" width="3" height="30" rx="1"/><rect x="39" y="16" width="3" height="16" rx="1"/><rect x="45" y="20" width="3" height="8" rx="1"/></symbol><symbol id="i-sine" viewBox="0 0 48 48" fill="currentColor"><path d="M5 24C9 4 20 4 24 24Z"/><path d="M24 24C28 44 39 44 43 24Z"/><rect x="1" y="22.6" width="46" height="2.8" rx="1.4"/></symbol><symbol id="i-pulse" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 30h6l3 3 6-12 6 16 6-28 6 24 4-6h5"/></symbol><symbol id="i-coil" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c6 0 4 26 9 26s4-30 9-30 4 30 9 30 4-28 8-28 2 24 7 24"/></symbol><symbol id="i-spikes" viewBox="0 0 48 48" fill="currentColor"><rect x="4" y="20" width="3" height="8" rx="1"/><rect x="10" y="11" width="3" height="26" rx="1"/><rect x="16" y="17" width="3" height="14" rx="1"/><rect x="22" y="4" width="3" height="40" rx="1"/><rect x="28" y="15" width="3" height="18" rx="1"/><rect x="34" y="8" width="3" height="32" rx="1"/><rect x="40" y="18" width="3" height="12" rx="1"/><rect x="1" y="23" width="46" height="2"/></symbol><symbol id="i-mic" viewBox="0 0 48 48" fill="currentColor"><rect x="18" y="5" width="12" height="24" rx="6"/><path d="M11 23c0 17 26 17 26 0M24 36v7M17 43h14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol><symbol id="i-stop" viewBox="0 0 48 48" fill="currentColor"><rect x="12" y="12" width="24" height="24" rx="4"/></symbol><symbol id="i-play" viewBox="0 0 48 48" fill="currentColor"><path d="M15 9v30l24-15z"/></symbol><symbol id="i-next" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h24l-6-7M38 32H14l6 7"/></symbol><symbol id="i-up" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V9M15 17l9-9 9 9M8 33v8h32v-8"/></symbol><symbol id="i-down" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v24M15 23l9 9 9-9M8 33v8h32v-8"/></symbol><symbol id="i-text" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h30M9 20h30M9 29h30M9 38h18"/></symbol><symbol id="i-open" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13l5 6h20v22H5z"/></symbol><symbol id="i-trash" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13h28M19 13V8h10v5M14 13l2 28h16l2-28"/></symbol><symbol id="i-x" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 13l22 22M35 13L13 35"/></symbol><symbol id="i-shield" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l16 6v12c0 10-7 17-16 21C15 40 8 33 8 23V11z"/><path d="M16 24l6 6 11-12"/></symbol><symbol id="i-speed" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36a18 18 0 1 1 32 0M24 28l9-10"/></symbol><symbol id="i-pitch" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 40V9M8 17l8-8 8 8M33 8v31M25 31l8 8 8-8"/></symbol><symbol id="i-help" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17c0-10 15-10 15-1 0 7-8 6-8 14"/><circle cx="24" cy="40" r="1.6"/></symbol></svg>
+<div class="hero">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <h1 class="sr">Voic3r</h1>
+  <div class="corner">
+    <button id="help" class="ib" type="button" data-a="guide" ><svg class="ic " aria-hidden="true"><use href="#i-help"/></svg></button>
+    <button id="lang" class="ib lg" role="switch" aria-checked="false" aria-label="Français / English"><b>EN</b></button>
   </div>
-  <button id="lang" class="switch" role="switch" aria-checked="false" aria-label="Français / English"><span>EN</span><i></i><span>FR</span></button>
 </div>
-
 <main>
   <section class="panel">
-    <h2><b>1</b><span data-t="s1"></span></h2>
+    <h2 data-a="s1" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-shield"/></svg><i></i></h2>
     <label class="consent"><input id="consent" type="checkbox"><span data-t="consent"></span></label>
   </section>
 
   <section class="panel">
-    <h2><b>2</b><span data-t="s2"></span></h2>
-    <label class="note" for="vlang" data-t="vlang"></label>
-    <select id="vlang"><option value="fr">Français</option><option value="en">English</option></select>
+    <h2 data-a="s2" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-bars"/></svg><i></i></h2>
+    <div class="seg" id="vseg" data-a="vlang"><button type="button" data-v="fr">FR</button><button type="button" data-v="en">EN</button></div>
+    <select id="vlang" hidden><option value="fr">FR</option><option value="en">EN</option></select>
     <p id="prompt" class="prompt"></p>
-    <div class="row">
-      <button id="rec" class="btn rec" type="button"></button>
-      <button id="skip" class="ghost" type="button" data-t="skip"></button>
-      <label class="ghost"><span data-t="wavs"></span><input id="wavs" type="file" accept="audio/*,.txt" multiple hidden></label>
-      <button id="own" class="ghost" type="button" data-t="own"></button>
+    <div class="row center">
+      <button id="skip" class="ib" type="button" data-a="skip" ><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="rec" class="ib xl rec" type="button" data-a="rec" ><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button id="own" class="ib" type="button" data-a="own" ><svg class="ic " aria-hidden="true"><use href="#i-text"/></svg></button>
+      <label class="ib" data-a="wavs"><svg class="ic " aria-hidden="true"><use href="#i-up"/></svg><input id="wavs" type="file" accept="audio/*,.txt" multiple hidden></label>
     </div>
-    <canvas id="scope" width="900" height="64"></canvas>
-    <div class="meter"><i id="secs"></i><s style="left:26.7%"></s></div>
-    <p id="count" class="note"></p>
+    <canvas id="scope" width="900" height="72" aria-hidden="true"></canvas>
+    <div class="meter"><i id="secs"></i><s></s></div>
+    <p id="count" class="num"></p>
     <ol id="takes" class="takes"></ol>
-    <div class="row">
-      <button id="clone" class="btn" type="button" data-t="clone"></button>
-      <label class="ghost"><span data-t="open"></span><input id="open" type="file" accept=".voic3r,application/json" hidden></label>
-      <button id="clear" class="ghost" type="button" data-t="clear"></button>
+    <div class="row center">
+      <label class="ib" data-a="open"><svg class="ic " aria-hidden="true"><use href="#i-open"/></svg><input id="open" type="file" accept=".voic3r,application/json" hidden></label>
+      <button id="clone" class="ib xl go" type="button" data-a="clone" ><svg class="ic " aria-hidden="true"><use href="#i-sine"/></svg></button>
+      <button id="clear" class="ib" type="button" data-a="clear" ><svg class="ic " aria-hidden="true"><use href="#i-trash"/></svg></button>
     </div>
     <p id="err" class="err" role="alert"></p>
-    <div id="work" hidden>
-      <div class="busy"><span class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i></span><span data-t="working"></span></div>
-      <pre id="log" class="log" aria-live="polite"></pre>
+    <div id="work" hidden role="status" data-a="working">
+      <div class="eqz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ol id="pipe" class="pipe"><li data-s="listen"><svg class="ic " aria-hidden="true"><use href="#i-bars"/></svg></li><li data-s="pitch"><svg class="ic " aria-hidden="true"><use href="#i-pitch"/></svg></li><li data-s="align"><svg class="ic " aria-hidden="true"><use href="#i-spikes"/></svg></li><li data-s="tempo"><svg class="ic " aria-hidden="true"><use href="#i-speed"/></svg></li></ol>
     </div>
   </section>
 
   <section id="speakbox" class="panel" hidden>
-    <h2><b>3</b><span data-t="s3"></span></h2>
+    <h2 data-a="s3" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-coil"/></svg><i></i></h2>
     <div id="stats" class="stats"></div>
-    <p id="advice" class="w"></p>
-    <p><textarea id="text"></textarea></p>
+    <textarea id="text" data-a="s3"></textarea>
     <div class="sliders">
-      <label><span data-t="speed"></span><input id="speed" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
-      <label><span data-t="pitch"></span><input id="pitch" type="range" min="-6" max="6" step="1" value="0"></label>
-      <label><span data-t="expr"></span><input id="expr" type="range" min="0" max="2" step="0.1" value="1"></label>
-      <label><span data-t="mode"></span><select id="mode"></select></label>
+      <label data-a="speed"><svg class="ic " aria-hidden="true"><use href="#i-speed"/></svg><input id="speed" type="range" min="0.6" max="1.5" step="0.05" value="1" data-a="speed"></label>
+      <label data-a="pitch"><svg class="ic " aria-hidden="true"><use href="#i-pitch"/></svg><input id="pitch" type="range" min="-6" max="6" step="1" value="0" data-a="pitch"></label>
+      <label data-a="expr"><svg class="ic " aria-hidden="true"><use href="#i-pulse"/></svg><input id="expr" type="range" min="0" max="2" step="0.1" value="1" data-a="expr"></label>
     </div>
-    <div class="row">
-      <button id="say" class="btn big" type="button" data-t="say"></button>
-      <a id="dl" class="btn alt" hidden download="voic3r.wav" data-t="dlwav"></a>
-      <button id="save" class="btn alt" type="button" data-t="save"></button>
+    <div class="seg icons" id="mode" data-a="mode"><button type="button" data-v="auto" data-a="auto" aria-pressed="true"><b>A</b></button><button type="button" data-v="record" data-a="record"><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" data-v="synth" data-a="synth"><svg class="ic " aria-hidden="true"><use href="#i-sine"/></svg></button></div>
+    <div class="row center">
+      <a id="dl" class="ib" hidden download="voic3r.wav" data-a="dlwav"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a>
+      <button id="say" class="ib xl go" type="button" data-a="say" ><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="save" class="ib" type="button" data-a="save" ><svg class="ic " aria-hidden="true"><use href="#i-eq"/></svg></button>
     </div>
     <audio id="audio" controls hidden></audio>
-    <div id="mixbox" hidden><div class="mix"><i id="m1" style="background:var(--ok)"></i><i id="m2" style="background:var(--ac)"></i><i id="m3" style="background:var(--am)"></i></div><p id="mixtext" class="note"></p></div>
+    <div id="mixbox" class="mix" hidden><i id="m1"></i><i id="m2"></i><i id="m3"></i></div>
   </section>
-  <p class="note" data-t="privacy"></p>
 </main>
 
 <dialog id="intro">
-  <h2 data-t="introTitle"></h2>
   <div id="cards" class="intro"></div>
-  <button id="go" class="btn" type="button" data-t="go"></button>
+  <p class="note" data-t="privacy"></p>
+  <button id="go" class="ib" type="button" data-a="go"><svg class="ic " aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
-<footer>© VTLO · ∇TLO · MTbots — <span data-t="foot"></span></footer>
+<footer>© VTLO · ∇TLO</footer>
 <script src="prompts.js"></script>
 <script src="app.js"></script>
 </body>
