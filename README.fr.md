@@ -7,6 +7,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 | # | Bot | Mission | État |
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.1.0 |
+| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
 
 ## Démarrer
 

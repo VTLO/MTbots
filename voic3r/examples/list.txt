@@ -1,0 +1,2 @@
+take1.wav|Bonjour, voici ma voix, enregistrée dans une pièce calme.
+take2.wav|Le petit chat dort sur la grande chaise bleue du salon.

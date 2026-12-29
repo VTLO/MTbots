@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voic3r — MTbot#2 Voice Clon3r</title>
+<meta name="description" content="Code-only voice cloning bot: record, clone, speak any text. Offline, no AI, no account, no fee.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">∇TLO <b>MTbots</b></span>
+  <button id="help" class="ghost" data-t="guide"></button>
+</header>
+<div class="heroline">
+  <div class="banner" aria-hidden="true">
+    <svg class="bot" viewBox="0 0 160 170">
+      <g class="bob">
+        <path d="M80 8v18" stroke="#fff" stroke-width="3"/><circle class="led" cx="80" cy="8" r="6" fill="#ff3dd0"/>
+        <rect x="36" y="26" width="88" height="62" rx="18" fill="#14161c" stroke="#2fd6ff" stroke-width="3"/>
+        <g class="eyes" fill="#3dff8f"><rect x="54" y="48" width="18" height="12" rx="4"/><rect x="88" y="48" width="18" height="12" rx="4"/></g>
+        <path d="M64 74h32" stroke="#2fd6ff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="46" y="96" width="68" height="54" rx="10" fill="#14161c" stroke="#fff" stroke-width="3"/>
+        <path d="M68 112h24l-12 20z" fill="none" stroke="#2fd6ff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 108L24 128" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <g class="arm"><path d="M114 108l20-10" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="128" y="70" width="20" height="30" rx="10" fill="#ff3dd0"/><path d="M138 100v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+        <path d="M62 150v14M98 150v14" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div>
+      <p class="k">MTBOT #2 · PRETRAINED#1</p>
+      <h1 class="glitch" data-x="Voic3r">Voic3r</h1>
+      <p class="sub">Voice Clon3r — <span data-t="sub"></span></p>
+    </div>
+    <i class="scan"></i>
+  </div>
+  <button id="lang" class="switch" role="switch" aria-checked="false" aria-label="Français / English"><span>EN</span><i></i><span>FR</span></button>
+</div>
+
+<main>
+  <section class="panel">
+    <h2><b>1</b><span data-t="s1"></span></h2>
+    <label class="consent"><input id="consent" type="checkbox"><span data-t="consent"></span></label>
+  </section>
+
+  <section class="panel">
+    <h2><b>2</b><span data-t="s2"></span></h2>
+    <label class="note" for="vlang" data-t="vlang"></label>
+    <select id="vlang"><option value="fr">Français</option><option value="en">English</option></select>
+    <p id="prompt" class="prompt"></p>
+    <div class="row">
+      <button id="rec" class="btn rec" type="button"></button>
+      <button id="skip" class="ghost" type="button" data-t="skip"></button>
+      <label class="ghost"><span data-t="wavs"></span><input id="wavs" type="file" accept="audio/*,.txt" multiple hidden></label>
+      <button id="own" class="ghost" type="button" data-t="own"></button>
+    </div>
+    <canvas id="scope" width="900" height="64"></canvas>
+    <div class="meter"><i id="secs"></i><s style="left:26.7%"></s></div>
+    <p id="count" class="note"></p>
+    <ol id="takes" class="takes"></ol>
+    <div class="row">
+      <button id="clone" class="btn" type="button" data-t="clone"></button>
+      <label class="ghost"><span data-t="open"></span><input id="open" type="file" accept=".voic3r,application/json" hidden></label>
+      <button id="clear" class="ghost" type="button" data-t="clear"></button>
+    </div>
+    <p id="err" class="err" role="alert"></p>
+    <div id="work" hidden>
+      <div class="busy"><span class="wave"><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.4s"></i></span><span data-t="working"></span></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section id="speakbox" class="panel" hidden>
+    <h2><b>3</b><span data-t="s3"></span></h2>
+    <div id="stats" class="stats"></div>
+    <p id="advice" class="w"></p>
+    <p><textarea id="text"></textarea></p>
+    <div class="sliders">
+      <label><span data-t="speed"></span><input id="speed" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
+      <label><span data-t="pitch"></span><input id="pitch" type="range" min="-6" max="6" step="1" value="0"></label>
+      <label><span data-t="expr"></span><input id="expr" type="range" min="0" max="2" step="0.1" value="1"></label>
+      <label><span data-t="mode"></span><select id="mode"></select></label>
+    </div>
+    <div class="row">
+      <button id="say" class="btn big" type="button" data-t="say"></button>
+      <a id="dl" class="btn alt" hidden download="voic3r.wav" data-t="dlwav"></a>
+      <button id="save" class="btn alt" type="button" data-t="save"></button>
+    </div>
+    <audio id="audio" controls hidden></audio>
+    <div id="mixbox" hidden><div class="mix"><i id="m1" style="background:var(--ok)"></i><i id="m2" style="background:var(--ac)"></i><i id="m3" style="background:var(--am)"></i></div><p id="mixtext" class="note"></p></div>
+  </section>
+  <p class="note" data-t="privacy"></p>
+</main>
+
+<dialog id="intro">
+  <h2 data-t="introTitle"></h2>
+  <div id="cards" class="intro"></div>
+  <button id="go" class="btn" type="button" data-t="go"></button>
+</dialog>
+<footer>© VTLO · ∇TLO · MTbots — <span data-t="foot"></span></footer>
+<script src="prompts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

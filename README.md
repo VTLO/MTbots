@@ -7,6 +7,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | # | Bot | Job | State |
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.1.0 |
+| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Records a voice and makes it say any text, offline | 1.0.0 |
 
 ## Get started
 

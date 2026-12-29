@@ -1,3 +1,7 @@
 out/
 node_modules/
 .DS_Store
+# personal voices and recordings never go to the repo
+*.voic3r
+*.wav
+takes/
