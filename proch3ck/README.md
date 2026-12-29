@@ -26,7 +26,7 @@ Both APIs are free and need no key. Only the activity code and a map point leave
 
 ## Commercial suite
 
-| Module | Method from agency-agents | Runs on |
+| Module | Method | Runs on |
 |---|---|---|
 | Competitive reading, opportunities and threats, 30·60·90 plan | business strategist | registry figures |
 | Offer value equation | offer and lead gen strategist | your scores |
@@ -52,6 +52,6 @@ Node.js 22.2+, no package needed to run. A second run on the same question lists
 
 ## Credits
 
-Commercial methods recoded as rules from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
+Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
 
 © VTLO — [MIT](../LICENSE).

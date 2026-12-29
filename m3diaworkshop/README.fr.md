@@ -44,4 +44,4 @@ Il faut Node.js 18+ et ffmpeg installé.
 
 ## Crédits
 
-Recettes issues de [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). Cœur [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) embarqué (**GPL**) ; [aide-mémoire ffmpeg.sh](LICENSE-ffmpeg.sh.txt) de Julien Le Coupanec (MIT) ; [police DejaVu](src/LICENSE-DejaVu.txt). Ce dossier est sous [GPL-3.0](LICENSE).
+Recettes issues de [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). Cœur [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) embarqué (**GPL**) ; [police DejaVu](src/LICENSE-DejaVu.txt). Ce dossier est sous [GPL-3.0](LICENSE).

@@ -49,7 +49,7 @@ export const SOURCE_NOTE = 'Sources : API Recherche d’entreprises et geo.api.g
 export function report(res, extra = {}) {
   const { s, market, project, trade } = res;
   const kpi = [['Concurrents', s.count, '#1a73e8'], ['Ouverts < 3 ans', `${s.recentShare} %`, '#d93025'], ['Âge médian', s.age == null ? '—' : `${s.age} ans`, '#188038'], ['CA médian publié', s.revenue == null ? '—' : eur(s.revenue), '#e37400']];
-  const block = (p) => `<section><h2>${esc(p.name)}</h2><small>${esc(p.source)}</small>${p.basis === 'waiting' ? `<p>En attente de : ${esc(p.missing.join(' · '))}</p>` : `<ul>${[...p.items, ...p.notes].map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`}</section>`;
+  const block = (p) => `<section><h2>${esc(p.name)}</h2>${p.basis === 'waiting' ? `<p>En attente de : ${esc(p.missing.join(' · '))}</p>` : `<ul>${[...p.items, ...p.notes].map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`}</section>`;
   return `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProCh3ck — ${esc(project.name)}</title>
 <style>body{font:15px/1.55 system-ui,sans-serif;color:#3c4043;background:#f8f9fa;max-width:900px;margin:auto;padding:24px}h1{font-weight:400}.k{display:flex;flex-wrap:wrap}.k div{flex:1;min-width:150px;color:#fff;padding:14px 18px;font-size:13px}.k b{display:block;font-size:30px;font-weight:400}section{background:#fff;border:1px solid #dadce0;border-radius:12px;padding:6px 18px;margin:14px 0}h2{font-size:18px;font-weight:500;margin-bottom:0}small{color:#80868b}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}td,th{border-bottom:1px solid #e8eaed;padding:6px;text-align:left}</style>
 <h1>${esc(project.name)}</h1><p>${esc(trade)} (${esc(market.naf)}) · ${esc(market.centre.name)} · ${market.radius} km · relevé du ${esc(market.date)}${market.partial ? ` · échantillon : ${market.read} fiches lues sur ${market.total}` : ''}</p>
@@ -59,7 +59,7 @@ ${extra.sites?.length ? `<section><h2>Sites web</h2><ul>${extra.sites.map((w) =>
 ${extra.fresh ? `<section><h2>Nouveaux depuis le relevé précédent</h2><ul>${extra.fresh.filter((b) => b.listed).map((b) => `<li>${esc(b.name)} — ${esc(b.town)}, ${b.km} km</li>`).join('') || '<li>Aucun établissement listable.</li>'}</ul></section>` : ''}
 ${res.playbooks.map(block).join('')}
 <h2>Les plus proches</h2><table><tr><th>Nom</th><th>Commune</th><th>km</th><th>Depuis</th></tr>${market.businesses.filter((b) => b.listed).slice(0, 25).map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.town)}</td><td>${b.km}</td><td>${b.created ?? ''}</td></tr>`).join('')}</table>
-<p><small>${SOURCE_NOTE}<br>Méthodes adaptées d’agency-agents (MIT). ProCh3ck · © VTLO · ∇TLO MTbots</small></p></html>`;
+<p><small>${SOURCE_NOTE}<br>ProCh3ck · © VTLO · ∇TLO MTbots</small></p></html>`;
 }
 
 export const slug = (v) => plain(v).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projet';

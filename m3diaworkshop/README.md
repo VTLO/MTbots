@@ -44,4 +44,4 @@ It needs Node.js 18+ and ffmpeg installed.
 
 ## Credits
 
-Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [ffmpeg.sh cheatsheet](LICENSE-ffmpeg.sh.txt) by Julien Le Coupanec (MIT); [DejaVu font](src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](LICENSE).
+Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [DejaVu font](src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](LICENSE).

@@ -85,7 +85,7 @@ function chart() {
 function detail() {
   const p = res.playbooks.find((x) => x.id === open), box = $('#detail');
   box.hidden = !p; if (!p) return;
-  box.replaceChildren(el('h3', {}, modName(p)), el('p', { class: 'note' }, `${t(p.basis)} · agency-agents: ${p.source}`),
+  box.replaceChildren(el('h3', {}, modName(p)), el('p', { class: 'note' }, `${t(p.basis)}`),
     p.basis === 'waiting' ? el('div', {}, el('p', {}, t('need')), el('ul', {}, p.missing.map((m) => el('li', {}, m)))) : el('ul', {}, p.items.map((i) => el('li', { lang: 'fr' }, i))),
     ...p.notes.map((n) => el('p', { class: 'note' }, n)));
 }

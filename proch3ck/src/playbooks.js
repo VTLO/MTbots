@@ -1,5 +1,4 @@
-/* The commercial automations. Recoded as deterministic rules from the sales, pricing, strategy and AEO
- * agents of agency-agents (MIT, © Michael Sitarzewski). Rule: a figure comes from the registry or from you;
+/* ProCh3ck — commercial method rules (third-party notice: LICENSE-third-party.txt). Rule: a figure comes from the registry or from you;
  * what you did not give is asked for, never invented. © VTLO · MIT */
 const has = (v) => v != null && String(v).trim() !== '';
 const num = (v) => { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return has(v) && Number.isFinite(n) ? n : null; };

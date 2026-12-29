@@ -20,7 +20,7 @@ const NOTICE = `M3diaWorkshop (c) VTLO, GPL-3.0-or-later (see LICENSE).
 Source: https://github.com/VTLO/MTbots/tree/main/m3diaworkshop
 Contains @ffmpeg/core 0.12.10 (FFmpeg with x264, x265 and others), GPL-2.0-or-later.
 Its source and build scripts: https://github.com/ffmpegwasm/ffmpeg.wasm
-Font DejaVu Sans: see below. First recipes come from a cheatsheet (c) Julien Le Coupanec, MIT.
+Font DejaVu Sans: see below.
 
 `;
 fs.writeFileSync(at('dist/NOTICE.txt'), NOTICE + read('src/LICENSE-DejaVu.txt') + '\n' + read('LICENSE-ffmpeg.sh.txt'));

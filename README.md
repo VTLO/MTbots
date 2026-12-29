@@ -246,7 +246,7 @@ Both APIs are free and need no key. Only the activity code and a map point leave
 
 ### Commercial suite
 
-| Module | Method from agency-agents | Runs on |
+| Module | Method | Runs on |
 |---|---|---|
 | Competitive reading, opportunities and threats, 30·60·90 plan | business strategist | registry figures |
 | Offer value equation | offer and lead gen strategist | your scores |
@@ -272,7 +272,7 @@ Node.js 22.2+, no package needed to run. A second run on the same question lists
 
 ### Credits
 
-Commercial methods recoded as rules from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
+Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
 
 ## M3diaWorkshop — Media Work3r
 
@@ -318,7 +318,7 @@ It needs Node.js 18+ and ffmpeg installed.
 
 ### Credits
 
-Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [ffmpeg.sh cheatsheet](m3diaworkshop/LICENSE-ffmpeg.sh.txt) by Julien Le Coupanec (MIT); [DejaVu font](m3diaworkshop/src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](m3diaworkshop/LICENSE).
+Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [DejaVu font](m3diaworkshop/src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](m3diaworkshop/LICENSE).
 
 ## Next: the chain (concept)
 

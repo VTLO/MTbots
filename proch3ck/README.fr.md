@@ -26,7 +26,7 @@ Les deux API sont gratuites et sans clé. Seuls le code d’activité et un poin
 
 ## Suite commerciale
 
-| Module | Méthode d’agency-agents | Fonctionne avec |
+| Module | Méthode | Fonctionne avec |
 |---|---|---|
 | Lecture concurrentielle, opportunités et menaces, plan 30·60·90 | stratège d’entreprise | chiffres du registre |
 | Équation de valeur de l’offre | stratège offre et prospects | vos notes |
@@ -52,6 +52,6 @@ Node.js 22.2+, aucun paquet pour l’exécuter. Une seconde exécution sur la m�
 
 ## Crédits
 
-Méthodes commerciales recodées en règles à partir d’[agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © Michael Sitarzewski). Données publiques sous Licence Ouverte 2.0. Sans affiliation ni certification de Google ou d’un organisme public.
+Données publiques sous Licence Ouverte 2.0. Sans affiliation ni certification de Google ou d’un organisme public.
 
 © VTLO — [MIT](../LICENSE).

@@ -10,5 +10,5 @@ const js = `/* ProCh3ck © VTLO · MIT · source: https://github.com/VTLO/MTbots
 const html = read('src/app.html').replace('/*__CSS__*/', () => read('src/app.css')).replace('/*__JS__*/', () => js);
 fs.mkdirSync(at('dist'), { recursive: true });
 fs.writeFileSync(at('dist/ProCh3ck.html'), html);
-fs.writeFileSync(at('dist/ProCh3ck.zip'), zip([{ path: 'ProCh3ck.html', data: html }, { path: 'LICENSE', data: read('../LICENSE') }]));
+fs.writeFileSync(at('dist/ProCh3ck.zip'), zip([{ path: 'ProCh3ck.html', data: html }, { path: 'LICENSE', data: read('../LICENSE') }, { path: 'LICENSE-third-party.txt', data: read('LICENSE-third-party.txt') }]));
 console.log(`dist/ProCh3ck.html ${Math.round(html.length / 1024)} KB, dist/ProCh3ck.zip`);
