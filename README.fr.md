@@ -1,3 +1,4 @@
+<p align="center"><img src="assets/chain-fr.webp" alt="Concept 3D animé : les cinq bots se débloquent l’un après l’autre et construisent un pack pro ; les places 6 à 10 sont encore vides" width="100%"></p>
 <p align="center"><img src="assets/banner-mtbots-fr.svg" alt="MTbots" width="100%"></p>
 <p align="center"><a href="README.md"><img src="assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
 <p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>
@@ -321,8 +322,6 @@ Il faut Node.js 18+ et ffmpeg installé.
 Recettes issues de [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). Cœur [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) embarqué (**GPL**) ; [police DejaVu](m3diaworkshop/src/LICENSE-DejaVu.txt). Ce dossier est sous [GPL-3.0](m3diaworkshop/LICENSE).
 
 ## La suite : la chaîne (concept)
-
-<p align="center"><img src="assets/chain-fr.webp" alt="Concept 3D animé : les cinq bots se débloquent l’un après l’autre et construisent un pack pro ; les places 6 à 10 sont encore vides" width="100%"></p>
 
 Le but de MTbots : un pack professionnel construit bot après bot. Chaque maillon reprend les fichiers de l’exécution réussie précédente, et vous ne décrivez votre entreprise qu’une fois. **Ceci est un schéma, pas encore du code.** Aujourd’hui, chaque bot fonctionne seul. La chaîne sera codée et publiée quand les dix bots, et les éventuels suivants, existeront.
 

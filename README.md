@@ -1,3 +1,4 @@
+<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: the five bots unlock one after another and build a pro pack; slots 6 to 10 are still empty" width="100%"></p>
 <p align="center"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></p>
 <p align="center"><a href="README.fr.md"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
 <p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>
@@ -321,8 +322,6 @@ It needs Node.js 18+ and ffmpeg installed.
 Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [DejaVu font](m3diaworkshop/src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](m3diaworkshop/LICENSE).
 
 ## Next: the chain (concept)
-
-<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: the five bots unlock one after another and build a pro pack; slots 6 to 10 are still empty" width="100%"></p>
 
 The goal of MTbots is one professional pack built bot after bot: each link reuses the files of the previous successful run, so you describe your business once. **This is a schematic, not working code yet.** Today each bot runs on its own. The chain will be coded and released once all ten bots, and any later ones, exist.
 
