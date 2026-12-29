@@ -10,8 +10,8 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 | # | Bot | Mission | État |
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.1.0 |
-| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#1` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
-| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#1` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
+| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
+| 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.0.0 |
 
 ## WiBi — Website Build3r
