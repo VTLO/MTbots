@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/chain.webp" alt="Animated 3D concept: from empty space, five machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 5 of 10 bots built" width="100%"></p>
+<p align="center"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, five machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 5 of 10 bots built" width="100%"></p>
 <p align="center"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></p>
 <p align="center"><a href="README.fr.md"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></a></p>
 <p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>

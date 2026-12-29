@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/chain-fr.webp" alt="Concept 3D animé : d’un espace vide, cinq unités sont construites bloc par bloc, puis la vue recule jusqu’à un univers de galaxies en briques ; 5 bots sur 10" width="100%"></p>
+<p align="center"><img src="assets/chain-fr.svg" alt="Concept 3D animé : d’un espace vide, cinq unités sont construites bloc par bloc, puis la vue recule jusqu’à un univers de galaxies en briques ; 5 bots sur 10" width="100%"></p>
 <p align="center"><img src="assets/banner-mtbots-fr.svg" alt="MTbots" width="100%"></p>
 <p align="center"><a href="README.md"><img src="assets/switch-fr.svg" alt="Read in English" width="10.7%"></a></p>
 <p align="center"><a href="wibi/"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></a></p>
