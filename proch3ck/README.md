@@ -37,6 +37,8 @@ Both APIs are free and need no key. Only the activity code and a map point leave
 
 A module missing your input says so and waits. It does not fill the gap with a guess. Module texts are in French.
 
+**1.1.0**: deal qualification scored out of 16, and a follow-up schedule after a quote (`relances.ics` in the pack).
+
 ## Command line
 
 ```sh

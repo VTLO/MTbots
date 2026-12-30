@@ -2,7 +2,7 @@
 import { tradeOf, labelOf, TRADES, plain } from './trades.js';
 import { scan } from './market.js';
 import { stats, newSince } from './stats.js';
-import { runPlaybooks, PLAYBOOKS, FIELDS, eur } from './playbooks.js';
+import { runPlaybooks, PLAYBOOKS, FIELDS, eur, followIcs } from './playbooks.js';
 import { zip } from './zip.js';
 
 export { TRADES, PLAYBOOKS, FIELDS, eur, tradeOf, labelOf, scan, stats, newSince, runPlaybooks, zip };
@@ -68,4 +68,5 @@ export const packFiles = (res, config, extra) => [
   { path: 'concurrents.csv', data: competitorsCsv(res) },
   { path: 'market.json', data: JSON.stringify(res.market, null, 1) },
   { path: 'proch3ck.config.json', data: JSON.stringify(config, null, 2) },
+  ...(followIcs(config.you?.quote_date) ? [{ path: 'relances.ics', data: followIcs(config.you.quote_date) }] : []),
 ];

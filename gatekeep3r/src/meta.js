@@ -62,7 +62,20 @@ export function inspectMedia(path, b) {
 const join = (parts) => { const out = new Uint8Array(parts.reduce((n, a) => n + a.length, 0)); let o = 0; for (const a of parts) { out.set(a, o); o += a.length; } return out; };
 
 // Returns a cleaned copy, or the same bytes when nothing can safely be removed.
+function endOfJpeg(b) {
+  const j = jpegSegments(b);
+  if (!j) return b;
+  for (let i = j.rest; i + 1 < b.length; i++) {
+    if (b[i] !== 0xff) continue;
+    const m = b[i + 1];
+    if (m === 0xd9) return b.subarray(0, i + 2);
+    if (m !== 0 && m !== 0xff && (m < 0xd0 || m > 0xd7)) i += 1 + ((b[i + 2] << 8) | b[i + 3]); // a table or scan header
+  }
+  return b;
+}
+
 export function stripMedia(path, b) {
+  if (/\.jpe?g$/i.test(path)) b = endOfJpeg(b); // drop whatever follows the picture, such as a motion-photo video
   const info = inspectMedia(path, b);
   if (!info?.meta) return b;
   const j = /\.jpe?g$/i.test(path) && jpegSegments(b);

@@ -26,13 +26,14 @@ const T = {
   g3: ['Add your figures to unlock offer, pricing, pipeline and proposal modules.', 'Ajoutez vos chiffres pour débloquer offre, prix, activité et proposition.'],
   g4: ['Download the pack. Re-read it before using it.', 'Téléchargez le pack. Relisez-le avant de vous en servir.'],
 };
-const NAMES_EN = { position: 'Competitive reading', swot: 'Opportunities & threats', offer: 'Offer value equation', pricing: 'Price floor & discounts', pipeline: 'Sales activity plan', discovery: 'Discovery call guide', objections: 'Objection replies', proposal: 'Proposal outline', plan: '30 · 60 · 90 day plan' };
+const NAMES_EN = { position: 'Competitive reading', swot: 'Opportunities & threats', offer: 'Offer value equation', pricing: 'Price floor & discounts', pipeline: 'Sales activity plan', discovery: 'Discovery call guide', objections: 'Objection replies', proposal: 'Proposal outline', plan: '30 · 60 · 90 day plan', qualify: 'Deal qualification', followup: 'Follow-up schedule' };
 /* One original icon per module. */
 const ICONS = {
   position: ['#1a73e8', 'M20 6a14 14 0 1 0 0 28 14 14 0 0 0 0-28M31 31l11 11'], swot: ['#188038', 'M8 8h13v13H8zM27 8h13v13H27zM8 27h13v13H8zM27 27h13v13H27z'],
   offer: ['#d93025', 'M24 6l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z'], pricing: ['#f9ab00', 'M6 24L24 6h16v16L22 40zM32 14h.1'],
   pipeline: ['#e37400', 'M8 40V28M20 40V20M32 40V24M42 40V8'], discovery: ['#9334e6', 'M6 8h36v24H22l-10 9v-9H6z'],
   objections: ['#1a73e8', 'M24 6l15 6v11c0 9-6 15-15 19-9-4-15-10-15-19V12zM17 24l5 5 10-11'], proposal: ['#188038', 'M12 5h17l9 9v29H12zM18 22h14M18 30h14'],
+  qualify: ['#1a73e8', 'M8 10h32M8 24h20M8 38h10M32 34l5 5 9-11'], followup: ['#9334e6', 'M8 10h32v30H8zM8 18h32M16 6v8M32 6v8M17 29l5 5 10-9'],
   plan: ['#d93025', 'M8 42V6M8 8h26l-5 8 5 8H8'],
 };
 

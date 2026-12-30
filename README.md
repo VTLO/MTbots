@@ -16,10 +16,10 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 
 | # | Bot | Job | State |
 |---|---|---|---|
-| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.1.0 |
+| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Turns a form into a complete, ready-to-publish website in one zip | 1.2.0 |
 | 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Records a voice and makes it say any text, offline | 1.0.0 |
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
-| 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.0.0 |
+| 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
 | 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.2.0 |
 
@@ -99,6 +99,8 @@ Node.js 18+, no dependency.
 - Legal pages are templates built around French requirements ([source](https://www.economie.gouv.fr/entreprises/site-internet-mentions-obligatoires)). They are not legal advice.
 - Check the host contact details before publishing.
 - The score counts WiBi’s own checks; it is not an external audit.
+
+**1.2.0**: GPS position and metadata removed from JPEG, PNG and WebP photos; every built site is checked by GateKeep3r (with an HSTS header); accessibility checks on form labels, heading order and link names.
 
 ## Voic3r — Voice Clon3r
 
@@ -259,6 +261,8 @@ Node.js 22.2+, no package needed to run. A second run on the same question lists
 ### Credits
 
 Public data under Licence Ouverte 2.0. Not affiliated with or certified by Google or any public body.
+
+**1.1.0**: deal qualification scored out of 16, and a follow-up schedule after a quote (`relances.ics` in the pack).
 
 ## M3diaWorkshop — Media Work3r
 

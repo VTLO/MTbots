@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { run, resolve, parseLine, packFiles, competitorsCsv, newSince, report, scan } from '../src/engine.js';
 import { allowed, grade } from '../src/site.js';
+import { followDates } from '../src/playbooks.js';
 
 /* Fictitious registry answers: no real business, no network. */
 const unit = (n, more = {}) => ({
@@ -54,4 +55,16 @@ test('website check rules', () => {
   assert.equal(allowed('User-agent: *\nDisallow: /', '/'), false);
   assert.equal(allowed('User-agent: other\nDisallow: /', '/'), true);
   assert.equal(grade('<title>Plombier à Grenoble 7j/7</title><h1>x</h1>', { https: true, ms: 100 }).score, 40);
+});
+
+test('deal qualification and follow-up calendar', async () => {
+  const q = Object.fromEntries(['q_pain', 'q_metric', 'q_buyer', 'q_criteria', 'q_process', 'q_paper', 'q_champion', 'q_rival'].map((k) => [k, 2]));
+  const cfg = { ...CFG, you: { ...q, q_buyer: 0, quote_date: '2027-01-07' } };
+  const res = await run(cfg, opts());
+  assert.match(res.playbooks.find((p) => p.id === 'qualify').items.join(' '), /14 \/ 16.*décide/);
+  assert.deepEqual(followDates('2027-01-07').map((s) => s.date), ['2027-01-11', '2027-01-12', '2027-01-18', '2027-01-27', '2027-02-08']);
+  assert.equal(followDates('2027-02-30'), null);
+  const ics = packFiles(res, cfg).find((f) => f.path === 'relances.ics').data;
+  assert.equal(ics.match(/BEGIN:VEVENT/g).length, 5);
+  assert.ok(!packFiles(await run(CFG, opts()), CFG).some((f) => f.path === 'relances.ics'));
 });

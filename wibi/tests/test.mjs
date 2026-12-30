@@ -73,3 +73,29 @@ test('templates escape user text too', async () => {
     for (const f of r.site.filter(f => f.path.endsWith('.html'))) assert.ok(!f.data.includes('<script>alert'), `${t.id} ${f.path}`);
   }
 });
+
+const bytes = s => [...Buffer.from(s, 'latin1')];
+test('photo metadata is removed from JPEG, PNG and WebP; damaged files are refused', () => {
+  const tiff = [77,77,0,42,0,0,0,8,0,1,1,18,0,3,0,0,0,1,0,6,0,0,0,0,0,0];
+  const app1 = [0xff,0xe1,0,2 + 6 + tiff.length + 6, ...bytes('Exif\0\0'), ...tiff, ...bytes('SECRET')];
+  const jpg = new Uint8Array([0xff,0xd8, ...app1, 0xff,0xda,0,4,1,1, 9,9,0xff,0x00,9, 0xff,0xd9, ...bytes('SECRET-VIDEO')]);
+  const j = C.cleanPhoto(jpg, 'jpg');
+  assert.ok(!Buffer.from(j).includes('SECRET') && Buffer.from(j).includes('Exif'));
+  const chunk = (t, d) => [0,0,0,d.length, ...bytes(t), ...d, 0,0,0,0];
+  const png = new Uint8Array([137,80,78,71,13,10,26,10, ...chunk('tEXt', bytes('SECRET')), ...chunk('IEND', []), ...bytes('SECRET')]);
+  assert.ok(!Buffer.from(C.cleanPhoto(png, 'png')).includes('SECRET'));
+  const le = n => [n & 255, n >> 8 & 255, 0, 0];
+  const rc = (t, d) => [...bytes(t), ...le(d.length), ...d, ...(d.length & 1 ? [0] : [])];
+  const body = [...bytes('WEBP'), ...rc('VP8X', [0x0c,0,0,0,0,0,0,0,0,0]), ...rc('EXIF', bytes('SECRET!')), ...rc('XMP ', bytes('SECRET'))];
+  const w = C.cleanPhoto(new Uint8Array([...bytes('RIFF'), ...le(body.length), ...body]), 'webp');
+  assert.ok(!Buffer.from(w).includes('SECRET') && w[20] === 0);
+  assert.equal(C.cleanPhoto(new Uint8Array([0xff,0xd8,1,2,3]), 'jpg'), null);
+});
+
+test('built sites pass the accessibility checks and GateKeep3r', async () => {
+  for (const url of ['', 'https://example.org']) {
+    const r = await WiBi.build({ ...example('boulangerie'), socials: 'https://example.org/page', url });
+    assert.deepEqual(r.checks.filter(c => !c.ok), []);
+    assert.match(page(r, '_headers'), /Strict-Transport-Security/);
+  }
+});

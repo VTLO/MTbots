@@ -23,6 +23,40 @@ export const FIELDS = [
   ['cycle', 'Jours entre premier contact et vente', 'number'],
 ];
 
+/* Deal qualification: [field, question, what to do when it is weak]. */
+const DEAL = [
+  ['q_pain', 'Problème du client, avec ses mots', 'Faites-lui dire ce que ce problème lui coûte.'],
+  ['q_metric', 'Résultat attendu, chiffré', 'Convenez d’une mesure : temps, argent ou délai.'],
+  ['q_buyer', 'La personne qui décide, rencontrée', 'Demandez qui valide et proposez un point avec elle.'],
+  ['q_criteria', 'Critères de choix connus', 'Demandez sur quoi il comparera les offres.'],
+  ['q_process', 'Étapes de décision et date', 'Faites préciser les étapes jusqu’à la signature.'],
+  ['q_paper', 'Formalités (devis, bon de commande, financement)', 'Listez les papiers nécessaires avant la date voulue.'],
+  ['q_champion', 'Un allié chez le client', 'Trouvez qui a intérêt à ce que cela se fasse.'],
+  ['q_rival', 'Concurrence et « ne rien faire »', 'Demandez ce qui se passe s’il ne change rien.'],
+];
+FIELDS.push(...DEAL.map(([id, label]) => [id, `Affaire en cours, ${label.toLowerCase()} : 0 non, 1 en partie, 2 oui`, 'number']), ['quote_date', 'Date d’envoi du dernier devis (AAAA-MM-JJ)', 'text']);
+
+/* Follow-up days after the quote; a weekend date moves to the next Monday. */
+export const FOLLOWUPS = [[2, 'Vérifier la bonne réception et proposer un créneau pour les questions.'], [5, 'Apporter un élément utile : preuve, exemple comparable ou réponse à un doute.'], [10, 'Demander où en est la décision et ce qui la bloque.'], [20, 'Proposer un ajustement du périmètre ou du calendrier, sans remise automatique.'], [30, 'Clôturer poliment : « Je classe le devis, dites-moi si je me trompe. »']];
+export function followDates(day) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || '').trim());
+  const start = m && new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
+  if (!start || start.toISOString().slice(0, 10) !== m[0]) return null;
+  return FOLLOWUPS.map(([days, action]) => {
+    const d = new Date(start.getTime() + days * 864e5);
+    while (d.getUTCDay() % 6 === 0) d.setUTCDate(d.getUTCDate() + 1);
+    return { days, date: d.toISOString().slice(0, 10), action };
+  });
+}
+export function followIcs(day) {
+  const steps = followDates(day);
+  if (!steps) return null;
+  const fold = (l) => l.match(/.{1,60}/gu).join('\r\n ');
+  const next = (d) => new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+  const events = steps.flatMap((s) => ['BEGIN:VEVENT', `UID:proch3ck-${day}-j${s.days}@vtlo`, `DTSTAMP:${day.replace(/-/g, '')}T000000Z`, `DTSTART;VALUE=DATE:${s.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${next(s.date)}`, `SUMMARY:Relance devis J+${s.days}`, `DESCRIPTION:${s.action.replace(/([,;\\])/g, '\\$1')}`, 'END:VEVENT']);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VTLO//ProCh3ck//EN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+}
+
 export const PLAYBOOKS = [
   { id: 'position', name: 'Lecture concurrentielle', source: 'business-strategist', basis: 'registry', run({ s, market, trade }) {
     const facts = [`${s.count} établissements actifs « ${trade} » relevés dans un rayon de ${market.radius} km autour de ${market.centre.name}, dont ${s.within2} à moins de 2 km.`];
@@ -79,6 +113,19 @@ export const PLAYBOOKS = [
   } },
   { id: 'proposal', name: 'Trame de proposition', source: 'sales-proposal-strategist', needs: ['dream', 'proofs'], run({ you, project, market }) {
     return out([`Votre objectif : ${you.dream}.`, `Notre réponse : ${project.name} — ${project.activity || 'notre service'}, à ${market.centre.name}.`, ...lines(you.proofs).slice(0, 3).map((p, i) => `Argument ${i + 1} : ${p}`), ...(has(you.guarantee) ? [`Notre engagement : ${you.guarantee}`] : []), 'Prochaine étape : [date et action proposées].']);
+  } },
+  { id: 'qualify', name: 'Qualification de l’affaire', source: 'sales-deal-strategist', needs: DEAL.map((d) => d[0]), run({ you }) {
+    const marks = DEAL.map(([id, label, fix]) => ({ label, fix, v: num(you[id]) }));
+    if (marks.some((m) => ![0, 1, 2].includes(m.v))) return out([], ['Notez chaque point 0, 1 ou 2.']);
+    const total = marks.reduce((n, m) => n + m.v, 0);
+    const verdict = total >= 12 ? 'Avancez : préparez la proposition.' : total >= 8 ? 'À sécuriser avant de chiffrer en détail.' : 'N’investissez pas plus de temps sans nouvelles réponses.';
+    const weak = [...marks].filter((m) => m.v < 2).sort((a, b) => a.v - b.v).slice(0, 3);
+    return out([`Score : ${total} / 16. ${verdict}`, ...weak.map((m) => `À combler · ${m.label} (${m.v}/2) : ${m.fix}`)], ['Seuils de repère, à ajuster avec vos affaires gagnées et perdues.']);
+  } },
+  { id: 'followup', name: 'Calendrier de relances', source: 'sales-outbound-strategist', needs: ['quote_date'], run({ you }) {
+    const steps = followDates(you.quote_date);
+    if (!steps) return out([], ['Indiquez la date au format AAAA-MM-JJ, par exemple 2027-01-08.']);
+    return out(steps.map((s) => `J+${s.days} · ${s.date.split('-').reverse().join('/')} : ${s.action}`), ['Arrêtez dès que le client répond ou demande à ne plus être contacté. Fichier relances.ics dans le pack. Les jours fériés ne sont pas écartés.']);
   } },
   { id: 'plan', name: 'Plan 30 · 60 · 90 jours', source: 'business-strategist · sales-offer-lead-gen-strategist', basis: 'registry', run({ s, you }) {
     return out([`J1–30 : relever prix, horaires et avis publics des ${Math.min(5, s.count)} établissements les plus proches ; fiche d’établissement complète ; une offre claire.`, `J31–60 : un aimant à prospects utile à lui seul (checklist, diagnostic, devis-type) ; ${s.soleShare >= 40 ? 'partenariats avec des métiers voisins' : 'mise en avant de ce que les grandes structures ne font pas'}.`, 'J61–90 : règle des 100 (100 prises de contact ou 100 minutes de contenu par jour ouvré, à votre échelle) ; noter l’origine de chaque client.', has(you.goal) ? `Revue mensuelle face à l’objectif : ${you.goal} €.` : 'Fixez un objectif mensuel chiffré pour la revue.']);

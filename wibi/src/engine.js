@@ -3,7 +3,7 @@
  * Runs unchanged in a browser and in Node 18+. */
 (function (root) {
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 /* ---------------------------------------------------------------- catalogue */
 const THEMES = {
@@ -115,7 +115,6 @@ function warnings(c) {
   if (c.host !== 'other') w.push({ code:'host-check', fr:'Vérifiez les coordonnées de l’hébergeur dans les mentions légales : elles peuvent changer.', en:'Check the host contact details in the legal notice: they can change.' });
   w.push({ code:'legal-check', fr:'Les textes légaux sont des modèles : relisez-les (activité réglementée, TVA, CGV si vente).', en:'Legal texts are templates: review them (regulated activity, VAT, sales terms if you sell).' });
   if (str(c.hostName) && c.host !== 'other') w.push({ code:'host-override', fr:'Les champs d’hébergeur saisis remplacent les valeurs par défaut.', en:'Your host fields replace the defaults.' });
-  if (c.images.some(i => i.gps)) w.push({ code:'exif', fr:'Une photo garde ses métadonnées EXIF (peut contenir une position GPS).', en:'A photo keeps its EXIF metadata (may contain a GPS position).' });
   return w;
 }
 
@@ -167,29 +166,77 @@ async function zip(files) {
   return concat([...local, cd, u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cd.length), u32(offset), u16(0)]);
 }
 
-/* Drop JPEG EXIF/XMP (camera, GPS) unless an orientation tag makes it necessary. */
-function stripExif(d) {
-  if (!(d[0] === 0xff && d[1] === 0xd8)) return { data:d, kept:false };
-  const parts = [d.subarray(0, 2)]; let i = 2, kept = false;
-  while (i + 4 <= d.length && d[i] === 0xff && d[i + 1] !== 0xda) {
-    const len = (d[i + 2] << 8 | d[i + 3]) + 2, seg = d.subarray(i, i + len);
-    if (d[i + 1] !== 0xe1) parts.push(seg);
-    else if (rotated(seg)) { parts.push(seg); kept = true; }
+/* Photo metadata (camera, GPS, XMP, comments, appended video) is removed from JPEG, PNG and WebP.
+   Only the rotation value is written back. A file that cannot be parsed returns null: it is not published. */
+const ascii = (d, a, n) => String.fromCharCode(...d.subarray(a, a + n));
+function orientationOf(t) {
+  try {
+    const v = new DataView(t.buffer, t.byteOffset, t.byteLength), le = v.getUint16(0) === 0x4949;
+    let p = v.getUint32(4, le); const n = v.getUint16(p, le); p += 2;
+    for (let k = 0; k < n; k++, p += 12) if (v.getUint16(p, le) === 0x0112) { const o = v.getUint16(p + 8, le); return o > 1 && o <= 8 ? o : 0; }
+  } catch (e) { /* unreadable metadata is dropped */ }
+  return 0;
+}
+const tiff = o => new Uint8Array([77,77,0,42,0,0,0,8,0,1,1,18,0,3,0,0,0,1,0,o,0,0,0,0,0,0]);
+
+function cleanJpeg(d) {
+  const kept = []; let i = 2, o = 0, scan = false;
+  while (i + 1 < d.length) {
+    if (scan && (d[i] !== 0xff || d[i + 1] === 0 || (d[i + 1] >= 0xd0 && d[i + 1] <= 0xd7))) { // picture data
+      let j = i + 1; while (j + 1 < d.length && !(d[j] === 0xff && d[j + 1] !== 0 && (d[j + 1] < 0xd0 || d[j + 1] > 0xd7))) j++;
+      kept.push(d.subarray(i, j)); i = j; continue;
+    }
+    if (d[i] !== 0xff) return null;
+    const m = d[i + 1];
+    if (m === 0xff) { i++; continue; }
+    if (m === 0xd9) { // end of picture: whatever follows is left behind
+      const head = o ? concat([new Uint8Array([0xff,0xe1,0,34,69,120,105,102,0,0]), tiff(o)]) : new Uint8Array(0);
+      return concat([new Uint8Array([0xff,0xd8]), head, ...kept, new Uint8Array([0xff,0xd9])]);
+    }
+    const len = (d[i + 2] << 8 | d[i + 3]) + 2;
+    if (len < 4 || i + len > d.length) return null;
+    const seg = d.subarray(i, i + len);
+    if (m === 0xe1) { if (ascii(seg, 4, 4) === 'Exif') o = o || orientationOf(seg.subarray(10)); }
+    else if (!(m === 0xed || m === 0xfe || (m === 0xe2 && ascii(seg, 4, 3) === 'MPF'))) kept.push(seg);
+    if (m === 0xda) scan = true;
     i += len;
   }
-  parts.push(d.subarray(i));
-  return { data:concat(parts), kept };
+  return null;
 }
-function rotated(s) {
-  try {
-    if (String.fromCharCode(...s.subarray(4, 8)) !== 'Exif') return false;
-    const v = new DataView(s.buffer, s.byteOffset + 10, s.length - 10), le = v.getUint16(0) === 0x4949;
-    let p = v.getUint32(4, le); const n = v.getUint16(p, le); p += 2;
-    for (let k = 0; k < n; k++, p += 12) if (v.getUint16(p, le) === 0x0112) return v.getUint16(p + 8, le) > 1;
-  } catch (e) { /* unreadable metadata is removed */ }
-  return false;
+function cleanPng(d) {
+  const kept = [d.subarray(0, 8)], v = new DataView(d.buffer, d.byteOffset, d.byteLength);
+  for (let i = 8; i + 12 <= d.length;) {
+    const n = v.getUint32(i) + 12, type = ascii(d, i + 4, 4);
+    if (i + n > d.length) return null;
+    if (type === 'eXIf') { const o = orientationOf(d.subarray(i + 8, i + n - 4)); if (o) { const body = concat([enc.encode('eXIf'), tiff(o)]); kept.push(concat([be32(26), body, be32(crc32(body))])); } }
+    else if (!['tEXt', 'zTXt', 'iTXt', 'tIME'].includes(type)) kept.push(d.subarray(i, i + n));
+    i += n;
+    if (type === 'IEND') return concat(kept);
+  }
+  return null;
+}
+function cleanWebp(d) {
+  const v = new DataView(d.buffer, d.byteOffset, d.byteLength);
+  if (d.length < 20 || ascii(d, 8, 4) !== 'WEBP') return null;
+  const end = v.getUint32(4, true) + 8, chunks = []; let o = 0;
+  if (end > d.length) return null;
+  for (let i = 12; i + 8 <= end;) {
+    const size = v.getUint32(i + 4, true), n = 8 + size + (size & 1), type = ascii(d, i, 4);
+    if (i + 8 + size > end) return null;
+    if (type === 'EXIF') { const t = d.subarray(i + 8, i + 8 + size); o = orientationOf(ascii(t, 0, 4) === 'Exif' ? t.subarray(6) : t); }
+    else if (type !== 'XMP ') chunks.push({ type, data:d.slice(i, Math.min(i + n, d.length)) });
+    i += n;
+  }
+  const head = chunks.find(c => c.type === 'VP8X');
+  if (head) { head.data[8] &= ~0x0c; if (o) { head.data[8] |= 0x08; chunks.push({ type:'EXIF', data:concat([enc.encode('EXIF'), u32(26), tiff(o)]) }); } }
+  const body = concat([enc.encode('WEBP'), ...chunks.map(c => c.data)]);
+  return concat([enc.encode('RIFF'), u32(body.length), body]);
+}
+function cleanPhoto(d, ext) {
+  if (ext === 'jpg') return d[0] === 0xff && d[1] === 0xd8 ? cleanJpeg(d) : null;
+  return ext === 'png' ? cleanPng(d) : ext === 'webp' ? cleanWebp(d) : d;
 }
 
 root.WiBiCore = { VERSION, THEMES, FONTS, HOSTS, TYPES, STATUS, SITE_I18N, str, esc, paras, lines, slug, httpUrl, bytes,
-  contrast, readable, onColor, normalize, validate, warnings, crc32, png, zip, stripExif };
+  contrast, readable, onColor, normalize, validate, warnings, crc32, png, zip, cleanPhoto };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

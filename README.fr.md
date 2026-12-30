@@ -16,10 +16,10 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 
 | # | Bot | Mission | État |
 |---|---|---|---|
-| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.1.0 |
+| 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.2.0 |
 | 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
-| 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.0.0 |
+| 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Atelier média](m3diaworkshop/) `PreTrained#5` | Transforme un clip, un son ou une image en packs média prêts, hors ligne | 1.0.0 |
 | 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.2.0 |
 
@@ -99,6 +99,8 @@ Node.js 18+, aucune dépendance.
 - Les pages légales sont des modèles fondés sur les obligations françaises ([source](https://www.economie.gouv.fr/entreprises/site-internet-mentions-obligatoires)). Elles ne constituent pas un conseil juridique.
 - Vérifiez les coordonnées de l’hébergeur avant publication.
 - Le score compte les contrôles de WiBi ; ce n’est pas un audit externe.
+
+**1.2.0** : position GPS et métadonnées retirées des photos JPEG, PNG et WebP ; contrôle GateKeep3r de chaque site construit (avec en-tête HSTS) ; contrôles d’accessibilité des libellés, des titres et des liens.
 
 ## Voic3r — Voice Clon3r
 
@@ -259,6 +261,8 @@ Node.js 22.2+, aucun paquet pour l’exécuter. Une seconde exécution sur la m�
 ### Crédits
 
 Données publiques sous Licence Ouverte 2.0. Sans affiliation ni certification de Google ou d’un organisme public.
+
+**1.1.0** : qualification d’une affaire sur 16 points et calendrier de relances après devis (`relances.ics` dans le pack).
 
 ## M3diaWorkshop — Atelier média
 

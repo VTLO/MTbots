@@ -37,6 +37,8 @@ Les deux API sont gratuites et sans clé. Seuls le code d’activité et un poin
 
 Un module sans vos données le dit et attend. Il ne comble pas le vide par une supposition.
 
+**1.1.0** : qualification d’une affaire sur 16 points et calendrier de relances après devis (`relances.ics` dans le pack).
+
 ## En ligne de commande
 
 ```sh

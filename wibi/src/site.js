@@ -167,7 +167,7 @@ function contact(c) {
 <dt>${L.email}</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>
 <dt>${L.phone}</dt><dd><a href="${esc(tel(c))}">${esc(c.phone)}</a></dd>
 ${addr ? `<dt>${L.address}</dt><dd>${esc(addr)}<br><a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(addr)}" rel="noopener noreferrer">${L.map}</a></dd>` : ''}
-</dl>${socials(c) ? `<h3>${L.follow}</h3><ul class="plain">${socials(c)}</ul>` : ''}</div>
+</dl>${socials(c) ? `<h2>${L.follow}</h2><ul class="plain">${socials(c)}</ul>` : ''}</div>
 <div><form ${net ? 'name="contact" method="POST" data-netlify="true" netlify-honeypot="website"' : `data-mail="${esc(c.email)}" data-subject="${esc(c.name)}" action="mailto:${esc(c.email)}" method="post" enctype="text/plain"`}>
 ${net ? '<input type="hidden" name="form-name" value="contact"><p class="hp"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>\n' : ''}<label>${L.name}<input name="name" required autocomplete="name" maxlength="100"></label>
 ${net ? `<label>${L.email}<input type="email" name="email" required autocomplete="email" maxlength="150"></label>\n` : ''}<label>${L.message}<textarea name="message" rows="7" required maxlength="3000"></textarea></label>
@@ -237,6 +237,18 @@ function sniff(d) {
   return '';
 }
 
+/* GateKeep3r, the team's guardian, reads the built files before they are packed. */
+function gate(site) {
+  const report = root.WiBiGate.audit(site.map(f => ({ path:f.path, data:C.bytes(f.data) })), { root:'', today:new Date().toISOString().slice(0, 10) });
+  return report.findings.filter(f => ['critical', 'high', 'medium'].includes(f.severity)).map(f => `${f.rule} ${f.file || ''}`.trim());
+}
+
+/* Templates style headings by tag. Where a level is skipped, screen readers get the right one and the look stays. */
+function levelHeadings(html) {
+  let last = 0;
+  return html.replace(/<h([1-6])\b/g, (tag, n) => { const level = Math.min(+n, last + 1); last = level; return level === +n ? tag : `${tag} aria-level="${level}"`; });
+}
+
 /* ---------------------------------------------------------------- audit: real checks on the real files */
 function audit(site, c) {
   const paths = new Set(site.map(f => f.path)), pages = site.filter(f => f.path.endsWith('.html'));
@@ -260,6 +272,10 @@ function audit(site, c) {
     chk('lang', 'Langue déclarée', 'Language declared', bad(/<html lang="(fr|en)">/)),
     chk('mobile', 'Adapté au mobile', 'Mobile viewport', bad(/name="viewport"/)),
     chk('alt', 'Texte alternatif sur les images', 'Alt text on images', pages.filter(p => /<img(?![^>]*\balt=)[^>]*>/.test(text(p))).map(p => p.path)),
+    chk('labels', 'Chaque champ de formulaire a un libellé', 'Every form field has a label', pages.filter(p => text(p).replace(/<label[\s\S]*?<\/label>/g, '').match(/<(input(?![^>]*type="(hidden|submit)")|textarea|select)(?![^>]*aria-label)/)).map(p => p.path)),
+    chk('headings', 'Titres dans l’ordre, sans saut de niveau', 'Headings in order, no level skipped', pages.filter(p => { let last = 0; return [...text(p).matchAll(/<h([1-6])\b([^>]*)>/g)].some(m => { const level = +((m[2].match(/aria-level="(\d)"/) || [])[1] || m[1]), skip = level > last + 1; last = level; return skip; }); }).map(p => p.path)),
+    chk('linktext', 'Liens au libellé explicite', 'Links with a meaningful name', pages.filter(p => [...text(p).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].some(m => { const t = m[2].replace(/<img[^>]*alt="([^"]*)"[^>]*>/g, '$1').replace(/<[^>]+>/g, '').trim(); return !/aria-label=/.test(m[1]) && (!t || /^(cliquez ici|ici|click here|here|read more|lire la suite|en savoir plus)$/i.test(t)); })).map(p => p.path)),
+    chk('gate', 'Contrôle GateKeep3r : rien de moyen ou plus grave', 'GateKeep3r check: nothing medium or worse', gate(site)),
     chk('contrast', 'Contraste lisible (AA 4,5:1)', 'Readable contrast (AA 4.5:1)', C.contrast(ac, t.bg) >= 4.5 && C.contrast(t.mut, t.bg) >= 4.5 ? [] : ['theme'], `${C.contrast(ac, t.bg).toFixed(1)}:1`),
     chk('csp', 'Aucun style en ligne (politique de sécurité)', 'No inline style (security policy)', pages.filter(p => / style="/.test(text(p))).map(p => p.path)),
     chk('private', 'Aucune ressource externe chargée', 'No third-party resource loaded', remote),
@@ -278,7 +294,7 @@ async function build(input, onEvent, extras) {
   const errors = C.validate(input);
   if (errors.length) { const e = new Error('invalid-config'); e.errors = errors; throw e; }
   const c = C.normalize(input), site = [], n = names(c.siteLang), t = THEMES[c.theme];
-  const add = async (stage, path, data) => { site.push({ path, data }); await emit(stage, `+ site/${path}  ${C.bytes(data).length} B`); };
+  const add = async (stage, path, data) => { if (path.endsWith('.html')) data = levelHeadings(data); site.push({ path, data }); await emit(stage, `+ site/${path}  ${C.bytes(data).length} B`); };
   await emit('check', `config OK · ${c.type} · ${c.siteLang} · ${c.theme} · ${HOSTS[c.host].label}`);
 
   const { tpl, t:pal, ac } = palette(c);
@@ -291,7 +307,8 @@ async function build(input, onEvent, extras) {
   const picture = async (img, base) => {
     let d = decodeImage(img); const ext = sniff(d);
     if (!ext) { await emit('assets', `! ${img.name}: not a JPEG/PNG/WebP/GIF, skipped`); return ''; }
-    if (ext === 'jpg') { const r = C.stripExif(d); d = r.data; if (r.kept) img.gps = true; }
+    d = C.cleanPhoto(d, ext);
+    if (!d) { await emit('assets', `! ${img.name}: damaged or unreadable, not published`); return ''; }
     const path = `assets/img/${base}.${ext}`; await add('assets', path, d); return path;
   };
   if (c.logo && c.logo.data) assets.logo = await picture(c.logo, 'logo');
@@ -319,7 +336,7 @@ async function build(input, onEvent, extras) {
   await add('seo', 'humans.txt', `Site: ${name}\nBuilt with: MTbots WiBi ${C.VERSION} (no AI, code only)\n`);
 
   const csp = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'";
-  await add('security', '_headers', `/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n`);
+  await add('security', '_headers', `/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=31536000\n`);
   await add('security', '.well-known/security.txt', `Contact: mailto:${str(c.email)}\nExpires: ${new Date(Date.now() + 364 * 864e5).toISOString().slice(0, 19)}Z\nPreferred-Languages: fr, en\n`);
   if (c.host === 'github') await add('security', '.nojekyll', '');
 
