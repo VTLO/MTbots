@@ -48,7 +48,7 @@ node gatekeep3r.mjs restore ../vault/seal-0001.gk3v --out ../restored
 node gatekeep3r.mjs ledger --out ../vault --fingerprint XXXX-...
 ```
 
-What it does not do: it detects tampering, it does not prevent it. A lost passphrase means a lost vault. Keep the key file, the fingerprint and the vault in separate places. The certificate lists file names in clear. `.git` and `node_modules` are not in the vault. Removing the latest seals from a ledger is not detected. No independent security audit has been done.
+What it does not do: it detects tampering, it does not prevent it. A lost passphrase means a lost vault. Keep the key file, the fingerprint and the vault in separate places. The certificate lists file names in clear. `.git` and `node_modules` are not in the vault. Removing the latest seals from a ledger is not detected.
 
 ## AgentsOnDuty: patrols
 
@@ -87,5 +87,4 @@ Node.js 22.2+, no package needed to run. Exit code 2 when the gate is closed.
 
 - Pattern checks: false alarms and misses are possible.
 - Text files above 4 MB are not read (the report says so).
-- This is not a penetration test, a certification or legal advice.
 - A seal proves a file is unchanged only if you keep the seal somewhere else.

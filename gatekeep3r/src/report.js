@@ -19,5 +19,5 @@ body{font:15px/1.5 Inter,system-ui,sans-serif;background:#eef2f7;color:#0b1736;m
 <h1>GateKeep3r</h1><div>MTbots · PreTrained#6 · ∇TLO · ${esc(r.date)}</div>
 <div class="card ${r.gate}"><div class="v">${GATE[r.gate][i]} · ${r.score}/100</div><div>${r.files} ${i ? 'fichiers lus' : 'files read'}${r.bots.length ? ` · ${esc(r.bots.join(' + '))}` : ''}${r.unread ? ` · ${r.unread} ${i ? 'trop gros, non lus' : 'too large, not read'}` : ''}</div><div>${st}</div></div>
 <div class="card"><ul>${rows || `<li class="clear"><b>OK</b><div>${i ? 'Aucun point relevé par les contrôles.' : 'Nothing flagged by the checks.'}</div></li>`}</ul></div>
-<p>${i ? 'Contrôles automatiques : ce n’est pas un test d’intrusion ni une certification.' : 'Automatic checks: this is not a penetration test or a certification.'}</p></main></html>`;
+<p>${i ? 'Contrôles automatiques.' : 'Automatic checks.'}</p></main></html>`;
 }

@@ -354,7 +354,7 @@ node gatekeep3r.mjs restore ../vault/seal-0001.gk3v --out ../restored
 node gatekeep3r.mjs ledger --out ../vault --fingerprint XXXX-...
 ```
 
-Ce qu’il ne fait pas : il détecte une altération, il ne l’empêche pas. Phrase secrète perdue, coffre perdu. Gardez la clé, l’empreinte et le coffre à des endroits distincts. Le certificat liste les noms de fichiers en clair. `.git` et `node_modules` ne sont pas dans le coffre. La suppression des derniers sceaux d’un registre n’est pas détectée. Aucun audit de sécurité indépendant n’a été fait.
+Ce qu’il ne fait pas : il détecte une altération, il ne l’empêche pas. Phrase secrète perdue, coffre perdu. Gardez la clé, l’empreinte et le coffre à des endroits distincts. Le certificat liste les noms de fichiers en clair. `.git` et `node_modules` ne sont pas dans le coffre. La suppression des derniers sceaux d’un registre n’est pas détectée.
 
 ### AgentsOnDuty : les patrouilles
 
@@ -392,7 +392,6 @@ Node.js 22.2+, aucune dépendance pour l’exécution. Code de sortie 2 quand la
 
 - Contrôles par motifs : des faux positifs et des oublis sont possibles.
 - Les fichiers texte de plus de 4 Mo ne sont pas lus (le rapport le signale).
-- Ce n’est ni un test d’intrusion, ni une certification, ni un avis juridique.
 - Un sceau prouve qu’un fichier n’a pas changé seulement si le sceau est gardé ailleurs.
 
 ## La suite : la chaîne (concept)
