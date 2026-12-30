@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// GateKeep3r © VTLO · MIT · the autonomous worker.
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { audit, safeRelease, seal, verify, VERSION } from './src/engine.js';
+import { reportHtml } from './src/report.js';
+import { unzip, LIMITS } from './src/zip.js';
+import { liveCheck, PROOF } from './src/live.js';
+
+const HELP = `GateKeep3r ${VERSION} · MTbot #6
+  scan    <folder|zip> [--out dir] [--lang fr] [--watch]   audit, write report.html + report.json
+  release <folder|zip> [--out dir]                         cleaned copy of the public folder (zip)
+  seal    <folder|zip> [--out dir]                         fingerprint every file
+  verify  <folder|zip> <seal.json>                         what changed since the seal
+  chain   <folder> [--out dir]                             one audit and seal per bot output
+  token   [--out dir]                                      create your ownership token
+  live    <your-domain> [--out dir]                        check your own published site
+Exit code: 0 ok · 2 gate closed or seal broken · 1 error`;
+
+const argv = process.argv.slice(2), opt = {}, args = [];
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i] === '--watch') opt.watch = true;
+  else if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i];
+  else args.push(argv[i]);
+}
+const [cmd, target, extra] = args;
+const out = opt.out || 'gatekeep3r-out';
+const SKIP = new Set(['node_modules', 'gatekeep3r-out', '.git']);
+
+async function load(p) {
+  if (/\.zip$/i.test(p) && fs.statSync(p).isFile()) return (await unzip(new Uint8Array(fs.readFileSync(p)))).files;
+  const files = []; let total = 0;
+  const walk = (dir, rel) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name), r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) {
+        if (!SKIP.has(e.name) && path.resolve(full) !== path.resolve(out)) walk(full, r);
+        else if (e.name === '.git' && rel) files.push({ path: `${r}/HEAD`, data: new Uint8Array() });
+      } else if (e.isFile()) { // links are not followed
+        const size = fs.statSync(full).size;
+        if (size > LIMITS.file || (total += size) > LIMITS.total) { console.error(`! skipped (too large): ${r}`); continue; }
+        files.push({ path: r, data: new Uint8Array(fs.readFileSync(full)) });
+      }
+    }
+  };
+  walk(p, '');
+  return files;
+}
+const write = (name, data) => { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, name), data); return path.join(out, name); };
+const today = () => new Date().toISOString().slice(0, 10);
+const line = (r, label = '') => `${label}${r.gate.toUpperCase()} ${r.score}/100 · ${r.findings.length} finding(s) in ${r.files} file(s)`;
+
+async function scan(src, prefix = '') {
+  const files = await load(src), r = audit(files);
+  write(`${prefix}report.json`, JSON.stringify(r, null, 2));
+  write(`${prefix}report.html`, reportHtml(r, opt.lang === 'fr' ? 'fr' : 'en'));
+  return { files, r };
+}
+
+async function main() {
+  if (cmd === 'token') {
+    const file = path.join(out, 'gatekeep3r.token');
+    if (!fs.existsSync(file)) write('gatekeep3r.token', `${randomBytes(24).toString('hex')}\n`);
+    console.log(`Token: ${fs.readFileSync(file, 'utf8').trim()}\nPublish it, alone, at https://your-domain${PROOF}`);
+    return 0;
+  }
+  if (!target) { console.log(HELP); return cmd ? 1 : 0; }
+  if (cmd === 'live') {
+    const file = path.join(out, 'gatekeep3r.token');
+    const r = await liveCheck(target, fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : '');
+    for (const f of r.findings) console.log(`${f.severity.padEnd(8)} ${f.title} ${f.proof}`);
+    write('live.json', JSON.stringify(r, null, 2));
+    console.log(`${r.host}: ${r.findings.length} finding(s)`);
+    return r.findings.some((f) => f.severity === 'critical' || f.severity === 'high') ? 2 : 0;
+  }
+  if (cmd === 'scan') {
+    const { r } = await scan(target);
+    console.log(line(r));
+    if (opt.watch) {
+      let timer;
+      fs.watch(target, { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(() => scan(target).then((x) => console.log(line(x.r))).catch((e) => console.error(e.message)), 500); });
+      return null;
+    }
+    return r.gate === 'closed' ? 2 : 0;
+  }
+  if (cmd === 'release') {
+    const { files, r } = await scan(target), rel = safeRelease(files, r);
+    if (rel.blocked) { console.log(line(rel.after, 'Release refused: ')); return 2; }
+    console.log(`${write('safe-release.zip', rel.zip())} · ${rel.files.length} file(s), ${rel.left.length} left out · ${line(rel.after)}`);
+    return 0;
+  }
+  if (cmd === 'seal') { console.log(write('seal.json', JSON.stringify(await seal(await load(target), today()), null, 2))); return 0; }
+  if (cmd === 'verify') {
+    const v = await verify(await load(target), JSON.parse(fs.readFileSync(extra, 'utf8')));
+    for (const k of ['changed', 'added', 'removed']) for (const p of v[k]) console.log(`${k.padEnd(8)} ${p}`);
+    console.log(v.intact ? 'Seal intact' : 'Seal broken');
+    return v.intact ? 0 : 2;
+  }
+  if (cmd === 'chain') {
+    let worst = 0; const links = [];
+    for (const e of fs.readdirSync(target, { withFileTypes: true })) {
+      if (!(e.isDirectory() ? !SKIP.has(e.name) : /\.zip$/i.test(e.name))) continue;
+      const { files, r } = await scan(path.join(target, e.name), `${e.name}.`);
+      write(`${e.name}.seal.json`, JSON.stringify(await seal(files, today()), null, 2));
+      links.push({ link: e.name, bots: r.bots, gate: r.gate, score: r.score });
+      console.log(line(r, `${e.name}: `));
+      if (r.gate === 'closed') worst = 2;
+    }
+    write('chain.json', JSON.stringify({ date: today(), links }, null, 2));
+    return links.length ? worst : 1;
+  }
+  console.log(HELP); return 1;
+}
+main().then((code) => { if (code !== null) process.exitCode = code; }).catch((e) => { console.error(`GateKeep3r: ${e.message}`); process.exitCode = 1; });

@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/chain.svg"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, five machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 5 of 10 bots built" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/chain.svg"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, six machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 6 of 10 bots built" width="100%"></picture></p>
 <p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-mtbots.webp"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></picture></p>
 <p align="center"><a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/switch-en.svg"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
 <p align="center"><a href="wibi/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner.webp"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></picture></a></p>
@@ -6,8 +6,9 @@
 <p align="center"><a href="mark3ter/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-mark3ter.webp"><img src="assets/banner-mark3ter.svg" alt="MTbots — Mark3ter" width="86%"></picture></a></p>
 <p align="center"><a href="proch3ck/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-proch3ck.webp"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></picture></a></p>
 <p align="center"><a href="m3diaworkshop/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-m3diaworkshop.webp"><img src="assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></picture></a></p>
+<p align="center"><a href="gatekeep3r/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-gatekeep3r.webp"><img src="assets/banner-gatekeep3r.svg" alt="MTbots — GateKeep3r" width="86%"></picture></a></p>
 
-> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #5, so patience!
+> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #6, so patience!
 
 # ∇TLO MTbots
 
@@ -20,6 +21,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.0.0 |
 | 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
+| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.0.0 |
 
 ## WiBi — Website Build3r
 
@@ -303,6 +305,58 @@ It needs Node.js 18+ and ffmpeg installed.
 ### Credits
 
 Recipes come from [VTLOffmp3g](https://github.com/VTLO/VTLOffmp3g). [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) core inside (**GPL**); [DejaVu font](m3diaworkshop/src/LICENSE-DejaVu.txt). This folder is under [GPL-3.0](m3diaworkshop/LICENSE).
+
+## GateKeep3r — Asset Guardian
+
+The guardian of your data and of what the other bots build: nothing goes online before it says so. **Code only**: no AI, no API key, no fee, offline.
+
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-gatekeep3r-en.svg"><img src="assets/flow-gatekeep3r-en.svg" alt="Drop it, six posts, safe release, seal" width="100%"></picture></p>
+
+<p align="center"><img src="assets/gatekeep3r.jpg" alt="GateKeep3r" width="70%"></p>
+
+### Get started
+
+1. Download [**GateKeep3r.zip**](https://github.com/VTLO/MTbots/raw/main/gatekeep3r/dist/GateKeep3r.zip), extract it, double-click `GateKeep3r.html`.
+2. Drop the zip or folder you are about to publish (or **Try the demo**).
+3. Fix what is red, then take the **Safe release** and **Seal** it.
+
+### The six posts
+
+| Post | What it looks for |
+|---|---|
+| Keys & passwords | private keys, service keys, tokens, passwords written in files (always masked) |
+| Personal data | private files in the public folder, e-mail or phone lists, IBAN and card numbers |
+| Web hardening | http, forms, outside scripts without integrity, CSP, headers, `security.txt` |
+| Code safety | `eval`, variable HTML, messages without origin check, stored tokens, joined queries and commands |
+| Supply chain | unfixed versions, install scripts, risky CI settings |
+| Media metadata | GPS position and hidden details in pictures and clips |
+
+The safe release is a **copy**: private files left out, JPEG and PNG metadata removed, a `_headers` file added. It is refused while a critical or high finding remains. A location inside a video is reported, not removed.
+
+### Command line
+
+```sh
+cd gatekeep3r
+node gatekeep3r.mjs scan ../my-site --out report      # add --watch to keep guard
+node gatekeep3r.mjs release ../my-site --out ready
+node gatekeep3r.mjs seal ready/safe-release.zip --out seals
+node gatekeep3r.mjs verify ready/safe-release.zip seals/seal.json
+node gatekeep3r.mjs chain ../bot-packs --out chain    # one audit and seal per pack
+node gatekeep3r.mjs token                             # then publish the token on your site
+node gatekeep3r.mjs live your-domain.com
+node --test tests/test.mjs
+```
+
+Node.js 22.2+, no package needed to run. Exit code 2 when the gate is closed.
+
+**Live check**: for your own site only. It refuses until your token is published on the domain, then does a few read-only requests.
+
+### Limits
+
+- Pattern checks: false alarms and misses are possible.
+- Text files above 4 MB are not read (the report says so).
+- This is not a penetration test, a certification or legal advice.
+- A seal proves a file is unchanged only if you keep the seal somewhere else.
 
 ## Next: the chain (concept)
 
