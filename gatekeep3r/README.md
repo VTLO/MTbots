@@ -27,6 +27,29 @@ The guardian of your data and of what the other bots build: nothing goes online 
 
 The safe release is a **copy**: private files left out, JPEG and PNG metadata removed, a `_headers` file added. It is refused while a critical or high finding remains. A location inside a video is reported, not removed.
 
+## Sealed vault
+
+Seven steps, and the run stops at the first failure: nothing is called sealed unless all pass.
+
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-gatekeep3r-vault-en.svg"><img src="../assets/flow-gatekeep3r-vault-en.svg" alt="Gate, clean copy, fingerprint, signature, encryption, restore drill, ledger" width="60%"></picture></p>
+
+- **Signed** with your own key (ECDSA P-256). The private part is encrypted by your passphrase.
+- **Encrypted** backup of your files (AES-256-GCM, PBKDF2-SHA-256, 600,000 rounds), opened once to prove it gives the same files back.
+- **Checked** against the fingerprint you noted: a certificate re-signed by someone else is refused.
+- **Chained**: each certificate points to the previous one.
+
+In the page, open **Sealed vault**. On the command line:
+
+```sh
+node gatekeep3r.mjs keygen --key ../seal-key.json
+node gatekeep3r.mjs guard ../my-site --key ../seal-key.json --out ../vault
+node gatekeep3r.mjs check ../my-site ../vault/seal-0001.certificate.json --fingerprint XXXX-...
+node gatekeep3r.mjs restore ../vault/seal-0001.gk3v --out ../restored
+node gatekeep3r.mjs ledger --out ../vault --fingerprint XXXX-...
+```
+
+What it does not do: it detects tampering, it does not prevent it. A lost passphrase means a lost vault. Keep the key file, the fingerprint and the vault in separate places. The certificate lists file names in clear. `.git` and `node_modules` are not in the vault. Removing the latest seals from a ledger is not detected. No independent security audit has been done.
+
 ## AgentsOnDuty: patrols
 
 - **Switch On**: a full patrol starts (audit, comparison with the previous seal, safe release rehearsal, new seal, report). **Off** stops the daily patrols.

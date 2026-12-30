@@ -3,6 +3,7 @@ import { RULES, STATIONS } from './rules.js';
 import { reportHtml, GATE, WORDS } from './report.js';
 import { unzip, safePath, LIMITS } from './zip.js';
 import { initDuty, setLang, setFiles } from './duty.js';
+import { initVault, setVaultLang, setVaultFiles } from './vaultui.js';
 
 const T = {
   en: { tag: 'The guardian of your data and of what the other bots build. Code only, offline.', panel: 'Control panel', s1: 'Drop what you are about to put online', s2: 'Read the six posts and fix what is red', s3: 'Take the cleaned copy and seal it', drop: 'Drop a zip or files here', dropsub: 'Nothing leaves your computer.', pickzip: 'Choose zip or files', pickdir: 'Choose a folder', demo: 'Try the demo', release: 'Safe release (zip)', report: 'Report', seal: 'Seal files', verify: 'Check a seal', files: 'files read', refused: 'Release refused: fix the critical and high findings first.', done: 'Cleaned copy downloaded.', left: 'left out', intact: 'Seal intact: nothing changed.', broken: 'Seal broken', badseal: 'This is not a GateKeep3r seal.', reading: 'Reading…', none: 'Nothing flagged by the checks.', limit: 'Automatic checks on your own files. This is not a penetration test or a certification.' },
@@ -53,7 +54,7 @@ function save(name, data, type) {
 }
 const say = (s) => { $('msg').textContent = s; };
 
-function run(list, name) { files = list; report = audit(files); say(''); render(); setFiles(files, name, skipped); }
+function run(list, name) { files = list; report = audit(files); say(''); render(); setFiles(files, name, skipped); setVaultFiles(files, name, skipped); }
 
 async function load(items) { // items: [{file, path}]
   say(t('reading')); skipped = 0;
@@ -93,7 +94,7 @@ drop.ondrop = async (e) => {
   else for (const x of entries) await walkEntry(x, x.name, out);
   return load(out);
 };
-$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; say(''); render(); setLang(lang); };
+$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; say(''); render(); setLang(lang); setVaultLang(lang); };
 $('demo').onclick = (e) => {
   e.stopPropagation(); skipped = 0;
   const f = (path, s) => ({ path, data: new TextEncoder().encode(s) });
@@ -113,3 +114,4 @@ $('in-seal').onchange = async (e) => {
 };
 render();
 initDuty(lang);
+initVault(lang);

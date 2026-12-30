@@ -21,7 +21,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.0.0 |
 | 5 | [**M3diaWorkshop** — Atelier média](m3diaworkshop/) `PreTrained#5` | Transforme un clip, un son ou une image en packs média prêts, hors ligne | 1.0.0 |
-| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.1.0 |
+| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.2.0 |
 
 ## WiBi — Website Build3r
 
@@ -332,6 +332,29 @@ Le gardien de vos données et de ce que les autres bots produisent : rien ne par
 | Métadonnées médias | position GPS et détails cachés dans photos et vidéos |
 
 La version sûre est une **copie** : fichiers privés écartés, métadonnées des JPEG et PNG retirées, fichier `_headers` ajouté. Elle est refusée tant qu’un point critique ou élevé reste. La position dans une vidéo est signalée, pas retirée.
+
+### Coffre scellé
+
+Sept étapes, et l’arrêt au premier échec : rien n’est dit scellé si tout ne passe pas.
+
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-gatekeep3r-vault-fr.svg"><img src="assets/flow-gatekeep3r-vault-fr.svg" alt="Porte, copie propre, empreintes, signature, chiffrement, essai de restauration, registre" width="60%"></picture></p>
+
+- **Signé** avec votre propre clé (ECDSA P-256). La partie privée est chiffrée par votre phrase secrète.
+- **Chiffré** : sauvegarde de vos fichiers (AES-256-GCM, PBKDF2-SHA-256, 600 000 tours), ouverte une fois pour prouver qu’elle rend les mêmes fichiers.
+- **Vérifié** contre l’empreinte que vous avez notée : un certificat re-signé par un tiers est refusé.
+- **Chaîné** : chaque certificat renvoie au précédent.
+
+Dans la page, ouvrez **Coffre scellé**. En ligne de commande :
+
+```sh
+node gatekeep3r.mjs keygen --key ../seal-key.json
+node gatekeep3r.mjs guard ../my-site --key ../seal-key.json --out ../vault
+node gatekeep3r.mjs check ../my-site ../vault/seal-0001.certificate.json --fingerprint XXXX-...
+node gatekeep3r.mjs restore ../vault/seal-0001.gk3v --out ../restored
+node gatekeep3r.mjs ledger --out ../vault --fingerprint XXXX-...
+```
+
+Ce qu’il ne fait pas : il détecte une altération, il ne l’empêche pas. Phrase secrète perdue, coffre perdu. Gardez la clé, l’empreinte et le coffre à des endroits distincts. Le certificat liste les noms de fichiers en clair. `.git` et `node_modules` ne sont pas dans le coffre. La suppression des derniers sceaux d’un registre n’est pas détectée. Aucun audit de sécurité indépendant n’a été fait.
 
 ### AgentsOnDuty : les patrouilles
 

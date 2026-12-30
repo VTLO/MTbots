@@ -32,3 +32,7 @@ Severity: critical `#c62828` · high `#e4610f` · medium `#b26a00` · low `#1565
 
 ## Behaviour
 Keyboard reachable, visible focus, 42 px targets, English and French, motion stops with `prefers-reduced-motion`.
+
+## Sealed vault
+
+A grey panel with a brass nameplate. Seven jacks, one per step, light green in order (0.15 s apart) and red on the step that stopped the run; none lights after it. The result line carries a green or red bar. The runbook appears only when a check fails. Passphrase fields are cleared after a successful seal or restore. Motion stops under `prefers-reduced-motion`.

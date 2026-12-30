@@ -7,6 +7,7 @@ import { reportHtml } from '../src/report.js';
 import { liveCheck, hostOf, PROOF } from '../src/live.js';
 import { runPatrol, patrolBody, patrolHtml } from '../src/patrol.js';
 import { plan, dayStatus, isDue, ics } from '../src/calendar.js';
+import { STEPS, makeIdentity, guard, checkSeal, checkLedger, openVault } from '../src/vault.js';
 
 const enc = new TextEncoder();
 const f = (path, data) => ({ path, data: typeof data === 'string' ? enc.encode(data) : data });
@@ -138,4 +139,32 @@ test('one patrol a day, 30 days, calendar file', () => {
   const cal = ics(plan(today), '07:30');
   assert.equal(cal.match(/BEGIN:VEVENT/g).length, 30);
   assert.ok(cal.includes('DTSTART:20261230T073000\r\n') && cal.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+});
+
+test('sealed vault: fail closed, signed, encrypted, restorable, tamper evident', async () => {
+  const pass = 'test-only ' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  await assert.rejects(makeIdentity('short'), /short/);
+  const id = await makeIdentity(pass);
+  const files = [f('a.txt', 'asset-one'), f('dir/b.txt', 'asset-two')];
+  assert.equal((await guard(files, { identity: id, pass: pass + 'x' })).sealed, false);
+  assert.equal((await guard(files, { identity: id, pass, skipped: 1 })).sealed, false);
+  assert.equal((await guard([f('a.js', FAKE)], { identity: id, pass })).sealed, false);
+  const one = await guard(files, { identity: id, pass });
+  assert.equal(one.sealed, true);
+  assert.equal(one.stages.length, STEPS.length);
+  assert.ok(!Buffer.from(one.vault).includes('asset-one'));
+  assert.equal((await openVault(one.vault, pass)).length, 2);
+  const bad = one.vault.slice(); bad[bad.length - 1] ^= 1;
+  await assert.rejects(openVault(bad, pass), /altered/);
+  assert.equal((await checkSeal(files, one.certificate, id.fingerprint)).trusted, true);
+  assert.equal((await checkSeal(files, one.certificate)).trusted, false);
+  assert.equal((await checkSeal([f('a.txt', 'x'), files[1]], one.certificate, id.fingerprint)).trusted, false);
+  const forged = structuredClone(one.certificate); forged.body.score = 1;
+  assert.equal((await checkSeal(files, forged, id.fingerprint)).signedBy, 'invalid');
+  const other = await makeIdentity(pass);
+  const theirs = await guard(files, { identity: other, pass });
+  assert.equal((await checkSeal(files, theirs.certificate, id.fingerprint)).signedBy, 'other');
+  const two = await guard(files, { identity: id, pass, previous: one.certificate });
+  assert.equal((await checkLedger([one.certificate, two.certificate], id.fingerprint)).ok, true);
+  assert.equal((await checkLedger([two.certificate], id.fingerprint)).ok, false);
 });

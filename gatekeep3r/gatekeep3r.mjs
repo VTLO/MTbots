@@ -7,6 +7,7 @@ import { audit, safeRelease, seal, verify, VERSION } from './src/engine.js';
 import { reportHtml } from './src/report.js';
 import { unzip, LIMITS } from './src/zip.js';
 import { liveCheck, PROOF } from './src/live.js';
+import { makeIdentity, guard, checkSeal, checkLedger, openVault, RUNBOOK } from './src/vault.js';
 import { runPatrol, patrolHtml } from './src/patrol.js';
 import { dayKey, windowStart, plan, isDue, ics, validTime } from './src/calendar.js';
 
@@ -19,6 +20,12 @@ const HELP = `GateKeep3r ${VERSION} · MTbot #6
   patrol  <folder|zip> [--out dir] [--lang fr]             one full patrol: report, seal, 30-day .ics
           [--daily HH:MM]   stay on duty, one patrol a day (Ctrl+C: off duty)
           [--scheduled]     for cron or Task Scheduler: skip if already done today
+  keygen  --key seal-key.json                              create your seal key (encrypted by a passphrase)
+  guard   <folder|zip> --key seal-key.json [--out dir]     sealed vault: gate, clean copy, sign, encrypt, drill, ledger
+  check   <folder|zip> <certificate.json> --fingerprint F  signature, signer and files (exit 2 if not trusted)
+  restore <file.gk3v> --out <empty folder>                 decrypt a vault
+  ledger  --fingerprint F [--out dir]                      verify the chain of past certificates
+          passphrase: asked on screen, or GK3_PASSPHRASE for scheduled use
   token   [--out dir]                                      create your ownership token
   live    <your-domain> [--out dir]                        check your own published site
 Exit code: 0 ok · 2 gate closed or seal broken · 1 error`;
@@ -79,6 +86,91 @@ async function patrolOnce(src, trigger) {
   return rec;
 }
 
+function passphrase(question) {
+  if (process.env.GK3_PASSPHRASE) return Promise.resolve(process.env.GK3_PASSPHRASE);
+  if (!process.stdin.isTTY) throw new Error('no terminal: set GK3_PASSPHRASE');
+  return new Promise((resolve) => {
+    const input = process.stdin; let value = '';
+    process.stdout.write(`${question}: `);
+    input.setRawMode(true); input.resume(); input.setEncoding('utf8');
+    const onData = (chunk) => {
+      for (const c of chunk) {
+        if (c === '\r' || c === '\n') { input.setRawMode(false); input.pause(); input.off('data', onData); process.stdout.write('\n'); return resolve(value); }
+        if (c === '\u0003') { input.setRawMode(false); process.exit(130); }
+        value = c === '\u007f' || c === '\b' ? value.slice(0, -1) : value + c;
+      }
+    };
+    input.on('data', onData);
+  });
+}
+// Anything the walk cannot read counts: a partial set is never sealed.
+function unreadable(p) {
+  if (!fs.statSync(p).isDirectory()) return 0;
+  let n = 0, total = 0;
+  const walk = (dir, rel) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!SKIP.has(e.name) && path.resolve(full) !== path.resolve(out)) walk(full, true); }
+      else if (!e.isFile()) n++;
+      else { const size = fs.statSync(full).size; if (size > LIMITS.file || (total += size) > LIMITS.total) n++; }
+    }
+  };
+  walk(p, '');
+  return n;
+}
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const ledgerFile = () => path.join(out, 'ledger.jsonl');
+const readLedger = () => (fs.existsSync(ledgerFile()) ? fs.readFileSync(ledgerFile(), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+async function vaultCommand() {
+  if (cmd === 'keygen') {
+    if (!opt.key) throw new Error('give --key <file>');
+    if (fs.existsSync(opt.key)) throw new Error(`${opt.key} exists: not overwritten`);
+    const pass = await passphrase('New passphrase (12+ characters)');
+    if (!process.env.GK3_PASSPHRASE && pass !== (await passphrase('Repeat it'))) throw new Error('the two passphrases differ');
+    const id = await makeIdentity(pass);
+    fs.writeFileSync(opt.key, JSON.stringify(id, null, 2), { mode: 0o600, flag: 'wx' });
+    console.log(`Seal key: ${opt.key}\nFingerprint: ${id.fingerprint}\nNote the fingerprint somewhere else. Without the passphrase the vault cannot be opened.`);
+    return 0;
+  }
+  if (cmd === 'guard') {
+    if (!opt.key) throw new Error('give --key <file> (create it with keygen)');
+    const files = await load(target), ledger = readLedger();
+    const r = await guard(files, { identity: readJson(opt.key), pass: await passphrase('Passphrase'), previous: ledger.at(-1) || null, skipped: unreadable(target) });
+    for (const s of r.stages) console.log(`${s.ok ? 'ok  ' : 'FAIL'} ${s.id}${s.why ? ` · ${s.why}` : ''}`);
+    if (!r.sealed) { console.log('NOT SEALED'); return 2; }
+    const base = `seal-${String(r.certificate.body.n).padStart(4, '0')}`;
+    write(`${base}.certificate.json`, JSON.stringify(r.certificate, null, 1));
+    write(`${base}.gk3v`, r.vault);
+    write(`${base}-release.zip`, r.release);
+    fs.appendFileSync(ledgerFile(), `${JSON.stringify(r.certificate)}\n`);
+    console.log(`SEALED · ${r.fingerprint} · ${path.join(out, base)}.*`);
+    return 0;
+  }
+  if (cmd === 'check') {
+    if (!args[2]) throw new Error('give the files and the certificate');
+    const r = await checkSeal(await load(target), readJson(args[2]), opt.fingerprint);
+    console.log(`signature ${r.signature ? 'valid' : 'INVALID'} · signer ${r.signedBy} · files ${r.changes.intact ? `intact (${r.set})` : 'CHANGED'}`);
+    for (const k of ['changed', 'added', 'removed']) for (const p of r.changes[k]) console.log(`  ${k}: ${p}`);
+    if (r.trusted) return 0;
+    console.log(`NOT TRUSTED\n${RUNBOOK[opt.lang === 'fr' ? 'fr' : 'en'].map((x, i) => `  ${i + 1}. ${x}`).join('\n')}`);
+    return 2;
+  }
+  if (cmd === 'restore') {
+    if (!opt.out) throw new Error('give --out <empty folder>');
+    if (fs.existsSync(out) && fs.readdirSync(out).length) throw new Error(`${out} is not empty`);
+    const files = await openVault(new Uint8Array(fs.readFileSync(target)), await passphrase('Passphrase'));
+    for (const f of files) { const to = path.join(out, f.path); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, f.data, { flag: 'wx' }); }
+    console.log(`Restored ${files.length} file(s) into ${out}`);
+    return 0;
+  }
+  const certs = readLedger();
+  if (!certs.length || !opt.fingerprint) throw new Error('need a ledger in --out and --fingerprint');
+  const r = await checkLedger(certs, opt.fingerprint);
+  console.log(r.ok ? `Ledger intact: ${r.length} seal(s).` : `Ledger BROKEN at seal ${r.at}.`);
+  return r.ok ? 0 : 2;
+}
+
 async function main() {
   if (cmd === 'token') {
     const file = path.join(out, 'gatekeep3r.token');
@@ -86,7 +178,9 @@ async function main() {
     console.log(`Token: ${fs.readFileSync(file, 'utf8').trim()}\nPublish it, alone, at https://your-domain${PROOF}`);
     return 0;
   }
+  if (cmd === 'keygen' || cmd === 'ledger') return vaultCommand();
   if (!target) { console.log(HELP); return cmd ? 1 : 0; }
+  if (cmd === 'guard' || cmd === 'check' || cmd === 'restore') return vaultCommand();
   if (cmd === 'live') {
     const file = path.join(out, 'gatekeep3r.token');
     const r = await liveCheck(target, fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : '');

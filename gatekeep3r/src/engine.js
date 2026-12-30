@@ -3,7 +3,7 @@ import { RULES, SEVERITY, STATIONS } from './rules.js';
 import { inspectMedia, stripMedia } from './meta.js';
 import { zip } from './zip.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 const dec = new TextDecoder();
 const TEXT = /\.(html?|css|m?js|cjs|jsx|tsx?|json|ya?ml|toml|ini|cfg|conf|txt|md|csv|tsv|xml|svg|env|sh|ps1|bat|cmd|py|php|rb|sql|map|pem|key|webmanifest|properties)$/i;
 const PRIVATE = /(^|\/)(\.env(\.(?!example|sample)[\w-]+)?|\.git\/.*|\.npmrc|\.htpasswd|id_(rsa|ed25519|ecdsa)|wibi\.config\.json|gatekeep3r\.token|[^/]+\.(voic3r|pem|key|p12|pfx|kdbx|sql|sqlite|db|bak|old))$|(^|\/)[^/]*(proch3ck|mark3ter)[^/]*(projet|project)[^/]*\.json$/i;
