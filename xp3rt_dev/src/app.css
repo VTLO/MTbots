@@ -61,3 +61,12 @@ button,.ghost.file{cursor:pointer;background:var(--amber);color:#14100a;border:1
 pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;max-height:520px;overflow:auto}
 footer{margin-top:28px;color:var(--dim);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.hint{color:var(--dim);font-size:13px;margin:0 0 8px}
+.warning{border:1px solid var(--amber);border-left-width:5px;border-radius:8px;padding:10px 12px;font-size:13px}
+#screens,.block textarea{font:13px/1.5 ui-monospace,Consolas,monospace}
+#starters{flex-wrap:wrap;margin-bottom:8px}
+.block{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.meter{display:block;color:var(--dim)}
+.meter.bad{color:var(--red)}
+.accept{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.accept input{width:auto;margin-top:2px}

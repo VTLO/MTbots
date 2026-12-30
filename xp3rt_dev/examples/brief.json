@@ -55,5 +55,87 @@
     "Check tyre pressure",
     "Oil the chain",
     "Test both brakes"
+  ],
+  "screens": [
+    {
+      "title": "Repairs",
+      "fields": [
+        {
+          "name": "Customer",
+          "type": "TEXT",
+          "required": true
+        },
+        {
+          "name": "Phone",
+          "type": "PHONE"
+        },
+        {
+          "name": "Day",
+          "type": "DATE",
+          "required": true
+        },
+        {
+          "name": "Work",
+          "type": "CHOICE",
+          "choices": [
+            "Service",
+            "Puncture",
+            "Diagnosis"
+          ]
+        },
+        {
+          "name": "Hours",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Rate",
+          "type": "MONEY"
+        },
+        {
+          "name": "Parts",
+          "type": "MONEY"
+        },
+        {
+          "name": "Total",
+          "type": "CALC",
+          "formula": "Hours * Rate + Parts"
+        },
+        {
+          "name": "Paid",
+          "type": "YESNO"
+        }
+      ]
+    },
+    {
+      "title": "Parts stock",
+      "fields": [
+        {
+          "name": "Item",
+          "type": "TEXT",
+          "required": true
+        },
+        {
+          "name": "Quantity",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unit price",
+          "type": "MONEY"
+        },
+        {
+          "name": "Value",
+          "type": "CALC",
+          "formula": "Quantity * Unit price"
+        },
+        {
+          "name": "Supplier e-mail",
+          "type": "EMAIL"
+        },
+        {
+          "name": "Notes",
+          "type": "LONG"
+        }
+      ]
+    }
   ]
 }

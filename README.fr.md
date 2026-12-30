@@ -22,7 +22,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Atelier média](m3diaworkshop/) `PreTrained#5` | Transforme un clip, un son ou une image en packs média prêts, hors ligne | 1.0.0 |
 | 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.2.0 |
-| 7 | [**Xp3rt_Dev** — Senior Developer](xp3rt_dev/) `PreTrained#7` | Cadre, construit, teste et prépare pour les stores votre app Android et iOS | 1.0.0 |
+| 7 | [**Xp3rt_Dev** — Senior Developer](xp3rt_dev/) `PreTrained#7` | Cadre, construit, teste et prépare pour les stores votre app Android et iOS | 1.1.0 |
 
 ## WiBi — Website Build3r
 
@@ -430,6 +430,25 @@ Huit rôles codés s’enchaînent avec des portes : un nom, un identifiant ou u
 
 Votre app peut contenir : services avec recherche et favoris, demande qui prépare un e-mail, liste personnelle, questions-réponses, contact et confidentialité. Sans compte, sans publicité, sans suivi.
 
+### Vos propres écrans (Android)
+
+Un titre puis un champ par ligne ; chaque écran devient réel : ajouter, modifier, supprimer, chercher, trier, totaux, calculs, export et import CSV, le tout gardé sur le téléphone.
+
+```
+# Devis
+Client*: texte
+Heures: nombre
+Taux: prix
+Total: = Heures * Taux
+État: choix(Brouillon, Envoyé, Payé)
+```
+
+Types : texte, long, nombre, prix, date, oui/non, choix(a, b), téléphone, email, ou `=` une formule. Idées prêtes : rendez-vous, stock, devis et chantiers, dépenses, entraînement. Jusqu’à 6 écrans de 12 champs.
+
+### Votre propre Kotlin (Android, facultatif)
+
+Jusqu’à **3 blocs**, chacun de **200 lignes**, **8 000 caractères** et **120 caractères par ligne** au maximum. Chaque bloc affiche un écran `@Composable fun MonOutil()` dans « Mes outils ». Compose, `java.time/util/math/text` et les bases de Kotlin seulement ; réseau, fichiers, réflexion, autres apps et caractères cachés sont refusés. Vous devez cocher que vous avez lu le code (`--accept-custom-code` en ligne de commande). **Le contrôle ne prouve pas qu’un code est sûr**, et un bloc qui ne compile pas arrête la construction.
+
 ### Règles store utilisées (relevées le 30 décembre 2026)
 
 - Google Play : cible Android 16 (API 36) ; Android App Bundle ; un compte personnel créé après le 13 novembre 2023 exige 12 testeurs pendant 14 jours.
@@ -455,7 +474,7 @@ Le 30 décembre 2026, les apps d’exemple générées, dont une en français bo
 
 ### Limites
 
-- Une app professionnelle du type ci-dessus, pas n’importe quelle app : ni compte, ni paiement, ni serveur, ni notifications.
+- Des apps professionnelles et de suivi, pas n’importe quelle app : ni comptes, paiements, serveur, synchronisation, caméra ni notifications. Écrans et code personnels : Android seulement pour l’instant.
 - Restent à vous : les comptes développeur, la signature, les captures, les essais sur vrais téléphones et l’envoi. Signer pour iOS demande un Mac avec Xcode.
 - Google et Apple décident de la publication. Une app trop pauvre peut être refusée (règle 4.2 de l’App Store) : mettez du vrai contenu.
 - L’icône est un simple monogramme : remplacez-la par votre logo si vous en avez un.

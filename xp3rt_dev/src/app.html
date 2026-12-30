@@ -19,7 +19,17 @@
 <main>
   <section id="plan">
     <div class="cols">
-      <form id="form" autocomplete="off"></form>
+      <div>
+        <form id="form" autocomplete="off"></form>
+        <h2 data-t="ownScreens"></h2>
+        <p class="hint" data-t="screensHint"></p>
+        <div class="row" id="starters"></div>
+        <textarea id="screens" rows="10" spellcheck="false" aria-label="Own screens"></textarea>
+        <h2 data-t="ownCode"></h2>
+        <p class="warning" data-t="codeWarning"></p>
+        <div id="blocks"></div>
+        <label class="accept"><input type="checkbox" id="accept"><span data-t="accept"></span></label>
+      </div>
       <aside>
         <h2 data-t="preview"></h2>
         <div id="card" class="card"></div>

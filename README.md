@@ -22,7 +22,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
 | 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.2.0 |
-| 7 | [**Xp3rt_Dev** — Senior Developer](xp3rt_dev/) `PreTrained#7` | Plans, builds, tests and prepares your Android and iOS app for the stores | 1.0.0 |
+| 7 | [**Xp3rt_Dev** — Senior Developer](xp3rt_dev/) `PreTrained#7` | Plans, builds, tests and prepares your Android and iOS app for the stores | 1.1.0 |
 
 ## WiBi — Website Build3r
 
@@ -431,6 +431,25 @@ Eight coded roles run in order, with gates: an invalid name, app ID or e-mail st
 
 Your app can have: services with search and favourites, a request builder that opens a ready e-mail, a personal checklist, questions and answers, contact and privacy screens. No account, no ads, no tracking.
 
+### Your own screens (Android)
+
+Write one title and one field per line; each screen becomes real: add, edit, delete, search, sort, totals, calculations, CSV export and import, all kept on the phone.
+
+```
+# Quotes
+Client*: text
+Hours: number
+Rate: money
+Total: = Hours * Rate
+Status: choice(Draft, Sent, Paid)
+```
+
+Types: text, long, number, money, date, yesno, choice(a, b), phone, email, or `=` a formula. Ready ideas: bookings, stock, quotes and jobs, expenses, training log. Up to 6 screens of 12 fields.
+
+### Your own Kotlin (Android, optional)
+
+Up to **3 blocks**, each at most **200 lines**, **8,000 characters** and **120 characters per line**. Each block shows one `@Composable fun MyTool()` screen under "My tools". Compose, `java.time/util/math/text` and Kotlin basics only; network, files, reflection, other apps and hidden characters are refused. You must tick that you read the code (`--accept-custom-code` on the command line). **The scan cannot prove code is safe**, and a block that does not compile stops the build.
+
 ### Store rules used (read on 30 December 2026)
 
 - Google Play: target Android 16 (API 36); Android App Bundle; personal accounts created after 13 November 2023 need 12 testers for 14 days.
@@ -456,7 +475,7 @@ On 30 December 2026 the generated sample apps, including a French one full of aw
 
 ### Limits
 
-- A business app of the kind above, not any app: no accounts, payments, server or push notifications.
+- Business and record-keeping apps, not any app: no accounts, payments, server, sync, camera or push notifications. Own screens and own code are Android only for now.
 - You still open the developer accounts, sign, take screenshots, try it on real phones and submit. iOS signing needs a Mac with Xcode.
 - Google and Apple decide what is published. A very thin app can be refused (App Store guideline 4.2): fill it with real content.
 - The icon is a simple monogram: replace it with your logo if you have one.

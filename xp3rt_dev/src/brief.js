@@ -1,4 +1,6 @@
 // The project brief: what the user tells Xp3rt_Dev about their business and app.
+import { normalizeScreens } from './records.js';
+import { normalizeCustom } from './custom.js';
 export const MODULES = {
   catalogue: ['Services or products with search and favourites', 'Services ou produits avec recherche et favoris'],
   request: ['Request builder that opens a ready e-mail', 'Demande guidée qui prépare un e-mail'],
@@ -23,6 +25,7 @@ export const EXAMPLE = {
   ],
   faq: [{ q: 'Do I need an appointment?', a: 'No for punctures. Send a request for a full service.' }],
   tasks: ['Check tyre pressure', 'Oil the chain', 'Test both brakes'],
+  screens: [{ title: 'Repairs', fields: [{ name: 'Customer', type: 'TEXT', required: true }, { name: 'Day', type: 'DATE', required: true }, { name: 'Hours', type: 'NUMBER' }, { name: 'Rate', type: 'MONEY' }, { name: 'Total', type: 'CALC', formula: 'Hours * Rate' }, { name: 'Paid', type: 'YESNO' }] }],
 };
 
 const str = (v, max = 4000) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
@@ -43,5 +46,7 @@ export function normalize(raw = {}) {
   b.services = list(raw.services).map((s) => ({ title: str(s.title, 80), detail: str(s.detail, 300), price: str(s.price, 30) })).filter((s) => s.title).slice(0, 100);
   b.faq = list(raw.faq).map((s) => ({ q: str(s.q, 200), a: str(s.a, 800) })).filter((s) => s.q && s.a).slice(0, 50);
   b.tasks = list(raw.tasks).map((t) => str(t, 120)).filter(Boolean).slice(0, 50);
+  b.screens = normalizeScreens(raw.screens);
+  b.custom = normalizeCustom(raw.custom);
   return b;
 }

@@ -1,3 +1,6 @@
+import { screenErrors } from './records.js';
+import { customErrors } from './custom.js';
+
 // Store rules Xp3rt_Dev checks. Read on the official pages on the date below; stores change them often.
 export const CHECKED = '2026-12-30';
 export const TOOLCHAIN = { agp: '9.5.0', gradle: '9.6.0', kotlin: '2.4.21', composeBom: '2026.12.00', activity: '1.13.1', compileSdk: 37, compileMinor: 1, targetSdk: 36, minSdk: 26, jdk: 17, iosTarget: '16.0', xcode: 26, xcodeFrom2027: 27 };
@@ -29,7 +32,12 @@ export function preflight(b, today = new Date().toISOString().slice(0, 10)) {
   const add = (level, store, id, en, fr, src) => out.push({ level, store, id, text: b.lang === 'fr' ? fr : en, source: SOURCES[src] || null });
   const test = (ok, level, store, id, en, fr, src) => add(ok ? 'ok' : level, store, id, en, fr, src);
   const android = b.platforms.includes('android'), ios = b.platforms.includes('ios');
-  const all = [b.appName, b.shortDesc, b.subtitle, b.description, b.sector, b.goal, ...b.services.flatMap((s) => [s.title, s.detail]), ...b.faq.flatMap((f) => [f.q, f.a])].join(' \n ');
+  const screens = b.screens || [], custom = b.custom || [];
+  screenErrors(screens).forEach(([en, fr]) => add('stop', 'both', 'screens', en, fr));
+  customErrors(custom).forEach(([en, fr]) => add('stop', 'android', 'own-code', en, fr));
+  if (ios && (screens.length || custom.length)) add('warn', 'ios', 'android-only', 'Your own screens and code are built into the Android app only: the iOS app does not have them, so do not describe them in its listing', 'Vos écrans et votre code sont construits dans l’app Android seulement : l’app iOS ne les a pas, ne les décrivez pas dans sa fiche');
+  if (custom.length) add('todo', 'android', 'own-code-review', 'Your own code is in the app: read it, test every path of it on a phone, and answer the store forms for what it really does', 'Votre code est dans l’app : relisez-le, testez tous ses chemins sur un téléphone et répondez aux formulaires selon ce qu’il fait réellement', 'dataSafety');
+  const all = [b.appName, b.shortDesc, b.subtitle, b.description, b.sector, b.goal, ...b.services.flatMap((s) => [s.title, s.detail]), ...b.faq.flatMap((f) => [f.q, f.a]), ...screens.flatMap((s) => [s.title, ...s.fields.map((f) => f.name)])].join(' \n ');
 
   test(b.appName.length >= 2 && b.appName.length <= 30, 'stop', 'both', 'name', 'App name: 2 to 30 characters', 'Nom de l’app : 2 à 30 caractères', 'review');
   test(validBundleId(b.bundleId) && !b.bundleId.startsWith('com.example'), 'stop', 'both', 'bundle-id', 'App ID in your own domain, lowercase letters and digits (fr.mybusiness.app)', 'Identifiant sur votre domaine, minuscules et chiffres (fr.monentreprise.app)', 'bundle');
@@ -44,8 +52,8 @@ export function preflight(b, today = new Date().toISOString().slice(0, 10)) {
     test(utf8(b.keywords) <= 100, 'hold', 'ios', 'keywords', 'App Store keywords: 100 bytes at most', 'Mots-clés App Store : 100 octets maximum', 'submitting');
     test(!/\b(android|google play)\b/i.test(all), 'warn', 'ios', 'other-platform', 'Do not mention other platforms in an App Store app or listing', 'Ne citez pas d’autres plateformes dans l’app ou la fiche App Store', 'review');
   }
-  const useful = (b.modules.includes('catalogue') && b.services.length >= 3 ? 1 : 0) + ['request', 'planner'].filter((m) => b.modules.includes(m)).length;
-  test(useful >= 2, 'warn', 'both', 'minimum-function', 'Enough real features to be more than a brochure (guideline 4.2): at least two of catalogue with 3+ entries, request, planner', 'Assez de vraies fonctions pour dépasser la plaquette (règle 4.2) : au moins deux parmi catalogue de 3+ fiches, demande, liste', 'review');
+  const useful = (b.modules.includes('catalogue') && b.services.length >= 3 ? 1 : 0) + ['request', 'planner'].filter((m) => b.modules.includes(m)).length + (android ? Math.min(2, screens.length) : 0);
+  test(useful >= 2, 'warn', 'both', 'minimum-function', 'Enough real features to be more than a brochure (guideline 4.2): at least two of catalogue with 3+ entries, request, planner, your own screens', 'Assez de vraies fonctions pour dépasser la plaquette (règle 4.2) : au moins deux parmi catalogue de 3+ fiches, demande, liste, vos écrans', 'review');
   test(!/\b(subscri|unlock|premium|abonnement|débloqu)/i.test(all), 'warn', 'both', 'payments', 'Selling digital content or unlocking features needs in-app purchase (3.1.1); this generator adds none', 'Vendre du contenu numérique ou débloquer des fonctions impose l’achat intégré (3.1.1) ; ce générateur n’en ajoute aucun', 'review');
   test(!/\b(casino|betting|paris sportifs|crypto|loan|crédit|prêt|medical|médical|diagnosis of|health|santé|children|enfants|kids|dating|rencontre|vpn|cbd|alcool|alcohol|tobacco|tabac)\b/i.test(all), 'warn', 'both', 'regulated', 'Your sector may have extra store rules (health, money, children, gambling, age-restricted): read them before submitting', 'Votre secteur peut avoir des règles en plus (santé, argent, enfants, jeux, âge) : lisez-les avant l’envoi', 'review');
 

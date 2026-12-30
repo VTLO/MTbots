@@ -2,6 +2,8 @@
 import { TOOLCHAIN as T } from './rules.js';
 import { APP_WORDS } from './strings.js';
 import { rgb, inkOn, initials, mark } from './icon.js';
+import { sheetsKotlin, records, recordStore, recordScreens, recordTest } from './android-records.js';
+import { ENTRY } from './custom.js';
 import { GRADLEW, GRADLEW_BAT, WRAPPER_JAR } from './vendor/wrapper.js';
 
 export const kt = (s) => `"${String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\$/g, '\\$').replace(/\r?\n/g, '\\n').replace(/\t/g, '\\t')}"`;
@@ -14,7 +16,13 @@ export async function androidProject(b) {
   const w = APP_WORDS[b.lang], color = rgb(b.color), ink = inkOn(color);
   const pkg = b.bundleId, dir = `app/src/main/java/${pkg.replace(/\./g, '/')}`, testDir = `app/src/test/java/${pkg.replace(/\./g, '/')}`;
   const has = (m) => b.modules.includes(m);
-  const tabs = ['home', ...['catalogue', 'request', 'planner'].filter(has), 'info'];
+  const sheets = b.screens.length > 0, work = sheets || b.custom.length > 0;
+  const catalogue = has('catalogue') && (b.services.length > 0 || !work);
+  const tabs = ['home', ...(catalogue ? ['catalogue'] : []), ...['request', 'planner'].filter(has), ...(work ? ['work'] : []), 'info'];
+  // Material allows five tabs: past that, the personal list moves into "My tools".
+  const listInWork = tabs.length > 5;
+  if (listInWork) tabs.splice(tabs.indexOf('planner'), 1);
+  const custom = b.custom.map((c, i) => ({ title: c.title, pkg: `${pkg}.custom${i + 1}`, path: `custom${i + 1}/Custom${i + 1}.kt`, fn: ENTRY.exec(c.code)[1], code: c.code }));
   const f = [];
   const add = (path, data, exec) => f.push({ path, data, exec });
 
@@ -160,7 +168,7 @@ ${has('faq') ? b.faq.map((s) => `        Question(${kt(s.q)}, ${kt(s.a)}),`).joi
     val tasks = listOf<String>(
 ${b.tasks.map((t) => `        ${kt(t)},`).join('\n')}
     )
-}
+${sheets ? `${sheetsKotlin(b, kt)}\n` : ''}}
 
 object Words {
 ${Object.entries(w).map(([k, v]) => `    const val ${k.toUpperCase()} = ${kt(v)}`).join('\n')}
@@ -185,9 +193,9 @@ object Logic {
         listOf(need.trim(), service, wanted.trim(), name.trim()).filter { it.isNotBlank() }.joinToString("\\n\\n")
 }
 `);
-  const label = { home: 'HOME', catalogue: 'CATALOGUE', request: 'REQUEST', planner: 'PLANNER', info: 'INFO' };
-  const symbol = { home: '⌂', catalogue: '☰', request: '✉', planner: '✓', info: 'ℹ' };
-  const screen = { home: 'HomeScreen { current = it }', catalogue: 'CatalogueScreen(store)', request: 'RequestScreen()', planner: 'PlannerScreen(store)', info: 'InfoScreen()' };
+  const label = { work: 'WORK', home: 'HOME', catalogue: 'CATALOGUE', request: 'REQUEST', planner: 'PLANNER', info: 'INFO' };
+  const symbol = { work: '▦', home: '⌂', catalogue: '☰', request: '✉', planner: '✓', info: 'ℹ' };
+  const screen = { home: 'HomeScreen { current = it }', catalogue: 'CatalogueScreen(store)', request: 'RequestScreen()', planner: 'PlannerScreen(store)', info: 'InfoScreen()', work: 'WorkScreen(store)' };
   add(`${dir}/MainActivity.kt`, `package ${pkg}
 
 import android.os.Bundle
@@ -337,7 +345,19 @@ private fun Entry(content: @Composable () -> Unit) {
 fun HomeScreen(go: (String) -> Unit) = Page(Content.NAME) {
     Text(Content.INTRO, style = MaterialTheme.typography.titleMedium)
     Text(Content.ABOUT)
-${has('catalogue') ? '    Button(onClick = { go("catalogue") }, modifier = Modifier.fillMaxWidth()) { Text(Words.CATALOGUE) }\n' : ''}${has('request') ? '    OutlinedButton(onClick = { go("request") }, modifier = Modifier.fillMaxWidth()) { Text(Words.REQUEST) }\n' : ''}}
+${catalogue ? '    Button(onClick = { go("catalogue") }, modifier = Modifier.fillMaxWidth()) { Text(Words.CATALOGUE) }\n' : ''}${has('request') ? '    OutlinedButton(onClick = { go("request") }, modifier = Modifier.fillMaxWidth()) { Text(Words.REQUEST) }\n' : ''}${work ? '    Button(onClick = { go("work") }, modifier = Modifier.fillMaxWidth()) { Text(Words.WORK) }\n' : ''}${sheets ? `    val context = LocalContext.current
+    val records = remember { RecordStore(context) }
+    Content.sheets.forEach { sheet ->
+        val rows = records.load(sheet)
+        val day = sheet.fields.indexOfFirst { it.kind == Kind.DATE }
+        val money = sheet.fields.indices.firstOrNull { sheet.fields[it].kind == Kind.MONEY || sheet.fields[it].kind == Kind.CALC }
+        Entry {
+            Text(sheet.title + ": " + rows.size, style = MaterialTheme.typography.titleMedium)
+            if (money != null) Text(sheet.fields[money].name + " \\u2211 " + Records.plain(Records.total(sheet, rows, money)))
+            if (day >= 0) Text(Words.TODAY + ": " + rows.count { it[day] == java.time.LocalDate.now().toString() })
+        }
+    }
+` : ''}}
 
 @Composable
 fun CatalogueScreen(store: Store) = Page(Words.CATALOGUE) {
@@ -436,6 +456,67 @@ fun InfoScreen() = Page(Words.INFO) {
     if (Content.PRIVACY_URL.startsWith("https://")) TextButton(onClick = { context.open(Intent.ACTION_VIEW, Content.PRIVACY_URL) }) { Text(Words.POLICY) }
 }
 `);
+  if (work) {
+    add(`${dir}/Work.kt`, `package ${pkg}
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+// "My tools": your own screens, then your own code.
+@Composable
+fun WorkScreen(store: Store) {
+    var open by rememberSaveable { mutableStateOf("") }
+    val close = { open = "" }
+    when (open) {
+${[...b.screens.map((_, i) => `        "s${i}" -> SheetScreen(Content.sheets[${i}], close)`),
+  ...custom.map((c, i) => `        "c${i}" -> Tool(close) { ${c.pkg}.${c.fn}() }`),
+  ...(listInWork ? ['        "list" -> Tool(close) { PlannerScreen(store) }'] : [])].join('\n')}
+        else -> Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(Words.WORK, style = MaterialTheme.typography.headlineMedium)
+${[...b.screens.map((s, i) => [`s${i}`, kt(s.title)]), ...custom.map((c, i) => [`c${i}`, kt(c.title)]), ...(listInWork ? [['list', 'Words.PLANNER']] : [])]
+  .map(([id, title]) => `            Button(onClick = { open = "${id}" }, modifier = Modifier.fillMaxWidth()) { Text(${title}) }`).join('\n')}
+        }
+    }
+}
+
+@Composable
+private fun Tool(close: () -> Unit, content: @Composable () -> Unit) {
+    BackHandler(onBack = close)
+    Column {
+        TextButton(onClick = close) { Text("\\u2039 " + Words.WORK) }
+        content()
+    }
+}
+`);
+  }
+  if (sheets) {
+    add(`${dir}/Records.kt`, records(pkg));
+    add(`${dir}/RecordStore.kt`, recordStore(pkg));
+    add(`${dir}/RecordScreens.kt`, recordScreens(pkg));
+    add(`${testDir}/RecordsTest.kt`, recordTest(pkg));
+  }
+  for (const c of custom) add(`${dir}/${c.path}`, `// Your own code, added as you pasted it. If the build fails here, fix or remove this block.\npackage ${c.pkg}\n\n${c.code}\n`);
+
   add(`${testDir}/LogicTest.kt`, `package ${pkg}
 
 import org.junit.Assert.assertEquals

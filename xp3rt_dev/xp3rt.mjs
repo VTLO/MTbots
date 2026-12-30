@@ -10,6 +10,7 @@ const HELP = `Xp3rt_Dev ${VERSION} · MTbot #7
   new   [brief.json]                 write a brief to fill in
   plan  <brief.json>                 scope (MoSCoW) and store checks, nothing written
   build <brief.json> [--out dir]     Android + iOS projects, store pack, How-To, zip
+        [--accept-custom-code]       needed when the brief holds your own Kotlin: read it first
 Exit code of build: 0 ready · 2 built with points to fix before submitting · 1 stopped`;
 
 const [cmd, file, ...rest] = process.argv.slice(2);
@@ -25,7 +26,7 @@ try {
     backlog.forEach((i) => console.log(`  ${i.priority.padEnd(6)} ${i.text}`));
     print(preflight(brief));
   } else if (cmd === 'build' && file) {
-    const r = await run(JSON.parse(fs.readFileSync(file, 'utf8')), { onStep: (id, note) => console.log(`${ROLES.find((x) => x[0] === id)[1].padEnd(30)} ${note}`) });
+    const r = await run(JSON.parse(fs.readFileSync(file, 'utf8')), { acceptCustom: rest.includes('--accept-custom-code'), onStep: (id, note) => console.log(`${ROLES.find((x) => x[0] === id)[1].padEnd(30)} ${note}`) });
     print(r.checks);
     if (!r.ok) process.exit(1);
     const out = flag('--out', 'out');

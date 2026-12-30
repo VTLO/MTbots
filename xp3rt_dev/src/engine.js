@@ -8,7 +8,7 @@ import { listingFiles, howTo, ciWorkflow } from './listing.js';
 import { zip, bytes } from './zip.js';
 import { audit } from '../../gatekeep3r/src/engine.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const ROLES = [
   ['lead', 'Product lead', 'Chef de produit'], ['design', 'Designer', 'Designer'], ['architect', 'Architect', 'Architecte'],
   ['android', 'Android engineer', 'Ingénieur Android'], ['ios', 'iOS engineer', 'Ingénieur iOS'], ['qa', 'QA and store review', 'QA et revue store'],
@@ -20,6 +20,8 @@ export function plan(brief) {
   const item = (priority, en, f) => ({ priority, text: fr ? f : en });
   const backlog = [item('must', 'Home screen with your offer', 'Accueil avec votre offre'), item('must', 'Contact, privacy and policy link', 'Contact, confidentialité et lien vers la politique')];
   for (const m of Object.keys(MODULES)) backlog.push(item(b.modules.includes(m) ? (m === 'faq' ? 'should' : 'must') : 'wont', ...MODULES[m]));
+  for (const s of b.screens) backlog.push(item('must', `Own screen: ${s.title} (${s.fields.length} fields)`, `Écran à vous : ${s.title} (${s.fields.length} champs)`));
+  for (const c of b.custom) backlog.push(item('should', `Own code: ${c.title}`, `Votre code : ${c.title}`));
   backlog.push(item('wont', 'Accounts, payments, ads, tracking (bigger store obligations)', 'Comptes, paiements, publicité, suivi (obligations store plus lourdes)'));
   return { brief: b, backlog };
 }
@@ -30,7 +32,9 @@ export const architecture = (b) => [
   '- Native on each platform (Kotlin + Jetpack Compose, SwiftUI): no web wrapper, no third-party library.',
   '- Content lives in one file per platform (Content.kt, Content.swift): edit it, raise the build number, rebuild.',
   '- Rules of the screens live in Logic.kt and Logic.swift and are unit tested.',
-  '- No server, no account, no tracking: favourites and the list are stored on the phone.',
+  '- No server, no account, no tracking: everything typed is stored on the phone.',
+  ...(b.screens.length ? ['- Android own screens: rules in Records.kt (unit tested), one CSV file per screen written atomically, export and import through the system file picker.'] : []),
+  ...(b.custom.length ? ['- Android own code: each block is in its own package (custom1, custom2…). Remove a block in Xp3rt_Dev and generate again to take it out.'] : []),
   '- Android: no permission requested. iOS: privacy manifest, no permission requested.', '',
 ].join('\n');
 
@@ -52,6 +56,7 @@ export async function run(raw, opts = {}) {
 
   await step('lead', () => { ({ brief: b, backlog } = plan(raw)); return t(`${backlog.filter((i) => i.priority !== 'wont').length} items in scope`, `${backlog.filter((i) => i.priority !== 'wont').length} éléments au périmètre`); });
   checks = preflight(b, today);
+  if (b.custom.length && !opts.acceptCustom) checks.push({ level: 'stop', store: 'android', id: 'own-code-consent', text: t('Own code: read what it does, then accept it (box in the Plan tab, or --accept-custom-code)', 'Votre code : lisez ce qu’il fait puis acceptez-le (case dans l’onglet Cadrer, ou --accept-custom-code)'), source: null });
   if (checks.some((c) => c.level === 'stop')) return { ok: false, status: 'stop', brief: b, backlog, checks, counts: count(checks), log, files: [] };
 
   await step('design', async () => { files.push(...(await graphics(b))); const ratio = contrast(rgb(b.color), inkOn(rgb(b.color))).toFixed(1); return t(`Icon "${initials(b.appName)}", contrast ${ratio}:1`, `Icône « ${initials(b.appName)} », contraste ${ratio}:1`); });

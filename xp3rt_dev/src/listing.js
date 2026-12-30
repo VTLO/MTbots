@@ -7,12 +7,12 @@ export function privacyPolicy(b, today) {
   const fr = b.lang === 'fr', who = esc(b.company || b.appName), mail = esc(b.email), app = esc(b.appName);
   const sections = fr ? [
     ['Qui est responsable', `${who}${b.address ? `, ${esc(b.address)}` : ''}. Contact : ${mail}.`],
-    ['Données dans l’app', 'L’app ne crée pas de compte, ne contient ni publicité ni outil de suivi, et n’envoie rien à un serveur de l’éditeur. Les favoris et la liste personnelle restent sur votre téléphone.'],
+    ['Données dans l’app', 'L’app ne crée pas de compte, ne contient ni publicité ni outil de suivi, et n’envoie rien à un serveur de l’éditeur. Les favoris, la liste personnelle et les fiches saisies dans l’app restent sur votre téléphone ; un export n’a lieu que si vous le demandez, à l’endroit que vous choisissez.'],
     ['Quand vous nous écrivez', `Une demande part de votre propre application e-mail, à votre initiative. Nous utilisons votre message et votre adresse pour vous répondre, puis nous les conservons le temps nécessaire au suivi de la demande. Vous pouvez demander leur accès, leur correction ou leur suppression à ${mail}, et saisir la CNIL.`],
     ['Suppression', 'Désinstaller l’app efface les données qu’elle garde sur le téléphone.'],
   ] : [
     ['Who is responsible', `${who}${b.address ? `, ${esc(b.address)}` : ''}. Contact: ${mail}.`],
-    ['Data in the app', 'The app has no account, no advertising and no tracking, and sends nothing to a server of the publisher. Favourites and your personal list stay on your phone.'],
+    ['Data in the app', 'The app has no account, no advertising and no tracking, and sends nothing to a server of the publisher. Favourites, your personal list and the entries you type in the app stay on your phone; a file is exported only when you ask, to the place you choose.'],
     ['When you write to us', `A request leaves from your own e-mail app, when you decide. We use your message and address to answer you and keep them as long as the request needs. You can ask to see, correct or delete them at ${mail}, and complain to your data protection authority.`],
     ['Deletion', 'Uninstalling the app erases the data it keeps on the phone.'],
   ];
@@ -96,7 +96,7 @@ export function howTo(b, checks, today) {
     fr ? 'Relisez `store/privacy-policy.html`, mettez-la en ligne (votre site, GitHub Pages…), puis remettez son adresse https dans Xp3rt_Dev et générez à nouveau : l’app l’affichera.' : 'Read `store/privacy-policy.html`, put it online (your site, GitHub Pages…), then enter its https address in Xp3rt_Dev and generate again: the app will link to it.', ''];
   if (android) out.push(`## ${n()}. Android · Google Play`, '', ...(fr ? [
     `1. Installez Android Studio (il apporte le JDK et le SDK ${T.compileSdk}.${T.compileMinor}). Ouvrez le dossier \`android/\`, lancez l’app sur un téléphone ou un émulateur.`,
-    '2. Testez chaque écran, la rotation et le texte agrandi.',
+    '2. Testez chaque écran, la rotation et le texte agrandi.' + (b.screens.length ? ' Vos fiches restent sur le téléphone : « Exporter CSV » en fait une copie, « Importer CSV » la restaure.' : ''),
     '3. Créez votre clé d’envoi (commande dans `android/keystore.properties.example`), copiez le fichier en `keystore.properties`. **Sauvegardez la clé et ses mots de passe.**',
     '4. Lancez `test-and-build.sh` (ou `.bat`) : tests, analyse, puis `app-release.aab`.',
     '5. Play Console : créez l’app, activez Play App Signing, collez les textes de `store/google-play/`, ajoutez `store/graphics/play-icon-512.png`, `feature-graphic-1024x500.png` et vos captures.',
@@ -104,7 +104,7 @@ export function howTo(b, checks, today) {
     '7. Pour chaque mise à jour : augmentez le numéro de version (`versionCode`).',
   ] : [
     `1. Install Android Studio (it brings the JDK and SDK ${T.compileSdk}.${T.compileMinor}). Open the \`android/\` folder and run the app on a phone or emulator.`,
-    '2. Try every screen, rotation and large text.',
+    '2. Try every screen, rotation and large text.' + (b.screens.length ? ' Your entries stay on the phone: “Export CSV” makes a copy, “Import CSV” restores it.' : ''),
     '3. Create your upload key (command in `android/keystore.properties.example`) and copy that file to `keystore.properties`. **Back up the key and passwords.**',
     '4. Run `test-and-build.sh` (or `.bat`): tests, lint, then `app-release.aab`.',
     '5. Play Console: create the app, turn on Play App Signing, paste the texts from `store/google-play/`, add `store/graphics/play-icon-512.png`, `feature-graphic-1024x500.png` and your screenshots.',

@@ -1,5 +1,7 @@
 import { run, plan, ROLES, VERSION } from './engine.js';
 import { EXAMPLE, MODULES, normalize } from './brief.js';
+import { STARTERS, parseScreens, toScreenText } from './records.js';
+import { CODE_LIMITS, CODE_SAMPLE, codeProblems } from './custom.js';
 import { rgb, inkOn, initials } from './icon.js';
 
 const $ = (s) => document.querySelector(s);
@@ -11,6 +13,9 @@ const UI = {
   tabs: [['Plan', 'Build', 'Test', 'Publish'], ['Cadrer', 'Construire', 'Tester', 'Publier']],
   preview: ['Listing preview', 'Aperçu de la fiche'], scope: ['Scope (MoSCoW)', 'Périmètre (MoSCoW)'], example: ['Load the example', 'Charger l’exemple'], save: ['Save brief', 'Enregistrer'], load: ['Open a brief', 'Ouvrir un brief'],
   go: ['Run the squad', 'Lancer l’équipe'], download: ['Download the pack (.zip)', 'Télécharger le dossier (.zip)'], files: ['Files in the pack', 'Fichiers du dossier'], testTitle: ['Before you publish', 'Avant de publier'], note: ['How-To note (inside the zip)', 'Note de finalisation (dans le zip)'], offline: ['runs offline, your data stays on this computer', 'fonctionne hors ligne, vos données restent sur cet ordinateur'],
+  ownScreens: ['Your own screens (Android)', 'Vos propres écrans (Android)'], screensHint: ['One title per screen after #, one field per line: text, long, number, money, date, yesno, choice(a, b), phone, email, or = a formula. * means required. Start from an idea:', 'Un titre par écran après #, un champ par ligne : texte, long, nombre, prix, date, oui/non, choix(a, b), téléphone, email, ou = une formule. * = obligatoire. Partez d’une idée :'],
+  ownCode: ['Your own Kotlin (Android, optional)', 'Votre propre Kotlin (Android, facultatif)'], codeWarning: ['Warning: read every line before you paste it. Code you do not understand can break the whole build, or put something harmful or forbidden by the stores in your app. The scan here catches obvious cases only: it cannot prove code is safe.', 'Attention : lisez chaque ligne avant de coller. Un code que vous ne comprenez pas peut casser toute la construction, ou mettre dans votre app quelque chose de nuisible ou d’interdit par les stores. Le contrôle ici ne repère que les cas évidents : il ne prouve pas que le code est sûr.'],
+  accept: ['I have read this code, I know what it does and I take responsibility for it', 'J’ai lu ce code, je sais ce qu’il fait et j’en prends la responsabilité'],
   ready: ['Ready for your tests', 'Prêt pour vos tests'], hold: ['Built. Fix the red points before submitting', 'Construit. Corrigez les points rouges avant l’envoi'], stop: ['Stopped: fix these first', 'Arrêté : corrigez d’abord'], failed: ['Build failed', 'Échec de la construction'],
 };
 const FIELDS = [
@@ -36,6 +41,8 @@ function readForm() {
   raw.faq = lines(raw.faq).map((l) => { const [q, ...a] = l.split('|'); return { q: q.trim(), a: a.join('|').trim() }; });
   raw.tasks = lines(raw.tasks);
   const checked = (n) => [...f.querySelectorAll(`input[name=${n}]:checked`)].map((x) => x.value);
+  raw.screens = parseScreens($('#screens').value);
+  raw.custom = [...document.querySelectorAll('.block')].map((n) => ({ title: n.querySelector('input').value, code: n.querySelector('textarea').value }));
   return { ...raw, platforms: checked('platforms'), modules: checked('modules'), account: v('account'), lang: v('appLang') };
 }
 
@@ -53,6 +60,37 @@ function drawForm(brief) {
   const select = (name, title, options, value) => { const s = el('select', { name }, ...options.map(([v, x]) => el('option', { value: v }, x))); s.value = value; f.append(el('label', {}, title, s)); };
   select('account', i() ? 'Compte développeur' : 'Developer account', [['personal', i() ? 'Personnel' : 'Personal'], ['organization', i() ? 'Organisation' : 'Organization']], b.account || 'personal');
   select('appLang', i() ? 'Langue de l’app' : 'App language', [['en', 'English'], ['fr', 'Français']], b.lang || lang);
+}
+
+function drawOwn(brief) {
+  const b = normalize(brief);
+  $('#screens').value = toScreenText(b.screens);
+  $('#accept').checked = false;
+  $('#starters').replaceChildren(...STARTERS.map((s) => el('button', { type: 'button', className: 'ghost', onclick: () => {
+    const now = $('#screens').value.trim();
+    $('#screens').value = `${now ? `${now}\n\n` : ''}${s[2 + i()]}`;
+    persist();
+  } }, s[i()])));
+  $('#blocks').replaceChildren(...Array.from({ length: CODE_LIMITS.blocks }, (_, k) => {
+    const c = b.custom[k] || { title: '', code: '' };
+    const title = el('input', { value: c.title, maxLength: CODE_LIMITS.title, placeholder: i() ? `Titre du bloc ${k + 1}` : `Block ${k + 1} title` });
+    const code = el('textarea', { rows: 6, spellcheck: false, value: c.code, placeholder: k ? '' : CODE_SAMPLE });
+    const meter = el('small', { className: 'meter' });
+    const measure = () => {
+      const text = code.value.replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+      const lines = text ? text.split('\n').length : 0;
+      const problems = text ? codeProblems(text) : [];
+      meter.textContent = `${lines}/${CODE_LIMITS.lines} ${i() ? 'lignes' : 'lines'} · ${text.length}/${CODE_LIMITS.chars} ${i() ? 'caractères' : 'characters'} · ${CODE_LIMITS.width} ${i() ? 'max par ligne' : 'max per line'}${problems.length ? ` — ${problems.map((p) => p[i()]).join(' ; ')}` : text ? ' ✓' : ''}`;
+      meter.classList.toggle('bad', problems.length > 0);
+    };
+    // New code must be accepted again.
+    code.addEventListener('input', () => { $('#accept').checked = false; measure(); });
+    measure();
+    const block = el('details', { className: 'block', open: !!c.code }, el('summary', {}, `${i() ? 'Bloc' : 'Block'} ${k + 1}`), title, code, meter);
+    title.addEventListener('change', persist);
+    code.addEventListener('change', persist);
+    return block;
+  }));
 }
 
 function drawPreview() {
@@ -113,6 +151,7 @@ function draw(brief) {
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = t(n.dataset.t);
   $('#tabs').replaceChildren(...UI.tabs[i()].map((name, k) => el('button', { type: 'button', role: 'tab', ariaSelected: String(k === tab), onclick: () => show(k) }, name)));
   drawForm(brief);
+  drawOwn(brief);
   drawPreview();
   testList();
   drawResult();
@@ -132,7 +171,7 @@ async function go() {
   drawPath(state);
   try {
     const steps = [];
-    const r = await run(brief, { onStep: (id, note) => steps.push([id, note]) });
+    const r = await run(brief, { acceptCustom: $('#accept').checked, onStep: (id, note) => steps.push([id, note]) });
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const [id, note] of steps) {
       state[id] = 'run'; drawPath(state);
@@ -149,6 +188,9 @@ async function go() {
 
 const persist = () => { store.set('brief', normalize(readForm())); drawPreview(); if (result) { result = null; drawResult(); drawPath(); } };
 $('#form').addEventListener('change', persist);
+$('#screens').addEventListener('change', persist);
+$('#screens').addEventListener('input', drawPreview);
+$('#accept').addEventListener('change', () => { result = null; drawResult(); drawPath(); });
 $('#form').addEventListener('input', drawPreview);
 $('#form').addEventListener('submit', (e) => e.preventDefault());
 $('#go').addEventListener('click', go);

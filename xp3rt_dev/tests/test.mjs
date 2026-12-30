@@ -5,6 +5,8 @@ import { inflateSync } from 'node:zlib';
 import { run, ROLES } from '../src/engine.js';
 import { EXAMPLE, normalize } from '../src/brief.js';
 import { preflight, validBundleId } from '../src/rules.js';
+import { parseScreens, compile, screenErrors, STARTERS } from '../src/records.js';
+import { codeProblems, CODE_LIMITS, CODE_SAMPLE } from '../src/custom.js';
 import { kt } from '../src/android.js';
 import { sw } from '../src/ios.js';
 
@@ -64,6 +66,41 @@ test('icons are valid PNG with the size the stores ask', async () => {
     assert.deepEqual([d.readUInt32BE(16), d.readUInt32BE(20), d[25]], [w, h, type], path);
     assert.equal(inflateSync(d.subarray(41, 41 + d.readUInt32BE(33))).length, h * (w * (type === 6 ? 4 : 3) + 1));
   }
+});
+
+test('own screens: text becomes a data model, mistakes stop the line', async () => {
+  const s = parseScreens('# Jobs\nClient*: text\nHours: number\nRate: money\nTotal: = -(Hours + 1) * Rate\nState: choice(A, B)');
+  assert.deepEqual(s[0].fields.map((f) => f.type), ['TEXT', 'NUMBER', 'MONEY', 'CALC', 'CHOICE']);
+  assert.deepEqual(compile(s[0].fields[3].formula, s[0].fields, 3), ['f1', 'n1', '+', 'neg', 'f2', '*']);
+  assert.equal(compile('Client * 2', s[0].fields, 3), null);
+  assert.equal(compile('Total + 1', s[0].fields, 3), null);
+  assert.equal(compile('(Hours', s[0].fields, 3), null);
+  for (const starter of STARTERS) for (const text of starter.slice(2)) assert.deepEqual(screenErrors(parseScreens(text)), [], starter[0]);
+  const r = await run({ ...full, screens: '# Jobs\nX: rainbow' }, { today });
+  assert.equal(r.status, 'stop');
+});
+
+test('own screens reach the Android app, and iOS says it does not have them', async () => {
+  const r = await run(full, { today, acceptCustom: true });
+  const plain = await run({ ...full, screens: '# Jobs\nClient: text' }, { today });
+  assert.ok(get(plain, 'android/app/src/main/java/fr/atelierrivet/app/RecordScreens.kt'));
+  assert.ok(plain.checks.some((c) => c.id === 'android-only'));
+  assert.ok(r.ok);
+  const none = await run({ ...full, screens: [] }, { today });
+  assert.ok(!none.files.some((f) => /Record|Work\.kt/.test(f.path)));
+});
+
+test('own code needs consent, stays within the limits and passes the guard', async () => {
+  const brief = { ...full, custom: [{ title: 'Tip', code: CODE_SAMPLE }] };
+  assert.equal((await run(brief, { today })).status, 'stop');
+  const r = await run(brief, { today, acceptCustom: true });
+  assert.equal(r.status, 'ready');
+  assert.match(get(r, 'android/app/src/main/java/fr/atelierrivet/app/custom1/Custom1.kt'), /package fr\.atelierrivet\.app\.custom1/);
+  const screen = (body, head = '') => `${head}@Composable\nfun T() {\n${body}\n}`;
+  for (const code of [screen('Runtime.getRuntime()'), screen('val u = java . net . URL("x")'), screen('kotlin.system.exitProcess(0)'), screen('val c = LocalContext.current'), screen('', 'import java.io.File\n'),
+    screen('val a = "\u202E"'), screen('//' + 'x'.repeat(CODE_LIMITS.width)), screen('val a = 1\n'.repeat(CODE_LIMITS.lines)), 'fun nothing() = 1']) assert.ok(codeProblems(code).length, code.slice(0, 60));
+  const four = Array.from({ length: CODE_LIMITS.blocks + 1 }, () => ({ title: 'x', code: CODE_SAMPLE }));
+  assert.equal((await run({ ...full, custom: four }, { today, acceptCustom: true })).status, 'stop');
 });
 
 test('brief used by the examples stays readable', () => {
