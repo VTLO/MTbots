@@ -10,7 +10,7 @@ on:
         default: v1.0.0
         required: true
   push:
-    tags: ['v*']
+    tags: ['v[0-9]*']
     branches: ['**']
     paths: ['.github/workflows/release.yml']
 

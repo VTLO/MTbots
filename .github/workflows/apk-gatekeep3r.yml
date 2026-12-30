@@ -1,0 +1,12 @@
+name: GateKeep3r APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['gatekeep3r-v*']
+    branches: [main]
+    paths: ['gatekeep3r/dist/**', 'android/**', '.github/workflows/apk-gatekeep3r.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: gatekeep3r }

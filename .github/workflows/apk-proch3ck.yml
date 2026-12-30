@@ -1,0 +1,12 @@
+name: ProCh3ck APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['proch3ck-v*']
+    branches: [main]
+    paths: ['proch3ck/dist/**', 'android/**', '.github/workflows/apk-proch3ck.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: proch3ck }

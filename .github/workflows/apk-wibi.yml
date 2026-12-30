@@ -1,0 +1,12 @@
+name: WiBi APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['wibi-v*']
+    branches: [main]
+    paths: ['wibi/dist/**', 'android/**', '.github/workflows/apk-wibi.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: wibi }

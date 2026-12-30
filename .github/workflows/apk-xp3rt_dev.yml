@@ -1,0 +1,12 @@
+name: Xp3rt_Dev APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['xp3rt_dev-v*']
+    branches: [main]
+    paths: ['xp3rt_dev/dist/**', 'android/**', '.github/workflows/apk-xp3rt_dev.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: xp3rt_dev }

@@ -1,0 +1,34 @@
+# Shared runner: builds one MTbot APK and, on demand, publishes it as its own release <bot>-v<version>.
+name: Bot APK
+on:
+  workflow_call:
+    inputs:
+      bot: { type: string, required: true }
+
+permissions: { contents: write }
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Android tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange
+      - name: Build APK
+        id: build
+        env: { BOT: "${{ inputs.bot }}" }
+        run: |
+          APK=$(./android/build.sh "$BOT" | tail -1)
+          VERSION=${APK##*-}; VERSION=${VERSION%.apk}
+          echo "tag=$BOT-v$VERSION" >> "$GITHUB_OUTPUT"
+          (cd out && sha256sum *.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.bot }}-apk", path: out/* }
+      - name: Publish release
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ steps.build.outputs.tag }}", BOT: "${{ inputs.bot }}" }
+        run: |
+          NAME=$(grep -P "^$BOT\t" android/bots.tsv | cut -f2)
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" \
+            --title "$NAME ${TAG##*-v}" --notes "$NAME for Android (7.0+). Signed with the public VTLO debug key."
+          gh release upload "$TAG" out/* --clobber

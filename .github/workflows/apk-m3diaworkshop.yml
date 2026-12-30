@@ -1,0 +1,12 @@
+name: M3diaWorkshop APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['m3diaworkshop-v*']
+    branches: [main]
+    paths: ['m3diaworkshop/dist/**', 'android/**', '.github/workflows/apk-m3diaworkshop.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: m3diaworkshop }

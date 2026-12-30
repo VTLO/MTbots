@@ -1,0 +1,12 @@
+name: Mark3ter APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['mark3ter-v*']
+    branches: [main]
+    paths: ['mark3ter/dist/**', 'android/**', '.github/workflows/apk-mark3ter.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: mark3ter }

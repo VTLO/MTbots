@@ -1,0 +1,12 @@
+name: Voic3r APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['voic3r-v*']
+    branches: [main]
+    paths: ['voic3r/dist/**', 'android/**', '.github/workflows/apk-voic3r.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: voic3r }
