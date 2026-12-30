@@ -335,8 +335,8 @@ fun SheetScreen(sheet: Sheet, back: () -> Unit) {
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { export.launch(sheet.id + "-" + LocalDate.now() + ".csv") }) { Text(Words.EXPORT) }
-                OutlinedButton(onClick = { import.launch(arrayOf("text/*", "application/octet-stream")) }) { Text(Words.IMPORT) }
+                OutlinedButton(onClick = { export.launch(sheet.id + "-" + LocalDate.now() + ".csv") }) { Text(Words.EXPORTCSV) }
+                OutlinedButton(onClick = { import.launch(arrayOf("text/*", "application/octet-stream")) }) { Text(Words.IMPORTCSV) }
             }
         }
     }

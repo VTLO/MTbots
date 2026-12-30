@@ -5,6 +5,7 @@ import { inflateSync } from 'node:zlib';
 import { run, ROLES } from '../src/engine.js';
 import { EXAMPLE, normalize } from '../src/brief.js';
 import { preflight, validBundleId } from '../src/rules.js';
+import { APP_WORDS } from '../src/strings.js';
 import { parseScreens, compile, screenErrors, STARTERS } from '../src/records.js';
 import { codeProblems, CODE_LIMITS, CODE_SAMPLE } from '../src/custom.js';
 import { kt } from '../src/android.js';
@@ -105,4 +106,9 @@ test('own code needs consent, stays within the limits and passes the guard', asy
 
 test('brief used by the examples stays readable', () => {
   for (const f of ['../examples/brief.json', './hard.brief.json']) assert.ok(normalize(JSON.parse(fs.readFileSync(new URL(f, import.meta.url)))).appName);
+});
+
+test('app words are legal identifiers in Swift and Kotlin', () => {
+  const reserved = new Set('as associatedtype break case catch class continue default defer deinit do else enum extension fallthrough false fileprivate for func guard if import in init inout internal is let nil open operator private protocol public repeat rethrows return self static struct subscript super switch throw throws true try typealias var where while'.split(' '));
+  for (const words of Object.values(APP_WORDS)) for (const key of Object.keys(words)) assert.ok(!reserved.has(key), key);
 });
