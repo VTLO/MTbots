@@ -1,0 +1,37 @@
+# Proves that what Xp3rt_Dev generates really compiles and passes its tests.
+name: Xp3rt_Dev generated apps
+on:
+  push:
+    paths: ['xp3rt_dev/src/**', 'xp3rt_dev/tests/hard.brief.json', 'xp3rt_dev/examples/**', '.github/workflows/xp3rt-dev.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brief: [examples/brief.json, tests/hard.brief.json]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - run: node xp3rt.mjs build ${{ matrix.brief }} --out "$RUNNER_TEMP/out" || [ $? = 2 ]
+        working-directory: xp3rt_dev
+      - run: cd "$RUNNER_TEMP"/out/*/android && ./test-and-build.sh
+  ios:
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        brief: [examples/brief.json, tests/hard.brief.json]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: node xp3rt.mjs build ${{ matrix.brief }} --out "$RUNNER_TEMP/out" || [ $? = 2 ]
+        working-directory: xp3rt_dev
+      - run: xcodebuild -version && cd "$RUNNER_TEMP"/out/*/ios && ./test.sh

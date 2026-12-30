@@ -1,0 +1,59 @@
+{
+  "lang": "en",
+  "appName": "Atelier Rivet",
+  "bundleId": "fr.atelierrivet.app",
+  "company": "Atelier Rivet",
+  "account": "personal",
+  "sector": "Bike repair workshop",
+  "goal": "Let customers see services and prices, prepare a repair request and follow a maintenance checklist",
+  "email": "contact@atelier-rivet.fr",
+  "phone": "+33 4 00 00 00 00",
+  "address": "12 rue des Lilas, 38000 Grenoble",
+  "website": "",
+  "privacyUrl": "https://atelier-rivet.fr/privacy",
+  "supportUrl": "https://atelier-rivet.fr/support",
+  "color": "#1f4b99",
+  "version": "1.0.0",
+  "build": 1,
+  "shortDesc": "Repair services, prices and requests from your local bike workshop",
+  "description": "Atelier Rivet puts the workshop in your pocket. Browse repair services and prices, keep your favourites, prepare a repair request in a few taps and keep a maintenance checklist for your bike. No account needed.",
+  "keywords": "bike,repair,workshop,maintenance,cycle,grenoble",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "modules": [
+    "catalogue",
+    "request",
+    "planner",
+    "faq"
+  ],
+  "services": [
+    {
+      "title": "Full service",
+      "detail": "Brakes, gears, wheels and safety check",
+      "price": "69 €"
+    },
+    {
+      "title": "Puncture repair",
+      "detail": "Inner tube replaced while you wait",
+      "price": "12 €"
+    },
+    {
+      "title": "E-bike diagnosis",
+      "detail": "Battery, motor and wiring report",
+      "price": "35 €"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an appointment?",
+      "a": "No for punctures. Send a request for a full service."
+    }
+  ],
+  "tasks": [
+    "Check tyre pressure",
+    "Oil the chain",
+    "Test both brakes"
+  ]
+}
