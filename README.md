@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/chain.svg"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, six machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 6 of 10 bots built" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/chain.svg"><img src="assets/chain.svg" alt="Animated 3D concept: from empty space, seven machine units are built from code bricks one by one, then the view pulls back to a universe of brick galaxies; 6 of 10 bots built" width="100%"></picture></p>
 <p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-mtbots.webp"><img src="assets/banner-mtbots.svg" alt="MTbots" width="100%"></picture></p>
 <p align="center"><a href="README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/switch-en.svg"><img src="assets/switch-en.svg" alt="Lire en français" width="10.7%"></picture></a></p>
 <p align="center"><a href="wibi/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner.webp"><img src="assets/banner.svg" alt="MTbots — WiBi" width="86%"></picture></a></p>
@@ -7,8 +7,9 @@
 <p align="center"><a href="proch3ck/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-proch3ck.webp"><img src="assets/banner-proch3ck.svg" alt="MTbots — ProCh3ck" width="86%"></picture></a></p>
 <p align="center"><a href="m3diaworkshop/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-m3diaworkshop.webp"><img src="assets/banner-m3diaworkshop.svg" alt="MTbots — M3diaWorkshop" width="86%"></picture></a></p>
 <p align="center"><a href="gatekeep3r/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-gatekeep3r.webp"><img src="assets/banner-gatekeep3r.svg" alt="MTbots — GateKeep3r" width="86%"></picture></a></p>
+<p align="center"><a href="xp3rt_dev/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-xp3rt.webp"><img src="assets/banner-xp3rt.svg" alt="MTbots — Xp3rt_Dev" width="86%"></picture></a></p>
 
-> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #6, so patience!
+> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #7, so patience!
 
 # ∇TLO MTbots
 
@@ -22,6 +23,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
 | 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.2.0 |
+| 7 | [**Xp3rt_Dev** — Senior Developer](xp3rt_dev/) `PreTrained#7` | Plans, builds, tests and prepares your Android and iOS app for the stores | 1.0.0 |
 
 ## WiBi — Website Build3r
 
@@ -399,6 +401,67 @@ Node.js 22.2+, no package needed to run. Exit code 2 when the gate is closed.
 - Text files above 4 MB are not read (the report says so).
 - A seal proves a file is unchanged only if you keep the seal somewhere else.
 
+## Xp3rt_Dev — Senior Developer
+
+The senior developer of the squad: describe your business, get native **Android and iOS** apps with their tests, store pack and a How-To to publish them. **Code only**: no AI, no API key, no fee, offline. First of the **Rogue Squadron** (#7 to #10), the leading section of the MTbots TeamWork3r, named in memory of Luke's run.
+
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-xp3rt-en.svg"><img src="assets/flow-xp3rt-en.svg" alt="Plan, build, test, publish" width="100%"></picture></p>
+
+<p align="center"><img src="assets/xp3rt.jpg" alt="Xp3rt_Dev" width="70%"></p>
+
+### Get started
+
+1. Download [**Xp3rt_Dev.zip**](https://github.com/VTLO/MTbots/raw/main/xp3rt_dev/dist/Xp3rt_Dev.zip), extract it, double-click `Xp3rt_Dev.html`.
+2. **Plan**: describe your business (or **Load the example**). **Build**: run the squad and download your pack.
+3. Unzip the pack and follow `HOW-TO-FINALIZE.md`.
+
+### The squad
+
+Eight coded roles run in order, with gates: an invalid name, app ID or e-mail stops the line; a missing store requirement puts the pack **on hold**.
+
+| Role | What it hands over |
+|---|---|
+| Product lead | scope sorted Must / Should / Won't |
+| Designer | monogram icons in store sizes, readable text colour |
+| Architect | short architecture note and backlog |
+| Android engineer | Kotlin + Jetpack Compose project, unit tests, signed-bundle setup |
+| iOS engineer | SwiftUI app, Xcode project, unit tests, privacy manifest |
+| QA and store review | checks against Google Play and App Store rules, each with its official source |
+| Security | GateKeep3r engine audit of the generated code |
+| Release manager | store texts, privacy policy page, forms answers, GitHub build workflow, How-To, zip |
+
+Your app can have: services with search and favourites, a request builder that opens a ready e-mail, a personal checklist, questions and answers, contact and privacy screens. No account, no ads, no tracking.
+
+### Store rules used (read on 30 December 2026)
+
+- Google Play: target Android 16 (API 36); Android App Bundle; personal accounts created after 13 November 2023 need 12 testers for 14 days.
+- App Store: built with Xcode 26 or later; from April 2027, Xcode 27 and iOS 15 or later (generated apps target iOS 16).
+
+Stores change their rules: after 90 days the bot asks you to check the sources again.
+
+### Command line
+
+```sh
+cd xp3rt_dev
+node xp3rt.mjs new brief.json          # example to edit
+node xp3rt.mjs plan brief.json         # scope and checks
+node xp3rt.mjs build brief.json --out out
+node --test tests/test.mjs
+```
+
+Node.js 22 or later. Exit code 0 ready, 2 on hold, 1 stopped.
+
+### Proof
+
+On 30 December 2026 the generated sample apps, including a French one full of awkward characters, built and passed their unit tests on GitHub: Android (bundle and lint) and iOS (Xcode 26.6 simulator). The [workflow](https://github.com/VTLO/MTbots/actions/workflows/xp3rt-dev.yml) runs again when the generator changes.
+
+### Limits
+
+- A business app of the kind above, not any app: no accounts, payments, server or push notifications.
+- You still open the developer accounts, sign, take screenshots, try it on real phones and submit. iOS signing needs a Mac with Xcode.
+- Google and Apple decide what is published. A very thin app can be refused (App Store guideline 4.2): fill it with real content.
+- The icon is a simple monogram: replace it with your logo if you have one.
+
 ## Next: the chain (concept)
 
 The goal of MTbots is one professional pack built bot after bot: each link reuses the files of the previous successful run, so you describe your business once. **This is a schematic, not working code yet.** Today each bot runs on its own. The chain will be coded and released once all ten bots, and any later ones, exist.
@@ -410,3 +473,5 @@ The goal of MTbots is one professional pack built bot after bot: each link reuse
 The Start Bootstrap stylesheets (and the Bootstrap they include) are MIT licensed: [licence text](wibi/src/vendor/LICENSE-startbootstrap).
 
 Voic3r ships the CMU Pronouncing Dictionary ([notice](voic3r/src/vendor/NOTICE-cmudict.txt)) and the Poppins font ([OFL](voic3r/src/vendor/LICENSE-poppins)).
+
+Xp3rt_Dev includes the Gradle Wrapper (Apache-2.0).
