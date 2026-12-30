@@ -2,6 +2,7 @@ import { audit, safeRelease, seal, verify } from './engine.js';
 import { RULES, STATIONS } from './rules.js';
 import { reportHtml, GATE, WORDS } from './report.js';
 import { unzip, safePath, LIMITS } from './zip.js';
+import { initDuty, setLang, setFiles } from './duty.js';
 
 const T = {
   en: { tag: 'The guardian of your data and of what the other bots build. Code only, offline.', panel: 'Control panel', s1: 'Drop what you are about to put online', s2: 'Read the six posts and fix what is red', s3: 'Take the cleaned copy and seal it', drop: 'Drop a zip or files here', dropsub: 'Nothing leaves your computer.', pickzip: 'Choose zip or files', pickdir: 'Choose a folder', demo: 'Try the demo', release: 'Safe release (zip)', report: 'Report', seal: 'Seal files', verify: 'Check a seal', files: 'files read', refused: 'Release refused: fix the critical and high findings first.', done: 'Cleaned copy downloaded.', left: 'left out', intact: 'Seal intact: nothing changed.', broken: 'Seal broken', badseal: 'This is not a GateKeep3r seal.', reading: 'Reading…', none: 'Nothing flagged by the checks.', limit: 'Automatic checks on your own files. This is not a penetration test or a certification.' },
@@ -52,7 +53,7 @@ function save(name, data, type) {
 }
 const say = (s) => { $('msg').textContent = s; };
 
-function run(list) { files = list; report = audit(files); say(''); render(); }
+function run(list, name) { files = list; report = audit(files); say(''); render(); setFiles(files, name, skipped); }
 
 async function load(items) { // items: [{file, path}]
   say(t('reading')); skipped = 0;
@@ -64,7 +65,7 @@ async function load(items) { // items: [{file, path}]
       const data = new Uint8Array(await file.arrayBuffer());
       if (/\.zip$/i.test(p) && items.length === 1) { const z = await unzip(data); skipped += z.skipped.length; out.push(...z.files); } else out.push({ path: p, data });
     }
-    if (out.length) run(out); else say('0 ' + t('files'));
+    if (out.length) run(out, items.length === 1 ? items[0].path : `${out.length}-files`); else say('0 ' + t('files'));
   } catch (e) { say(e.message); }
 }
 const fromInput = (input) => [...input.files].map((file) => ({ file, path: file.webkitRelativePath ? file.webkitRelativePath.split('/').slice(1).join('/') : file.name }));
@@ -92,11 +93,11 @@ drop.ondrop = async (e) => {
   else for (const x of entries) await walkEntry(x, x.name, out);
   return load(out);
 };
-$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; say(''); render(); };
+$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; say(''); render(); setLang(lang); };
 $('demo').onclick = (e) => {
   e.stopPropagation(); skipped = 0;
   const f = (path, s) => ({ path, data: new TextEncoder().encode(s) });
-  run([f('wibi.config.json', '{}'), f('site/index.html', ['<!doctype html><h1>Demo shop</h1><', 'script src="https://cdn.example/x.js"></', 'script>'].join('')), f('site/app.js', ['const apiKey = ', '"', ['demo', 'Zk3v9Qm2Lx8Rt5'].join('-'), '";'].join('')), f('site/clients.csv', Array.from({ length: 8 }, (_, i) => `client${i}@example.org`).join('\n')), f('site/.env', 'DB_PASSWORD=demo')]);
+  run([f('wibi.config.json', '{}'), f('site/index.html', ['<!doctype html><h1>Demo shop</h1><', 'script src="https://cdn.example/x.js"></', 'script>'].join('')), f('site/app.js', ['const apiKey = ', '"', ['demo', 'Zk3v9Qm2Lx8Rt5'].join('-'), '";'].join('')), f('site/clients.csv', Array.from({ length: 8 }, (_, i) => `client${i}@example.org`).join('\n')), f('site/.env', 'DB_PASSWORD=demo')], 'demo');
 };
 $('b-report').onclick = () => save('gatekeep3r-report.html', reportHtml(report, lang), 'text/html');
 $('b-release').onclick = () => { const r = safeRelease(files, report); if (r.blocked) return say(t('refused')); save('safe-release.zip', r.zip(), 'application/zip'); say(`${t('done')} ${r.files.length} · ${r.left.length} ${t('left')}`); };
@@ -111,3 +112,4 @@ $('in-seal').onchange = async (e) => {
   } catch { say(t('badseal')); }
 };
 render();
+initDuty(lang);

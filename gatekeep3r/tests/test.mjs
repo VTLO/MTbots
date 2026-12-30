@@ -5,6 +5,8 @@ import { inspectMedia, stripMedia } from '../src/meta.js';
 import { zip, unzip, safePath } from '../src/zip.js';
 import { reportHtml } from '../src/report.js';
 import { liveCheck, hostOf, PROOF } from '../src/live.js';
+import { runPatrol, patrolBody, patrolHtml } from '../src/patrol.js';
+import { plan, dayStatus, isDue, ics } from '../src/calendar.js';
 
 const enc = new TextEncoder();
 const f = (path, data) => ({ path, data: typeof data === 'string' ? enc.encode(data) : data });
@@ -101,4 +103,39 @@ test('live check on an owned site', async () => {
   };
   const r = await liveCheck('example.com', 'abc', { fetcher, cert: async () => 90 });
   assert.ok(r.findings.some((x) => x.proof === '/.env' && x.severity === 'critical'));
+});
+
+test('patrol levels, comparison with the last seal, escaped report', async () => {
+  const now = new Date(2026, 11, 30, 10, 0);
+  const clean = [f('a.txt', 'hello')];
+  const first = await runPatrol(clean, { now, name: 'x' });
+  assert.equal(first.level, 'secured');
+  assert.equal(first.changes, null);
+  const second = await runPatrol([f('a.txt', 'changed'), f('<b>.js', 'eval(a)')], { previous: first, now, name: 'x' });
+  assert.equal(second.level, 'watch');
+  assert.deepEqual(second.changes.changed, ['a.txt']);
+  const html = patrolHtml(second, 'fr');
+  assert.ok(html.includes('MTBots GateKeep3r') && !html.includes('<b>.js'));
+  assert.equal((await runPatrol([f('a.txt', FAKE)], { now })).level, 'danger');
+  await assert.rejects(runPatrol([], { now }), /nothing/);
+});
+
+test('a secured patrol shows no red or orange', async () => {
+  const body = patrolBody(await runPatrol([f('a.txt', 'ok')]), 'en');
+  assert.ok(body.includes('lv-secured') && !/#ff3b30|#ff6a1f|#ffab00/.test(body));
+});
+
+test('one patrol a day, 30 days, calendar file', () => {
+  const today = '2026-12-30';
+  assert.equal(plan(today).length, 30);
+  assert.equal(plan(today)[2], '2027-01-01');
+  const at = (h) => new Date(2026, 11, 30, h, 0);
+  assert.equal(isDue(at(8), '09:00'), false);
+  assert.equal(isDue(at(10), '09:00'), true);
+  assert.equal(isDue(at(10), '09:00', [{ day: today }]), false);
+  assert.equal(isDue(at(10), '09:00', [], [today]), false);
+  assert.equal(dayStatus('2026-12-29', { today, since: '2026-12-28' }), 'missed');
+  const cal = ics(plan(today), '07:30');
+  assert.equal(cal.match(/BEGIN:VEVENT/g).length, 30);
+  assert.ok(cal.includes('DTSTART:20261230T073000\r\n') && cal.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
 });

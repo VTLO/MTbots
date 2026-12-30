@@ -21,7 +21,7 @@ Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : san
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.0.0 |
 | 5 | [**M3diaWorkshop** — Atelier média](m3diaworkshop/) `PreTrained#5` | Transforme un clip, un son ou une image en packs média prêts, hors ligne | 1.0.0 |
-| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.0.0 |
+| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Contrôle, nettoie et scelle ce qui part en ligne, hors ligne | 1.1.0 |
 
 ## WiBi — Website Build3r
 
@@ -332,6 +332,21 @@ Le gardien de vos données et de ce que les autres bots produisent : rien ne par
 | Métadonnées médias | position GPS et détails cachés dans photos et vidéos |
 
 La version sûre est une **copie** : fichiers privés écartés, métadonnées des JPEG et PNG retirées, fichier `_headers` ajouté. Elle est refusée tant qu’un point critique ou élevé reste. La position dans une vidéo est signalée, pas retirée.
+
+### AgentsOnDuty : les patrouilles
+
+- **Interrupteur activé** : une patrouille complète démarre (audit, comparaison avec le sceau précédent, répétition de la version sûre, nouveau sceau, rapport). **Arrêté** coupe les patrouilles quotidiennes.
+- **Chaque jour** : une patrouille à l’heure choisie, avec une vue sur 30 jours où ignorer des jours. **Ajouter à mon agenda** exporte un fichier `.ics`.
+- **Rapport** : trois feux à gyrophare et quatre degrés (Dangereux, Alerte, À surveiller, Sécurisé), les suspects, puis le détail poste par poste. Tout vert quand rien ne dépasse « faible ».
+
+La page ne patrouille que lorsqu’elle est ouverte. Sur Chrome ou Edge (ordinateur), vous pouvez choisir un dossier, relu à chaque patrouille ; ailleurs elle contrôle la copie chargée, perdue au rechargement. Pour patrouiller sans la page :
+
+```sh
+node gatekeep3r.mjs patrol ../mon-site --out garde --daily 09:00   # reste en service, Ctrl+C pour arrêter
+node gatekeep3r.mjs patrol ../mon-site --out garde --scheduled     # pour cron ou le Planificateur de tâches
+```
+
+Exemple de ligne cron : `0 9 * * * cd /chemin/gatekeep3r && node gatekeep3r.mjs patrol /chemin/site --out /chemin/garde --scheduled`
 
 ### Ligne de commande
 

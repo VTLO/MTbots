@@ -7,6 +7,8 @@ import { audit, safeRelease, seal, verify, VERSION } from './src/engine.js';
 import { reportHtml } from './src/report.js';
 import { unzip, LIMITS } from './src/zip.js';
 import { liveCheck, PROOF } from './src/live.js';
+import { runPatrol, patrolHtml } from './src/patrol.js';
+import { dayKey, windowStart, plan, isDue, ics, validTime } from './src/calendar.js';
 
 const HELP = `GateKeep3r ${VERSION} · MTbot #6
   scan    <folder|zip> [--out dir] [--lang fr] [--watch]   audit, write report.html + report.json
@@ -14,6 +16,9 @@ const HELP = `GateKeep3r ${VERSION} · MTbot #6
   seal    <folder|zip> [--out dir]                         fingerprint every file
   verify  <folder|zip> <seal.json>                         what changed since the seal
   chain   <folder> [--out dir]                             one audit and seal per bot output
+  patrol  <folder|zip> [--out dir] [--lang fr]             one full patrol: report, seal, 30-day .ics
+          [--daily HH:MM]   stay on duty, one patrol a day (Ctrl+C: off duty)
+          [--scheduled]     for cron or Task Scheduler: skip if already done today
   token   [--out dir]                                      create your ownership token
   live    <your-domain> [--out dir]                        check your own published site
 Exit code: 0 ok · 2 gate closed or seal broken · 1 error`;
@@ -21,6 +26,7 @@ Exit code: 0 ok · 2 gate closed or seal broken · 1 error`;
 const argv = process.argv.slice(2), opt = {}, args = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--watch') opt.watch = true;
+  else if (argv[i] === '--scheduled') opt.scheduled = true;
   else if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i];
   else args.push(argv[i]);
 }
@@ -58,6 +64,21 @@ async function scan(src, prefix = '') {
   return { files, r };
 }
 
+const patrolState = () => { try { return JSON.parse(fs.readFileSync(path.join(out, 'patrol.json'), 'utf8')); } catch { return { since: null, history: [], last: null }; } };
+
+async function patrolOnce(src, trigger) {
+  const state = patrolState(), files = await load(src), lang = opt.lang === 'fr' ? 'fr' : 'en';
+  const rec = await runPatrol(files, { previous: state.last, trigger, source: 'disk', name: path.basename(path.resolve(src)) });
+  state.since = windowStart(state.since, rec.day);
+  state.history = [...state.history, { day: rec.day, at: rec.at, level: rec.level, trigger }].slice(-120);
+  state.last = rec;
+  write('patrol.json', JSON.stringify(state));
+  write('patrol.html', patrolHtml(rec, lang));
+  write('patrol-calendar.ics', ics(plan(dayKey(new Date())), opt.daily || '09:00', lang));
+  console.log(`${new Date().toLocaleString()} · ${rec.level.toUpperCase()} · ${line(rec.report)} · ${path.join(out, 'patrol.html')}`);
+  return rec;
+}
+
 async function main() {
   if (cmd === 'token') {
     const file = path.join(out, 'gatekeep3r.token');
@@ -73,6 +94,23 @@ async function main() {
     write('live.json', JSON.stringify(r, null, 2));
     console.log(`${r.host}: ${r.findings.length} finding(s)`);
     return r.findings.some((f) => f.severity === 'critical' || f.severity === 'high') ? 2 : 0;
+  }
+  if (cmd === 'patrol') {
+    if (opt.daily !== undefined) {
+      if (!validTime(opt.daily)) throw new Error('give the time as HH:MM, for example --daily 09:00');
+      console.log(`On duty: one patrol a day at ${opt.daily}. Ctrl+C to go off duty.`);
+      let running = false;
+      const tick = async () => {
+        if (running || !isDue(new Date(), opt.daily, patrolState().history)) return;
+        running = true;
+        try { await patrolOnce(target, 'schedule'); } catch (e) { console.error(`GateKeep3r: ${e.message}`); } finally { running = false; }
+      };
+      await tick(); setInterval(tick, 30000);
+      return null;
+    }
+    if (opt.scheduled && patrolState().history.some((h) => h.day === dayKey(new Date()))) { console.log('Already patrolled today.'); return 0; }
+    const rec = await patrolOnce(target, opt.scheduled ? 'schedule' : 'command');
+    return rec.level === 'danger' || rec.level === 'alert' ? 2 : 0;
   }
   if (cmd === 'scan') {
     const { r } = await scan(target);

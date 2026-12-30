@@ -21,7 +21,7 @@ A team of autonomous worker bots that run on **code only**: no AI, no API key, n
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Turns one project line into a marketing pack with 64 scripts, offline | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Checks your sector on the live public register and builds a commercial pack | 1.0.0 |
 | 5 | [**M3diaWorkshop** — Media Work3r](m3diaworkshop/) `PreTrained#5` | Turns a clip, sound or picture into ready media packs, offline | 1.0.0 |
-| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.0.0 |
+| 6 | [**GateKeep3r** — Asset Guardian](gatekeep3r/) `PreTrained#6` | Checks, cleans and seals what goes online, offline | 1.1.0 |
 
 ## WiBi — Website Build3r
 
@@ -332,6 +332,21 @@ The guardian of your data and of what the other bots build: nothing goes online 
 | Media metadata | GPS position and hidden details in pictures and clips |
 
 The safe release is a **copy**: private files left out, JPEG and PNG metadata removed, a `_headers` file added. It is refused while a critical or high finding remains. A location inside a video is reported, not removed.
+
+### AgentsOnDuty: patrols
+
+- **Switch On**: a full patrol starts (audit, comparison with the previous seal, safe release rehearsal, new seal, report). **Off** stops the daily patrols.
+- **Daily**: one patrol a day at the hour you set, with a 30-day overview where you can skip days. **Add to my calendar** exports an `.ics` file for your agenda.
+- **Report**: three gyro lamps and four degrees (Dangerous, High alert, Watch, Secured), the suspects, then what was checked post by post. All green when nothing is above low.
+
+The page only patrols while it is open. In desktop Chrome or Edge you can choose a folder, read again at each patrol; elsewhere it patrols the copy you loaded, which a reload discards. For patrols without the page:
+
+```sh
+node gatekeep3r.mjs patrol ../my-site --out guard --daily 09:00   # stays on duty, Ctrl+C to stop
+node gatekeep3r.mjs patrol ../my-site --out guard --scheduled     # for cron or Task Scheduler
+```
+
+Example cron line: `0 9 * * * cd /path/to/gatekeep3r && node gatekeep3r.mjs patrol /path/to/site --out /path/to/guard --scheduled`
 
 ### Command line
 
