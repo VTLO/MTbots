@@ -1,0 +1,7 @@
+MTbots all-in-one (c) VTLO, GPL-3.0-only (see LICENSE).
+Source: https://github.com/VTLO/MTbots
+
+The page carries each bot as built, under its own licence and notices:
+WiBi, Voic3r, ProCh3ck, GateKeep3r, Xp3rt_Dev: MIT. Mark3ter: GPL-3.0-only. M3diaWorkshop: GPL-3.0-or-later,
+with @ffmpeg/core 0.12.10 (GPL-2.0-or-later, source: https://github.com/ffmpegwasm/ffmpeg.wasm) and the DejaVu Sans font.
+Third-party notices are kept in each bot's folder of the source repository.

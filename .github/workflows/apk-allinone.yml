@@ -1,0 +1,12 @@
+name: MTbots all-in-one APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['allinone-v*']
+    branches: [main]
+    paths: ['allinone/dist/**', 'android/**', '.github/workflows/apk-allinone.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: allinone }
