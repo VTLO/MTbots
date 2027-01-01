@@ -6,7 +6,7 @@ import { BOTS, SOON } from '../src/bots.js';
 import { markdown } from '../tools/markdown.mjs';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
-const html = fs.readFileSync(at('dist/MTbots.html'), 'utf8');
+const html = fs.readFileSync(at('dist/MTBots_Teamwork.html'), 'utf8');
 const block = (id) => { const a = html.indexOf(`id="${id}">`); assert.ok(a > 0, `missing ${id}`); return html.slice(a + id.length + 5, html.indexOf('</script>', a)); };
 
 test('the line-up is in PreTrained order, three seats still empty', () => {

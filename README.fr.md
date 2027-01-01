@@ -8,11 +8,11 @@
 <p align="center"><a href="gatekeep3r/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-gatekeep3r.webp"><img src="assets/banner-gatekeep3r.svg" alt="MTbots — GateKeep3r" width="86%"></picture></a></p>
 <p align="center"><a href="xp3rt_dev/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-xp3rt.webp"><img src="assets/banner-xp3rt.svg" alt="MTbots — Xp3rt_Dev" width="86%"></picture></a></p>
 
-<p align="center"><a href="allinone/README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-allinone.webp"><img src="assets/banner-allinone.svg" alt="MTbots all-in-one" width="86%"></picture></a></p>
+<p align="center"><a href="MTBots_Teamwork/README.fr.md"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-teamwork.webp"><img src="assets/banner-teamwork.svg" alt="MTBots_Teamwork" width="86%"></picture></a></p>
 
-<p align="center"><a href="allinone/README.fr.md"><b>▶ Application tout-en-un : les sept bots et l’aperçu de la chaîne dans une seule page</b></a></p>
+<p align="center"><a href="MTBots_Teamwork/README.fr.md"><b>▶ MTBots_Teamwork : les sept bots et l’aperçu de la chaîne dans une seule page</b></a></p>
 
-> **État :** chaque MTbot est un outil indépendant, fonctionnel, testé et prêt pour la production. L’enchaînement complet arrivera bientôt : la gamme va de PreTrained#1 à #10 et nous en sommes au #7, donc patience ! Un aperçu tourne déjà dans l’[application tout-en-un](allinone/README.fr.md).
+> **État :** chaque MTbot est un outil indépendant, fonctionnel, testé et prêt pour la production. L’enchaînement complet arrivera bientôt : la gamme va de PreTrained#1 à #10 et nous en sommes au #7, donc patience ! Un aperçu tourne déjà dans l’[application MTBots_Teamwork](MTBots_Teamwork/README.fr.md).
 
 # ∇TLO MTbots
 

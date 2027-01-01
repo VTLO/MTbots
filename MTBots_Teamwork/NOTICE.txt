@@ -1,4 +1,4 @@
-MTbots all-in-one (c) VTLO, GPL-3.0-only (see LICENSE).
+MTBots_Teamwork (c) VTLO, GPL-3.0-only (see LICENSE).
 Source: https://github.com/VTLO/MTbots
 
 The page carries each bot as built, under its own licence and notices:

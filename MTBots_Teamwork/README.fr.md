@@ -1,15 +1,15 @@
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-allinone.webp"><img src="../assets/banner-allinone.svg" alt="MTbots tout-en-un" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-teamwork.webp"><img src="../assets/banner-teamwork.svg" alt="MTBots_Teamwork" width="100%"></picture></p>
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
-# ∇TLO MTbots — Tout-en-un
+# ∇TLO MTBots_Teamwork
 
 Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez chaque bot seul, ou envoyez une fiche d'entreprise dans toute la chaîne. Du code uniquement : pas d'IA, pas de clé, pas d'abonnement.
 
 ## Démarrer
 
-- **Ordinateur :** téléchargez [MTbots.zip](https://github.com/VTLO/MTbots/raw/main/allinone/dist/MTbots.zip), extrayez-le, double-cliquez sur `MTbots.html`.
-- **Android :** téléchargez `allinone-apk` depuis la dernière exécution du workflow [MTbots all-in-one APK](https://github.com/VTLO/MTbots/actions/workflows/apk-allinone.yml), décompressez-le et installez l’APK.
+- **Ordinateur :** téléchargez [MTBots_Teamwork.zip](https://github.com/VTLO/MTbots/raw/main/MTBots_Teamwork/dist/MTBots_Teamwork.zip), extrayez-le, double-cliquez sur `MTBots_Teamwork.html`.
+- **Android :** installez l’APK depuis la [version publiée MTBots_Teamwork](https://github.com/VTLO/MTbots/releases/tag/MTBots_Teamwork-v1.0.0).
 
 ## Contenu
 
@@ -22,7 +22,7 @@ Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez
 
 ## Aperçu de la chaîne
 
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-allinone-fr.svg"><img src="../assets/flow-allinone-fr.svg" alt="La fiche, puis les sept bots, puis un zip" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-teamwork-fr.svg"><img src="../assets/flow-teamwork-fr.svg" alt="La fiche, puis les sept bots, puis un zip" width="100%"></picture></p>
 
 Indiquez un nom d'entreprise, un métier, une ville et des services, puis appuyez sur **Lancer**. Chaque étape fait tourner le moteur du bot :
 

@@ -1,4 +1,4 @@
-// Bundle the hub and the seven bots into one offline file: dist/MTbots.html (and a zip of it).
+// Bundle the hub and the seven bots into one offline file: dist/MTBots_Teamwork.html (and a zip of it).
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { build } from 'esbuild';
@@ -12,7 +12,7 @@ const VERSION = JSON.parse(read('package.json')).version;
 const out = await build({ entryPoints: [at('src/app.js').pathname], bundle: true, minify: true, format: 'iife', target: 'es2022', write: false, legalComments: 'none', charset: 'utf8',
   nodePaths: [at('node_modules').pathname],
   plugins: [{ name: 'worker-as-text', setup: (b) => b.onLoad({ filter: /worker\.js$/ }, (a) => (a.path.endsWith('m3diaworkshop/src/worker.js') ? { contents: fs.readFileSync(a.path, 'utf8'), loader: 'text' } : undefined)) }] });
-const js = `/* MTbots all-in-one © VTLO · GPL-3.0 · source: https://github.com/VTLO/MTbots */\n${out.outputFiles[0].text}`.replace(/<\/script/gi, '<\\/script');
+const js = `/* MTBots_Teamwork © VTLO · GPL-3.0 · source: https://github.com/VTLO/MTbots */\n${out.outputFiles[0].text}`.replace(/<\/script/gi, '<\\/script');
 
 const holder = (type, id, body) => `<script type="${type}" id="${id}">${body.replace(/<\/script/gi, '<\\/script')}</script>`;
 // The part of the root README that describes one bot, for a bot without a README of its own.
@@ -31,6 +31,6 @@ for (const b of BOTS) {
 const html = read('src/app.html').replace('<html lang="en">', `<html lang="en" data-version="${VERSION}">`)
   .replace('/*__CSS__*/', () => read('src/app.css')).replace('<!--__DATA__-->', () => parts.join('\n')).replace('/*__JS__*/', () => js);
 fs.mkdirSync(at('dist'), { recursive: true });
-fs.writeFileSync(at('dist/MTbots.html'), html);
-fs.writeFileSync(at('dist/MTbots.zip'), zip([{ path: 'MTbots.html', data: html }, { path: 'LICENSE', data: read('LICENSE') }, { path: 'NOTICE.txt', data: read('NOTICE.txt') }]));
-console.log(`dist/MTbots.html ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, zip ${(fs.statSync(at('dist/MTbots.zip')).size / 1048576).toFixed(1)} MB`);
+fs.writeFileSync(at('dist/MTBots_Teamwork.html'), html);
+fs.writeFileSync(at('dist/MTBots_Teamwork.zip'), zip([{ path: 'MTBots_Teamwork.html', data: html }, { path: 'LICENSE', data: read('LICENSE') }, { path: 'NOTICE.txt', data: read('NOTICE.txt') }]));
+console.log(`dist/MTBots_Teamwork.html ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, zip ${(fs.statSync(at('dist/MTBots_Teamwork.zip')).size / 1048576).toFixed(1)} MB`);

@@ -51,7 +51,7 @@ function open(id) {
 function home() {
   $('#v-hq').innerHTML = `<div class="wrap">
   <div class="hero"><img class="banner" src="${art(lang === 'fr' ? 'art-hq-fr' : 'art-hq')}" alt="∇TLO MTbots">
-    <h1 class="glitch" data-x="ALL-IN-ONE">ALL-IN-ONE</h1>
+    <h1 class="glitch" data-x="TEAMWORK">TEAMWORK</h1>
     <p class="sub">${T('Seven working bots in a single offline page. Use any of them on its own, or send one business idea down the whole chain. Code only: no AI, no key, no fee.', 'Sept bots fonctionnels dans une seule page hors ligne. Utilisez-les un par un, ou envoyez une idée d’entreprise dans toute la chaîne. Du code uniquement : pas d’IA, pas de clé, pas d’abonnement.')}</p>
     <div class="ctas"><a class="btn hot" href="#pipeline">▶ ${T('Launch the pipeline preview', 'Lancer l’aperçu de la chaîne')}</a><a class="btn ghost" href="#wibi">${T('Start with bot #1', 'Commencer par le bot #1')}</a></div></div>
   <div class="stats">${[[7, T('bots ready', 'bots prêts')], [64, T('marketing scripts', 'scripts marketing')], [2, T('app platforms built', 'plateformes d’app')], [0, T('AI, keys, fees', 'IA, clés, frais')]].map(([n, l]) => `<div class="stat rv"><b data-n="${n}">0</b><span>${l}</span></div>`).join('')}</div>
@@ -210,7 +210,7 @@ $('#lang').onclick = () => {
   $$('#v-bot iframe').forEach((f) => { const d = f.contentDocument; if (d.documentElement.lang !== lang) d.getElementById('lang')?.click(); });
   shell(); route();
 };
-const play = () => { $('#intro img').src = art('art-hq'); $('#intro p').textContent = 'ALL-IN-ONE'; intro($('#intro'), () => {}); };
+const play = () => { $('#intro img').src = art('art-hq'); $('#intro p').textContent = 'TEAMWORK'; intro($('#intro'), () => {}); };
 $('#replay').onclick = play;
 addEventListener('hashchange', route);
 shell(); route();

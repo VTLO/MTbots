@@ -1,15 +1,15 @@
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-allinone.webp"><img src="../assets/banner-allinone.svg" alt="MTbots all-in-one" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/banner-teamwork.webp"><img src="../assets/banner-teamwork.svg" alt="MTBots_Teamwork" width="100%"></picture></p>
 
 <p align="center"><a href="README.fr.md">Lire en français</a></p>
 
-# ∇TLO MTbots — All-in-one
+# ∇TLO MTBots_Teamwork
 
 The seven working MTbots in **one offline app**. Use each bot on its own, or send one business brief down the chain. Code only: no AI, no API key, no fee.
 
 ## Get started
 
-- **Computer:** download [MTbots.zip](https://github.com/VTLO/MTbots/raw/main/allinone/dist/MTbots.zip), extract it, double-click `MTbots.html`.
-- **Android:** download `allinone-apk` from the latest run of the [MTbots all-in-one APK](https://github.com/VTLO/MTbots/actions/workflows/apk-allinone.yml) workflow, unzip it and install the APK.
+- **Computer:** download [MTBots_Teamwork.zip](https://github.com/VTLO/MTbots/raw/main/MTBots_Teamwork/dist/MTBots_Teamwork.zip), extract it, double-click `MTBots_Teamwork.html`.
+- **Android:** install the APK from the [MTBots_Teamwork release](https://github.com/VTLO/MTbots/releases/tag/MTBots_Teamwork-v1.0.0).
 
 ## What is inside
 
@@ -22,7 +22,7 @@ The seven working MTbots in **one offline app**. Use each bot on its own, or sen
 
 ## Pipeline preview
 
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-allinone-en.svg"><img src="../assets/flow-allinone-en.svg" alt="Brief, then the seven bots, then one zip" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="../assets/static/flow-teamwork-en.svg"><img src="../assets/flow-teamwork-en.svg" alt="Brief, then the seven bots, then one zip" width="100%"></picture></p>
 
 Fill in a business name, trade, city and services, then press **Launch**. Each step runs that bot's own engine:
 

@@ -1,4 +1,4 @@
-# Design — MTbots all-in-one
+# Design — MTBots_Teamwork
 
 - **Chrome:** the devtools window of the MTbots (three dots, `about:blank#tab`), one tab per bot in PreTrained order.
 - **Palette:** night `#05060a`; each bot keeps its accent (`src/bots.js`); red and magenta for the pipeline and the Rogue Squadron.

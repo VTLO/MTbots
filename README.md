@@ -8,11 +8,11 @@
 <p align="center"><a href="gatekeep3r/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-gatekeep3r.webp"><img src="assets/banner-gatekeep3r.svg" alt="MTbots — GateKeep3r" width="86%"></picture></a></p>
 <p align="center"><a href="xp3rt_dev/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-xp3rt.webp"><img src="assets/banner-xp3rt.svg" alt="MTbots — Xp3rt_Dev" width="86%"></picture></a></p>
 
-<p align="center"><a href="allinone/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-allinone.webp"><img src="assets/banner-allinone.svg" alt="MTbots all-in-one" width="86%"></picture></a></p>
+<p align="center"><a href="MTBots_Teamwork/"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/banner-teamwork.webp"><img src="assets/banner-teamwork.svg" alt="MTBots_Teamwork" width="86%"></picture></a></p>
 
-<p align="center"><a href="allinone/"><b>▶ All-in-one app: the seven bots and the pipeline preview in one page</b></a></p>
+<p align="center"><a href="MTBots_Teamwork/"><b>▶ MTBots_Teamwork: the seven bots and the pipeline preview in one page</b></a></p>
 
-> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #7, so patience! A preview of it already runs in the [all-in-one app](allinone/).
+> **Status:** every MTbot is an independent, working, tested, production-ready tool. The full chain runner will be achieved soon: the lineup runs from PreTrained#1 to #10 and we are at #7, so patience! A preview of it already runs in the [MTBots_Teamwork app](MTBots_Teamwork/).
 
 # ∇TLO MTbots
 

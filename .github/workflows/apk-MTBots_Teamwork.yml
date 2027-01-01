@@ -1,0 +1,12 @@
+name: MTBots_Teamwork APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['MTBots_Teamwork-v*']
+    branches: [main]
+    paths: ['MTBots_Teamwork/dist/**', 'android/**', '.github/workflows/apk-MTBots_Teamwork.yml', '.github/workflows/bot-apk.yml']
+permissions: { contents: write }
+jobs:
+  apk:
+    uses: ./.github/workflows/bot-apk.yml
+    with: { bot: MTBots_Teamwork }
