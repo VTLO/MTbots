@@ -4,7 +4,7 @@
 
 # ∇TLO MTBots_Teamwork
 
-The seven working MTbots in **one offline app**. Use each bot on its own, or send one business brief down the chain. Code only: no AI, no API key, no fee.
+The seven working MTbots in **one offline app**. Use each bot on its own, or send one business brief down the chain. No cloud, no API key, no fee. Only Voic3r uses neural (AI) models, for its natural voices and dictation, downloaded on request.
 
 ## Get started
 
@@ -27,7 +27,7 @@ The seven working MTbots in **one offline app**. Use each bot on its own, or sen
 Fill in a business name, trade, city and services, then press **Launch**. Each step runs that bot's own engine:
 
 1. **WiBi** builds the website.
-2. **Voic3r** speaks your tagline with its built-in synthetic voice (your cloned voice stays in tab #2).
+2. **Voic3r** reads your tagline with a natural voice if you installed the voices in tab #2, otherwise with its built-in synthetic voice.
 3. **Mark3ter** writes the marketing pack.
 4. **ProCh3ck** reads the public French business register, only if you tick **go online**.
 5. **M3diaWorkshop** draws a poster and encodes a short promo video.

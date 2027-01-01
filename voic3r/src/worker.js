@@ -15,7 +15,10 @@ self.onmessage = async ({ data:m }) => {
     if (m.cmd === 'clone') { voice = V.clone(m.clips, { progress:(stage, message) => self.postMessage({ id:m.id, stage, message }) }); out = summary(); }
     else if (m.cmd === 'load') { voice = V.load(m.json); out = summary(); }
     else if (m.cmd === 'save') out = { json:V.save(voice) };
-    else if (m.cmd === 'speak') {
+    else if (m.cmd === 'speak' && m.preview) {           // built-in synthetic voice, no recordings
+      const r = V.speak(null, m.text, { lang:m.lang });
+      out = { wav:V.dsp.wav(r.samples), seconds:r.samples.length / r.sr };
+    } else if (m.cmd === 'speak') {
       if (!voice) throw new Error('no voice yet');
       const r = V.speak(voice, m.text, m.opts);
       out = { wav:V.dsp.wav(r.samples), coverage:r.coverage, mode:r.mode, seconds:r.samples.length / r.sr, samples:r.samples };

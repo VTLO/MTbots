@@ -16,12 +16,12 @@
 
 # ∇TLO MTbots
 
-Une équipe de bots autonomes qui fonctionnent **uniquement avec du code** : sans IA, sans clé d’API, sans jetons, sans frais. Chaque bot reçoit des données, fait son travail de la même façon à chaque fois et rend un résultat.
+Une équipe de bots autonomes qui tournent **sur votre propre appareil** : sans cloud, sans clé d’API, sans jetons, sans frais. Ils sont faits de code ; seul Voic3r ajoute deux modèles neuronaux (IA), pour les voix naturelles et la dictée. Chaque bot reçoit des données, fait son travail de la même façon à chaque fois et rend un résultat.
 
 | # | Bot | Mission | État |
 |---|---|---|---|
 | 1 | [**WiBi** — Website Build3r](wibi/) `PreTrained#1` | Transforme un formulaire en un site complet, prêt à publier, dans un seul zip | 1.2.0 |
-| 2 | [**Voic3r** — Voice Clon3r](voic3r/) `PreTrained#2` | Enregistre une voix et lui fait dire n’importe quel texte, hors ligne | 1.0.0 |
+| 2 | [**Voic3r** — Voice Read3r](voic3r/) `PreTrained#2` | Des voix naturelles lisent ce que vous écrivez ou dictez ; clonage de votre voix en option | 2.0.0 |
 | 3 | [**Mark3ter** — Market3r](mark3ter/) `PreTrained#3` | Transforme une ligne de projet en pack marketing avec 64 scripts, hors ligne | 1.0.0 |
 | 4 | [**ProCh3ck** — Business Ch3ck](proch3ck/) `PreTrained#4` | Analyse votre secteur sur le registre public en direct et produit un pack commercial | 1.1.0 |
 | 5 | [**M3diaWorkshop** — Atelier média](m3diaworkshop/) `PreTrained#5` | Transforme un clip, un son ou une image en packs média prêts, hors ligne | 1.0.0 |
@@ -107,56 +107,65 @@ Node.js 18+, aucune dépendance.
 
 **1.2.0** : position GPS et métadonnées retirées des photos JPEG, PNG et WebP ; contrôle GateKeep3r de chaque site construit (avec en-tête HSTS) ; contrôles d’accessibilité des libellés, des titres et des liens.
 
-## Voic3r — Voice Clon3r
+## Voic3r — Voice Read3r
 
-Enregistre une voix et lui fait dire n’importe quel texte. **Du code uniquement** : sans IA, sans réseau. Il faut environ 15 minutes d’enregistrements pour bien réutiliser vos propres sons.
+**Des voix naturelles lisent ce que vous écrivez ou dictez**, sur votre propre appareil : dix voix (Supertonic 3), dictée (Whisper). Sans cloud, sans compte, sans clé d’API, sans frais. Cloner votre voix est une option. Premier usage : 401 Mo de voix à télécharger.
 
-**À quoi il sert :** la narration vocale de vos publicités, vidéos produit et autres supports commerciaux. Écrivez ce qui doit être dit : Voic3r le prononce avec votre voix, ou celle d’une personne qui est d’accord, sans avoir à payer un comédien voix ou un présentateur à chaque enregistrement. Écoutez le résultat avant de le publier.
+**À quoi il sert :** la narration de publicités, vidéos produit, formations ou messages d’accueil. Écoutez le résultat avant de le publier, et signalez que l’audio est généré par une machine.
 
-<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-voic3r-fr.svg"><img src="assets/flow-voic3r-fr.svg" alt="Enregistrer, cloner, parler, télécharger" width="100%"></picture></p>
+<p align="center"><picture><source media="(max-width: 767px), (max-height: 500px) and (pointer: coarse)" srcset="assets/static/flow-voic3r-fr.svg"><img src="assets/flow-voic3r-fr.svg" alt="Écrire ou dicter, choisir une voix, écouter, télécharger" width="100%"></picture></p>
 
 <p align="center"><img src="assets/voic3r.jpg" alt="L’application Voic3r" width="70%"></p>
 
 ### Démarrer
 
-1. Téléchargez [**Voic3r.zip**](https://github.com/VTLO/MTbots/raw/main/voic3r/dist/Voic3r.zip), extrayez-le, double-cliquez sur `Voic3r.html`.
-2. Cochez la case d’autorisation. Ouvrez le guide avec **?**.
-3. Lisez les phrases à voix haute dans une pièce calme, ou importez des WAV avec une liste `nom.wav|mots exacts`.
-4. **Cloner cette voix**, tapez un texte, **Parler**. Téléchargez le WAV ou gardez la voix en `.voic3r`.
+1. Téléchargez [**Voic3r.zip**](https://github.com/VTLO/MTbots/raw/main/voic3r/dist/Voic3r.zip), extrayez-le, double-cliquez sur `Voic3r.html` (ou installez l’[APK Android](https://github.com/VTLO/MTbots/releases)).
+2. Écrivez votre texte, ou appuyez sur **Dicter** et parlez.
+3. Appuyez une fois sur **Installer les voix** (401 Mo, Wi-Fi conseillé). La dictée demande ses 78 Mo à la première utilisation.
+4. Choisissez l’une des dix voix, le débit et la qualité, appuyez sur **Parler**, téléchargez le WAV.
 
-Si le navigateur refuse le micro sur un fichier local, enregistrez avec une autre application et importez les fichiers.
+### Ce qu’il y a dedans
 
-### Mesures
+| Tâche | Moteur | Tourne | Langues |
+|---|---|---|---|
+| Lecture à voix haute | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (neuronal), dix voix | sur l’appareil | 31, dont le français et l’anglais |
+| Dictée | [Whisper base](https://huggingface.co/onnx-community/whisper-base) (neuronal) | sur l’appareil | français, anglais, espagnol, allemand, italien, portugais, néerlandais |
+| Votre voix (option) | le code de Voic3r : des morceaux de vos enregistrements | sur l’appareil | français, anglais |
 
-Français, une seule voix humaine (corpus [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353), studio, CC BY 4.0), 10 phrases absentes de la référence. Chiffre : part des mots mal compris par une reconnaissance vocale (Whisper small). Plus bas est meilleur.
+Les deux modèles sont téléchargés depuis Hugging Face, vérifiés fichier par fichier (SHA-256) et gardés dans le navigateur. Vos textes et enregistrements ne sont envoyés nulle part. Sans compte, sans clé d’API, sans frais.
 
-| Audio de référence | Méthode | Mots mal compris |
-|---|---|---|
-| Enregistrement humain d’origine | — | 4 % |
-| 15 minutes | vos sons | 23 % |
-| 2 minutes | vos sons | 64 % |
-| 30 secondes | vos sons | 83 % |
-| 30 secondes | synthèse teintée | 43 % |
+Voic3r 2.0 utilise des modèles neuronaux (IA) pour la lecture et la dictée ; les versions précédentes n’en utilisaient pas.
 
-Sous 4 minutes, Voic3r passe donc par défaut en **synthèse teintée** : plus nette mais robotique, avec seulement votre hauteur et votre timbre. Au-delà, il utilise vos propres sons.
+### Limites
 
-Ces chiffres mesurent l’intelligibilité, **pas la ressemblance**. Un micro de salon fera moins bien qu’un studio. L’anglais n’a pas été mesuré sur une voix humaine.
+- La première installation est lourde, et charger les voix demande environ 1 Go de mémoire libre : un téléphone ancien peut échouer.
+- La vitesse dépend de la machine. Sur un serveur de test à deux cœurs, une seconde d’audio demandait entre une et une seconde et demie en qualité « Naturel ».
+- « Supertonic 3 » a été retenu comme la meilleure option multilingue naturelle capable de tourner dans une page au moment de l’écriture ; c’est un choix, pas un banc d’essai de notre part.
+- La dictée peut mal entendre les noms et les chiffres : relisez le texte.
+
+### Votre propre voix (option)
+
+Ouvrez **En option : utiliser votre propre voix**, cochez la case d’autorisation, lisez les phrases ou importez des WAV, **Cloner cette voix**, puis choisissez **Ma voix**. Ce n’est pas un clonage neuronal : il réutilise vos sons enregistrés, demande environ 15 minutes d’audio pour vous ressembler et reste en dessous des voix naturelles. Sous 4 minutes, vous obtenez une synthèse robotique à votre hauteur. Mesuré en français (corpus SIWIS, Whisper small, part des mots mal compris) : 15 min 23 %, 2 min 64 %, enregistrement humain d’origine 4 %.
 
 ### Ligne de commande
 
 ```sh
 cd voic3r
-node voic3r.mjs clone --list takes/list.txt --lang fr --voice moi.voic3r --consent
-node voic3r.mjs say --voice moi.voic3r --text "Bonjour à tous" --out salut.wav
-node tools/build.mjs          # reconstruit dist/
-node --test tests/test.mjs
+node voic3r.mjs setup                       # les voix naturelles, une fois
+node voic3r.mjs say --text "Bonjour à tous" --lang fr --voice F2 --out salut.wav
+node voic3r.mjs setup --dictation
+node voic3r.mjs dictate --in moi.wav --lang fr
+node voic3r.mjs clone --list takes/list.txt --lang fr --voice moi.voic3r --consent    # option
+node voic3r.mjs say --my moi.voic3r --text "Bonjour" --out moi.wav
+node tools/build.mjs                        # reconstruit dist/
+node --test tests/*.mjs
 ```
 
-Node.js 22.2+. La ligne de commande lit du WAV ; `list.txt` contient une ligne `fichier.wav|mots` par prise.
+Node.js 22.2+.
 
 ### Bon usage
 
-Clonez votre voix, ou celle d’une personne qui est d’accord. Dites que l’audio est synthétique quand on pourrait croire le contraire. Un fichier `.voic3r` contient vos enregistrements : traitez-le comme votre voix.
+L’audio est généré par une machine : dites-le quand vous le publiez. Ne clonez que votre voix, ou celle d’une personne qui est d’accord. Pas d’usurpation. Un fichier `.voic3r` contient vos enregistrements : traitez-le comme votre voix.
 
 ## Mark3ter — Market3r
 
@@ -493,6 +502,6 @@ Le but de MTbots : un pack professionnel construit bot après bot. Chaque maillo
 
 Les feuilles de style Start Bootstrap (et Bootstrap qu'elles contiennent) sont sous licence MIT : [texte de la licence](wibi/src/vendor/LICENSE-startbootstrap).
 
-Voic3r embarque le CMU Pronouncing Dictionary ([notice](voic3r/src/vendor/NOTICE-cmudict.txt)) et la police Poppins ([OFL](voic3r/src/vendor/LICENSE-poppins)).
+Voic3r embarque le CMU Pronouncing Dictionary ([notice](voic3r/src/vendor/NOTICE-cmudict.txt)) et la police Poppins ([OFL](voic3r/src/vendor/LICENSE-poppins)). Voic3r 2.0 : voix Supertonic 3 ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)), dictée Whisper (MIT), ONNX Runtime (MIT).
 
 Xp3rt_Dev inclut le Gradle Wrapper (Apache-2.0).

@@ -4,7 +4,7 @@
 
 # ∇TLO MTBots_Teamwork
 
-Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez chaque bot seul, ou envoyez une fiche d'entreprise dans toute la chaîne. Du code uniquement : pas d'IA, pas de clé, pas d'abonnement.
+Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez chaque bot seul, ou envoyez une fiche d'entreprise dans toute la chaîne. Sans cloud, sans clé d’API, sans abonnement. Seul Voic3r utilise des modèles neuronaux (IA), pour ses voix naturelles et la dictée, téléchargés sur demande.
 
 ## Démarrer
 
@@ -27,7 +27,7 @@ Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez
 Indiquez un nom d'entreprise, un métier, une ville et des services, puis appuyez sur **Lancer**. Chaque étape fait tourner le moteur du bot :
 
 1. **WiBi** construit le site.
-2. **Voic3r** dit votre accroche avec sa voix de synthèse intégrée (votre voix clonée reste dans l'onglet #2).
+2. **Voic3r** lit votre accroche avec une voix naturelle si vous avez installé les voix dans l’onglet #2, sinon avec sa voix de synthèse intégrée.
 3. **Mark3ter** rédige le pack marketing.
 4. **ProCh3ck** lit le registre public des entreprises, seulement si vous cochez **aller en ligne**.
 5. **M3diaWorkshop** dessine une affiche et encode une courte vidéo promo.

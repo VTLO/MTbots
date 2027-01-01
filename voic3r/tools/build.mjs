@@ -10,8 +10,11 @@ const engine = ['g2p.js', 'dsp.js', 'synth.js', 'clone.js', 'worker.js'].map(src
 // Poppins (SIL Open Font License) is embedded so the page looks the same offline.
 const fonts = `/*\n${src('vendor/LICENSE-poppins')}*/\n` + [300, 500].map(w => `@font-face{font-family:Poppins;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(url(`vendor/poppins-latin-${w}-normal.woff2`)).toString('base64')}) format("woff2")}`).join('\n');
 let html = src('app.html').replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${fonts}\n${src('app.css')}</style>`);
-const data = `/*\n${src('vendor/NOTICE-cmudict.txt')}*/\nwindow.Voic3rWorker=${JSON.stringify(engine)};\nwindow.Voic3rDict="${fs.readFileSync(url('vendor/cmudict.txt.gz')).toString('base64')}";\n`;
-html = html.replace('<script src="prompts.js"></script>', () => `${script(data)}\n${script(src('prompts.js'))}`)
+// The neural side: ONNX Runtime, the two models' code and the pinned file list run in their own worker.
+const neural = ['vendor/ort.iife.js', 'manifest.js', 'tts.js', 'stt.js', 'neural.js'].map(src).join('\n;\n');
+const wasm = fs.readFileSync(url('vendor/ort-wasm-simd-threaded.wasm.gz')).toString('base64');
+const data = `/*\n${src('vendor/NOTICE-cmudict.txt')}*/\nwindow.Voic3rWorker=${JSON.stringify(engine)};\n/*\n${src('vendor/NOTICE-onnxruntime.txt')}*/\nwindow.Voic3rNeural=${JSON.stringify(neural)};\nwindow.Voic3rWasm="${wasm}";\nwindow.Voic3rDict="${fs.readFileSync(url('vendor/cmudict.txt.gz')).toString('base64')}";\n`;
+html = html.replace('<script src="prompts.js"></script>', () => `${script(data)}\n${script(src('tts.js'))}\n${script(src('prompts.js'))}`)
   .replace('<script src="app.js"></script>', () => script(src('app.js')));
 fs.mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
 fs.writeFileSync(new URL('../dist/Voic3r.html', import.meta.url), html);

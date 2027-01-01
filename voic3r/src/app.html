@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voic3r — MTbot#2 Voice Clon3r</title>
-<meta name="description" content="Code-only voice cloning bot: record, clone, speak any text. Offline, no AI, no account, no fee.">
+<title>Voic3r — MTbot#2 Voice Read3r</title>
+<meta name="description" content="Natural voices read what you type or dictate, on your own device. Optional: a voice of your own. No account, no fee.">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
 <div class="hero">
   <canvas id="sea" aria-hidden="true"></canvas>
   <p class="k">∇TLO · MTBOTS · BOT #2</p>
-  <div class="title"><h1>Voic3r</h1><p>Voice Clon3r — <span data-t="sub"></span></p></div>
+  <div class="title"><h1>Voic3r</h1><p>Voice Read3r — <span data-t="sub"></span></p></div>
   <div class="corner">
     <button id="help" class="ib" type="button" data-a="guide" ><svg class="ic " aria-hidden="true"><use href="#i-help"/></svg></button>
     <button id="lang" class="ib lg" role="switch" aria-checked="false" aria-label="Français / English"><b>EN</b></button>
@@ -20,11 +20,49 @@
 </div>
 <main>
   <section class="panel">
+    <h2 data-a="tx" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-text"/></svg><i></i></h2>
+    <div class="bar"><label class="pick"><span data-t="tlang"></span><select id="tlang"></select></label><span id="chars" class="num"></span></div>
+    <textarea id="text" maxlength="20000"></textarea>
+    <div class="row center">
+      <button id="wipe" class="ib" type="button" data-a="wipe"><svg class="ic " aria-hidden="true"><use href="#i-trash"/></svg></button>
+      <button id="dictate" class="ib xl rec" type="button" data-a="dictate"><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <label class="ib" data-a="txt"><svg class="ic " aria-hidden="true"><use href="#i-up"/></svg><input id="txt" type="file" accept=".txt,.md,text/plain" hidden></label>
+    </div>
+    <p id="dnote" class="advice" data-t="dnote"></p>
+  </section>
+
+  <section class="panel">
+    <h2 data-a="vo" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-coil"/></svg><i></i></h2>
+    <div id="install" class="install" hidden>
+      <p data-t="installText"></p>
+      <button id="get" class="ib xl go" type="button" data-a="get"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></button>
+      <p class="note"><span data-t="licence"></span> <a href="https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE" target="_blank" rel="noopener">OpenRAIL-M</a></p>
+    </div>
+    <div id="voices" class="voices" role="radiogroup"></div>
+    <div class="sliders">
+      <label data-a="speed"><svg class="ic " aria-hidden="true"><use href="#i-speed"/></svg><input id="speed" type="range" min="0.7" max="1.6" step="0.05" value="1.05"></label>
+    </div>
+    <div class="seg icons" id="quality" data-a="quality"><button type="button" data-v="4"><b data-t="qfast"></b></button><button type="button" data-v="8"><b data-t="qgood"></b></button><button type="button" data-v="12"><b data-t="qbest"></b></button></div>
+    <div class="row center">
+      <a id="dl" class="ib" hidden download="voic3r.wav" data-a="dlwav"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a>
+      <button id="say" class="ib xl go" type="button" data-a="say"><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+    <div id="prog" class="prog" hidden role="status"><div class="eqz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="ptext" class="num"></p><progress id="bar" max="1"></progress></div>
+    <p id="err" class="err" role="alert"></p>
+    <audio id="audio" controls hidden></audio>
+    <p id="made" class="num" data-t="made" hidden></p>
+    <p class="manage"><button id="drop" type="button" class="link" data-t="drop" hidden></button></p>
+  </section>
+
+  <details id="mine" class="panel">
+    <summary><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg><span data-t="mine"></span></summary>
+    <p class="advice" data-t="mineNote"></p>
+  <section class="sub">
     <h2 data-a="s1" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-shield"/></svg><i></i></h2>
     <label class="consent"><input id="consent" type="checkbox"><span data-t="consent"></span></label>
   </section>
 
-  <section class="panel">
+  <section class="sub">
     <h2 data-a="s2" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-bars"/></svg><i></i></h2>
     <div class="seg" id="vseg" data-a="vlang"><button type="button" data-v="fr">FR</button><button type="button" data-v="en">EN</button></div>
     <select id="vlang" hidden><option value="fr">FR</option><option value="en">EN</option></select>
@@ -44,32 +82,25 @@
       <button id="clone" class="ib xl go" type="button" data-a="clone" ><svg class="ic " aria-hidden="true"><use href="#i-sine"/></svg></button>
       <button id="clear" class="ib" type="button" data-a="clear" ><svg class="ic " aria-hidden="true"><use href="#i-trash"/></svg></button>
     </div>
-    <p id="err" class="err" role="alert"></p>
+    <p id="cerr" class="err" role="alert"></p>
     <div id="work" hidden role="status" data-a="working">
       <div class="eqz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <ol id="pipe" class="pipe"><li data-s="listen"><svg class="ic " aria-hidden="true"><use href="#i-bars"/></svg></li><li data-s="pitch"><svg class="ic " aria-hidden="true"><use href="#i-pitch"/></svg></li><li data-s="align"><svg class="ic " aria-hidden="true"><use href="#i-spikes"/></svg></li><li data-s="tempo"><svg class="ic " aria-hidden="true"><use href="#i-speed"/></svg></li></ol>
     </div>
   </section>
 
-  <section id="speakbox" class="panel" hidden>
-    <h2 data-a="s3" role="heading"><svg class="ic " aria-hidden="true"><use href="#i-coil"/></svg><i></i></h2>
-    <div id="stats" class="stats"></div>
-    <p id="advice" class="advice"></p>
-    <textarea id="text" data-a="s3"></textarea>
-    <div class="sliders">
-      <label data-a="speed"><svg class="ic " aria-hidden="true"><use href="#i-speed"/></svg><input id="speed" type="range" min="0.6" max="1.5" step="0.05" value="1" data-a="speed"></label>
-      <label data-a="pitch"><svg class="ic " aria-hidden="true"><use href="#i-pitch"/></svg><input id="pitch" type="range" min="-6" max="6" step="1" value="0" data-a="pitch"></label>
-      <label data-a="expr"><svg class="ic " aria-hidden="true"><use href="#i-pulse"/></svg><input id="expr" type="range" min="0" max="2" step="0.1" value="1" data-a="expr"></label>
+    <div id="speakbox" class="sub" hidden>
+      <div id="stats" class="stats"></div>
+      <p id="advice" class="advice"></p>
+      <div class="sliders">
+        <label data-a="pitch"><svg class="ic " aria-hidden="true"><use href="#i-pitch"/></svg><input id="pitch" type="range" min="-6" max="6" step="1" value="0"></label>
+        <label data-a="expr"><svg class="ic " aria-hidden="true"><use href="#i-pulse"/></svg><input id="expr" type="range" min="0" max="2" step="0.1" value="1"></label>
+      </div>
+      <div class="seg icons" id="mode" data-a="mode"><button type="button" data-v="auto" data-a="auto" aria-pressed="true"><b>A</b></button><button type="button" data-v="record" data-a="record"><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" data-v="synth" data-a="synth"><svg class="ic " aria-hidden="true"><use href="#i-sine"/></svg></button></div>
+      <div class="row center"><button id="save" class="ib" type="button" data-a="save" ><svg class="ic " aria-hidden="true"><use href="#i-eq"/></svg></button></div>
+      <div id="mixbox" class="mix" hidden><i id="m1"></i><i id="m2"></i><i id="m3"></i></div>
     </div>
-    <div class="seg icons" id="mode" data-a="mode"><button type="button" data-v="auto" data-a="auto" aria-pressed="true"><b>A</b></button><button type="button" data-v="record" data-a="record"><svg class="ic " aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" data-v="synth" data-a="synth"><svg class="ic " aria-hidden="true"><use href="#i-sine"/></svg></button></div>
-    <div class="row center">
-      <a id="dl" class="ib" hidden download="voic3r.wav" data-a="dlwav"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a>
-      <button id="say" class="ib xl go" type="button" data-a="say" ><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg></button>
-      <button id="save" class="ib" type="button" data-a="save" ><svg class="ic " aria-hidden="true"><use href="#i-eq"/></svg></button>
-    </div>
-    <audio id="audio" controls hidden></audio>
-    <div id="mixbox" class="mix" hidden><i id="m1"></i><i id="m2"></i><i id="m3"></i></div>
-  </section>
+  </details>
 </main>
 
 <dialog id="intro">

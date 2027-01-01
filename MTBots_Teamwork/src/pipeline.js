@@ -34,29 +34,6 @@ function poster(b) {
   return new Promise((ok) => c.toBlob(async (blob) => ok(new Uint8Array(await blob.arrayBuffer())), 'image/png'));
 }
 
-const PREVIEW = `
-const own = self.onmessage;
-self.onmessage = async (e) => {
-  const m = e.data;
-  if (m.cmd !== 'preview') return own(e);
-  try {
-    await ready;
-    const r = self.Voic3r.speak(null, m.text, m.opts);
-    self.postMessage({ id: m.id, done: true, out: { wav: self.Voic3r.dsp.wav(r.samples), seconds: r.samples.length / r.sr } });
-  } catch (err) { self.postMessage({ id: m.id, error: err.message }); }
-};`;
-
-function voiceJob(frame, text, lang) {
-  const url = URL.createObjectURL(new Blob([frame.Voic3rWorker, PREVIEW], { type: 'text/javascript' })), w = new Worker(url);
-  return new Promise((ok, fail) => {
-    // A worker of its own: the voice the user cloned in the Voic3r tab is left untouched.
-    w.onmessage = ({ data }) => { if (data.error) fail(new Error(data.error)); else if (data.done) ok(data.out); };
-    w.onerror = (e) => fail(new Error(e.message || 'voice engine stopped'));
-    w.postMessage({ cmd: 'dict', data: frame.Voic3rDict });
-    // No recording in a preview run: the built-in synthetic voice speaks.
-    w.postMessage({ id: 1, cmd: 'preview', text, opts: { lang } });
-  }).finally(() => { w.terminate(); URL.revokeObjectURL(url); });
-}
 
 /* Each step returns { note, files?, media? }. `open(id)` gives the window of a bot, loaded on demand. */
 export const STEPS = [
@@ -69,9 +46,13 @@ export const STEPS = [
   } },
   { id: 'voic3r', title: ['Give it a voice', 'Lui donner une voix'], dir: '2-voice', async run(ctx) {
     const frame = await ctx.open('voic3r');
-    const out = await voiceJob(frame, `${ctx.brief.name}. ${ctx.brief.tagline}.`, ctx.lang);
+    // Voic3r's natural voice when it is installed (tab #2), otherwise its built-in synthetic one. Nothing is downloaded here.
+    const out = await frame.Voic3rApi.speak(`${ctx.brief.name}. ${ctx.brief.tagline}.`, ctx.lang);
     ctx.voice = new Uint8Array(out.wav);
-    return { note: [`${out.seconds.toFixed(1)} s spoken with the built-in synthetic voice (clone yours in tab #2)`, `${out.seconds.toFixed(1)} s dites avec la voix de synthèse intégrée (clonez la vôtre dans l’onglet #2)`], files: [{ path: 'spot.wav', data: ctx.voice }], media: { tag: 'audio', type: 'audio/wav', data: ctx.voice } };
+    const note = out.natural
+      ? [`${out.seconds.toFixed(1)} s read by a natural voice (machine-generated audio)`, `${out.seconds.toFixed(1)} s lues par une voix naturelle (audio généré par une machine)`]
+      : [`${out.seconds.toFixed(1)} s in the built-in synthetic voice (install the natural voices in tab #2)`, `${out.seconds.toFixed(1)} s avec la voix de synthèse intégrée (installez les voix naturelles dans l’onglet #2)`];
+    return { note, files: [{ path: 'spot.wav', data: ctx.voice }], media: { tag: 'audio', type: 'audio/wav', data: ctx.voice } };
   } },
   { id: 'mark3ter', title: ['Write the marketing pack', 'Rédiger le pack marketing'], dir: '3-marketing', async run(ctx) {
     const b = ctx.brief, config = { line: `${b.name}, ${b.trade} à ${b.city}` };
