@@ -9,7 +9,7 @@ Les sept MTbots fonctionnels dans **une seule application hors ligne**. Utilisez
 ## Démarrer
 
 - **Ordinateur :** téléchargez [MTbots.zip](https://github.com/VTLO/MTbots/raw/main/allinone/dist/MTbots.zip), extrayez-le, double-cliquez sur `MTbots.html`.
-- **Android :** installez l'APK MTbots depuis les [versions publiées](https://github.com/VTLO/MTbots/releases).
+- **Android :** téléchargez `allinone-apk` depuis la dernière exécution du workflow [MTbots all-in-one APK](https://github.com/VTLO/MTbots/actions/workflows/apk-allinone.yml), décompressez-le et installez l’APK.
 
 ## Contenu
 
